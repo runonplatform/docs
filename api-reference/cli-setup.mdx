@@ -1,0 +1,60 @@
+---
+title: "Install the CLI and manage sign-ins"
+sidebarTitle: "Install and sign in"
+description: "Install Platform on your computer, keep separate credentials for different organizations and verify the active profile."
+---
+
+## Install the command
+
+Download the installer or binary for your system from the [Platform CLI releases](https://github.com/run-on-platform/cli/releases/latest). The installers check the binary against the checksums published with the release.
+
+<Tabs>
+  <Tab title="macOS and Linux">
+    The release includes binaries for Apple silicon and for Linux on ARM64 and x86-64. Download the installer to a new directory, review it and run it with `sh`.
+
+    ```bash
+    curl -fL https://github.com/run-on-platform/cli/releases/latest/download/install.sh -o install.sh
+    less install.sh
+    sh install.sh
+    platform --version
+    ```
+
+    If the shell can't find `platform`, check that `~/.local/bin` is on your `PATH`.
+  </Tab>
+  <Tab title="Windows">
+    On 64-bit Windows, use PowerShell. Review the downloaded script before running it.
+
+    ```powershell
+    Invoke-WebRequest -Uri 'https://github.com/run-on-platform/cli/releases/latest/download/install.ps1' -OutFile install.ps1
+    Get-Content .\install.ps1
+    .\install.ps1
+    platform --version
+    ```
+
+    Open a new terminal if needed. The default directory is `%LOCALAPPDATA%\platform\bin`.
+  </Tab>
+</Tabs>
+
+## Choose a sign-in
+
+Run `platform auth login` to sign in through your browser. Check the organization and grant only the access you need. For a terminal on another machine, use `platform auth login --no-browser` and follow the printed instructions.
+
+If you already have a dedicated [API token](/account/tokens), run `platform auth token` and paste it at the hidden prompt. Use [an environment variable in CI](/api-reference/cli-automation) to avoid saving a sign-in there.
+
+## Keep organizations separate
+
+A profile holds one sign-in. Choose a recognizable profile name when signing in and use it on later commands.
+
+```bash
+platform auth login --profile studio
+platform auth status --profile studio
+platform apps list --profile studio
+```
+
+Check the organization before making changes. If the wrong account appears, check whether your shell sets `PLATFORM_TOKEN`. It takes precedence over a saved profile. `PLATFORM_PROFILE` selects the default profile for the current shell.
+
+## Update or sign out
+
+Run `platform update --check` to check for a release. Use `platform update` for an installer-managed copy, or update with the package manager that installed it.
+
+`platform auth logout --profile studio` forgets that sign-in on this computer. To invalidate the credential everywhere, [revoke the token in the dashboard](/account/tokens#replace-or-revoke-access).

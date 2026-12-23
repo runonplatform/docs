@@ -1,47 +1,40 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: "Make your first API request"
+sidebarTitle: "Quickstart"
+description: "Use a read-only token to list your apps from the command line."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
+## Create a token
 
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
+Open the [Platform dashboard](https://app.runonplatform.com), choose your organization and select **Settings → API**.
 
-## Prerequisites
+1. Click **Create token** and give it a name.
+2. Choose a lifetime and the apps you want to list.
+3. Expand **Apps** and select **Read** for **Apps and environments**.
+4. Click **Create token**. Copy the token now and save it in your secret manager.
 
-Before you begin, you must have:
+![API token permissions with Read selected for Apps and environments and all other permissions in the Apps group left at No access](/images/dashboard/token-scope.png)
 
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
+## Check your access
 
-## Get started
+Load the token into the `TOKEN` environment variable in your shell, then run this command.
 
-<Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
+```bash
+curl https://app.runonplatform.com/api/v1/token \
+  -H "Authorization: Bearer $TOKEN"
+```
 
-    ```bash inline
-    npm install your-package
-    ```
-  </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
+Check that `data.organization.slug` matches your organization. The `data.permissions` array lists the permissions your token has across that organization.
 
-    ```bash inline
-    your-cli init
-    ```
-  </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
+## List your apps
 
-    ```bash inline
-    your-cli start
-    ```
-  </Step>
-</Steps>
+```bash
+curl https://app.runonplatform.com/api/v1/apps \
+  -H "Authorization: Bearer $TOKEN"
+```
 
-<Check>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+The JSON response contains a `data.apps` array with the apps your token can access. If an app is missing, check the organization and app access you chose when you created the token.
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Check>
+## Explore other endpoints
+
+Open the [API reference](/api-reference/overview) to try requests in your browser. When you finish testing, expand the token's row in **API** and click **Revoke token**.

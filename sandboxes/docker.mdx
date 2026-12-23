@@ -1,0 +1,49 @@
+---
+title: "Run a service with Docker Compose"
+sidebarTitle: "Docker Compose"
+description: "Start a container inside a sandbox, check it on port 3000 and open it privately on your computer."
+---
+
+[Create a sandbox](/sandboxes/quickstart) with the **Web app** profile, or select **Docker** under **Customize tools**. Enable [internet access](/sandboxes/networking) for the image download. This example runs inside a sandbox and needs no domain or public link.
+
+## Check Docker and create the project
+
+Open [SSH](/sandboxes/ssh) or **Console**. Check that the Docker daemon and Compose are available to `user`.
+
+```bash
+docker version
+docker compose version
+mkdir -p /home/user/compose-demo
+cd /home/user/compose-demo
+```
+
+Save the following file as `compose.yaml` and [upload it](/sandboxes/files) to `/home/user/compose-demo`. The service publishes the container's HTTP port on the sandbox's loopback address.
+
+```yaml
+services:
+  web:
+    image: nginx:alpine
+    ports:
+      - "127.0.0.1:3000:80"
+```
+
+## Start the service
+
+From the project directory, [check the Compose configuration](https://docs.docker.com/reference/cli/docker/compose/config/) and start the container in the background.
+
+```bash
+docker compose config
+docker compose up -d
+docker compose ps
+curl -i http://127.0.0.1:3000/
+```
+
+Look for a running `web` service and an HTTP 200 response. If the port is occupied, stop your earlier demo server or change `3000` in the file and rerun `docker compose up -d`. For startup problems, check `docker compose logs web`.
+
+## Open the page privately
+
+[Forward port 3000 over SSH](/sandboxes/previews#open-it-privately) from your computer. Visit `http://localhost:3000` and check for the nginx welcome page. Leave the tunnel open while you work.
+
+## Finish the demo
+
+Close the tunnel and run `docker compose down` from the same sandbox directory. Run `docker compose ps` again to confirm the service is gone. [Stopping the containers](https://docs.docker.com/reference/cli/docker/compose/down/) leaves the sandbox running, so [stop or delete the machine](/sandboxes/lifecycle) when you're finished.

@@ -1,0 +1,78 @@
+---
+title: "Run your first command in a sandbox"
+sidebarTitle: "Create a sandbox"
+description: "Start an Ubuntu sandbox, run Python from the console or API, and download the result."
+---
+
+A sandbox is a Linux machine with its own disk. You can run this example without a repository, an SSH key or internet access inside the sandbox.
+
+You'll need a [verified account](/account/sign-in) and permission to create sandboxes, run commands and read files. Check that your organization has billing details and a valid card under **Billing**.
+
+## Create the sandbox
+
+In the [dashboard](https://app.runonplatform.com), choose your organization and open **Sandboxes → Add sandbox**. The **Minimal** profile includes Python 3, so you can run this test offline on the smallest machine.
+
+| Setting | Choose |
+| --- | --- |
+| **Software profile** | **Minimal** |
+| **Name** | `first-run` |
+| **Machine size** | **Nano** |
+| **Lifetime** | **For 1 hour, then deleted** |
+| **Internet access** | Off |
+
+<Frame caption="Example settings for a one-hour test. Check the current rate in your dashboard.">
+  ![Machine settings for first-run with Nano selected, a one-hour lifetime and internet access off](/images/dashboard/sandbox-settings.png)
+</Frame>
+
+Review the rate next to **Machine size** and click **Create sandbox**. Platform bills by the second while the sandbox runs, with a 60-second minimum each time it starts.
+
+## Run Python
+
+Once the status shows **Running**, choose how to run the command. Both options print the result and save it to `answer.txt`.
+
+<Tabs>
+  <Tab title="Console">
+    Open **Console**, paste this command and press **Enter**.
+
+    ```bash
+    python3 -c "print(6 * 7)" | tee ~/answer.txt
+    ```
+
+    You should see `42` at the prompt.
+  </Tab>
+  <Tab title="REST API">
+    In your local terminal, set `SANDBOX_ID` to the **Identifier** under **Settings → Machine**. Set `TOKEN` to a dedicated [API token](/api-reference/overview) with `sandbox.read` and `sandbox.exec`.
+
+    ```bash
+    curl "https://app.runonplatform.com/api/v1/sandboxes/$SANDBOX_ID/exec" \
+      -H "Authorization: Bearer $TOKEN" \
+      -H "Content-Type: application/json" \
+      -d '{"command":"python3 -c \"print(6 * 7)\" | tee ~/answer.txt"}'
+    ```
+
+    Check that `data.exitCode` is `0` and `data.stdout` contains `42`.
+  </Tab>
+</Tabs>
+
+## Save the result
+
+Open **Files** in the dashboard. In `/home/user`, click **answer.txt** to check its contents or **Download** to keep a local copy.
+
+<Warning>
+  When the hour ends, Platform deletes the sandbox and its disk, even if you stopped it. Download your files or [take a snapshot](/sandboxes/snapshots) before then.
+</Warning>
+
+## Finish the test
+
+To end the test early, open **Settings → Delete sandbox**, type `first-run` and click **Delete sandbox**. Closing your browser leaves the machine running.
+
+To pause and return before the deadline, use **Settings → Power → Stop sandbox**, then **Resume sandbox** when you're ready. Your files stay on disk. Restart any processes you need.
+
+For a project with more dependencies, [choose a software profile](/sandboxes/profiles) or [upload your own files](/sandboxes/files).
+
+## Try a project
+
+- [Set up a development workspace](/sandboxes/development) with an editor and a project directory.
+- [Run a service with Docker Compose](/sandboxes/docker) and open it over an SSH tunnel.
+- [Test a web page offline](/sandboxes/browser-test) and download the screenshot.
+- [Send a file through the API](/sandboxes/file-api) and verify the downloaded bytes.

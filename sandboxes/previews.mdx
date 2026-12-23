@@ -1,0 +1,26 @@
+---
+title: "Preview a web server on a sandbox"
+sidebarTitle: "Ports and preview links"
+description: "Open a service privately over SSH or share one port with a temporary link."
+---
+
+Start a server in your sandbox. The [console example](/sandboxes/console#keep-a-service-running) serves a test page on port `3000`. Check it from inside the sandbox before forwarding it.
+
+## Open it privately
+
+1. [Add your SSH key](/sandboxes/ssh) and open **Overview → Port previews → Manage links**.
+2. Run the displayed command on your computer. Keep the gateway port and destination from the dashboard. The forwarding part looks like `-L 127.0.0.1:3000:localhost:3000`.
+3. Leave the SSH session open and visit [http://localhost:3000](http://localhost:3000) in your local browser. If port 3000 is in use locally, change the first port to `3001` and open `http://localhost:3001` instead.
+4. Close the SSH session to end the tunnel. The server inside the sandbox can keep running.
+
+## Share a temporary link
+
+Public links require approval for each sandbox. Open **Overview → Port previews → Manage links**. If links are disabled, [ask support](/account/support) about access and include the **Identifier** under **Settings → Machine**.
+
+<Warning>
+  Anyone with the link can reach that port. Serve only the files you intend to share. Keep private tools, credentials and admin pages off the shared port.
+</Warning>
+
+On an approved, running sandbox, enter the **Port** and click **Create 15-minute link**. Open it yourself before sharing it. Click **Revoke current link** to end access early.
+
+A new link revokes the previous one. Links share a 64 MiB transfer allowance per 15-minute window. For longer sessions or private work, use the SSH tunnel.

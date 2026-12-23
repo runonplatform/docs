@@ -1,0 +1,27 @@
+---
+title: "Redirect an old URL"
+sidebarTitle: "Redirects"
+description: "Send an old path to a new address and test the rule before making the redirect permanent."
+---
+
+For a second domain that should always lead to your primary domain, use **Domains → Add domain** and verify the new name. Other addresses redirect to the primary one. Use **Tools → Redirects** for changes to individual pages or groups of URLs.
+
+## Move a section of a site
+
+Suppose your help pages moved from `/help/` to `/guides/` and the rest of each path should stay the same.
+
+1. Open **Tools → Redirects → Create redirect** in the environment serving the old URLs.
+2. Set **Source URL pattern** to `example.com/help/*`. Leave off the protocol.
+3. Set **Destination URL** to `https://example.com/guides/$1`. The first `*` supplies `$1`. A second wildcard would supply `$2`.
+4. Check **Preview**, choose a temporary redirect such as **302** and give the rule a name. Review **Keep the query string** if you use campaign parameters.
+5. Click **Deploy redirect**. The change takes effect without restarting the site.
+
+## Check the result
+
+Under **Test a redirect**, enter `https://example.com/help/install` and click **Test URL**. Expect `https://example.com/guides/install`. Test a URL outside that folder and another with a query string.
+
+- Rules run in list order. The first match wins. Move a specific exception above a broad rule.
+- Matching ignores letter case and includes the query string. A pattern ending exactly in `/contact` can miss `/contact?ref=1`.
+- Check that the destination doesn't match a rule that sends it back to the source.
+
+When you're sure the move is permanent, edit the redirect, select **301** and click **Save redirect**. A browser may keep a permanent redirect even after you delete it.

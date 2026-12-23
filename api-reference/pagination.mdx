@@ -1,0 +1,48 @@
+---
+title: "Read every page of apps"
+sidebarTitle: "Pagination and filters"
+description: "Filter a list, follow its page count and produce an inventory of the apps your token can see."
+---
+
+Use a terminal with Bash, `curl` and `jq`. Follow the [API quickstart](/quickstart) to set `TOKEN` with `project.read`. These requests only read data.
+
+## Inspect a page
+
+```bash
+BASE=https://app.runonplatform.com/api/v1
+curl -fsS -G "$BASE/apps" \
+  -H "Authorization: Bearer $TOKEN" \
+  --data-urlencode "q=shop" \
+  --data-urlencode "page=1" |
+  jq '.data | {page, pages, pageSize, total, apps: [.apps[].slug]}'
+```
+
+`q` matches an app's name or address. Remove it to list all apps available to your token. `total` counts matching apps across pages. `pageSize` is the maximum on one page. A list of zero matches can be valid.
+
+## Export a complete inventory
+
+Save this as `list-apps.sh` and run it with `bash list-apps.sh`. It prints a tab-separated ID, slug and name for each visible app. The script stops on a failed request instead of treating it as the last page.
+
+```bash
+set -euo pipefail
+BASE=https://app.runonplatform.com/api/v1
+page=1
+while true; do
+  response=$(curl -fsS "$BASE/apps?page=$page" \
+    -H "Authorization: Bearer $TOKEN")
+  pages=$(jq -er '.data.pages' <<< "$response")
+  jq -r '.data.apps[] | [.id, .slug, .name] | @tsv' <<< "$response"
+  if (( page >= pages )); then
+    break
+  fi
+  page=$((page + 1))
+done
+```
+
+Check the exit status before using the output. If apps changed during the export, rerun it and compare unique IDs with `data.total`. Use stable IDs in scripts that will change a resource later.
+
+## Apply the pattern to other lists
+
+For [backups](/api-reference/backups), use `data.backups`. For deployments, use `data.deployments`. Keep any filters the same across pages. For example, a backup request can use `kind=manual` and dates in `from` and `to`. The default time zone for those dates is UTC.
+
+Check each endpoint's parameters before reusing the loop. Some operations return a single resource or an unpaginated list.

@@ -1,0 +1,24 @@
+---
+title: "Limit repeated sign-in attempts"
+sidebarTitle: "Rate limiting"
+description: "Count requests to a specific path and slow repeated attempts without limiting the rest of the site."
+---
+
+Check **Analytics → Requests** first to see the path and method your sign-in form uses. For WordPress, a typical login submits a `POST` to `/wp-login.php`.
+
+## Create a scoped rule
+
+1. Select the environment and open **Security → Rate limiting → Create rule**.
+2. Set **URI path** equals `/wp-login.php`. Click **And** and add **Request method** equals `POST`. This leaves ordinary page views outside the count.
+3. Under **When rate exceeds**, choose a number of requests and a period. The example allows five matching requests in one minute.
+4. Choose **Block** and set **For duration** to ten minutes. Review the match and click **Deploy**.
+
+![Example rate limit with five requests per minute and a ten-minute block](/images/dashboard/rate-limit.png)
+
+## Check for unintended limits
+
+Only matching requests count. A blocked visitor gets a **429 Too Many Requests** response for matching requests during the block. Check **Analytics → Security** and adjust the threshold if legitimate users are affected.
+
+Counters are approximate and local to each edge. People behind a shared address can contribute to the same count, and IPv6 addresses can be grouped by network. Set thresholds using your own traffic. This example is a starting point.
+
+If the rule never matches, check the exact path and method and look for an earlier [firewall rule](/app-hosting/security/firewall) that skips rate limiting.

@@ -1,0 +1,32 @@
+---
+title: "Go live with an existing domain"
+sidebarTitle: "Launch checklist"
+description: "Move visitors from an existing site, test the production domain and keep a way back if something goes wrong."
+---
+
+If your domain already serves a live site, keep the old host available while you prepare the new one. Choose a quiet time to switch. For a new domain with no existing traffic, you can go straight to [Connect a domain](/app-hosting/domains).
+
+## Before the switch
+
+1. **Record the current setup.** Save the existing DNS values and nameservers. Note which host receives uploads, orders, registrations or form submissions. Decide who can pause writes and who can change DNS.
+2. **Test the new site.** Rehearse on [staging](/app-hosting/staging). Open a bookmarked URL, load an image, sign in and complete the main visitor journey. Use test payment and email settings. For WordPress, [check imported content](/app-hosting/wordpress/import) and turn off any test [maintenance page](/app-hosting/wordpress/utilities#schedule-maintenance) when you're ready.
+3. **Check production separately.** Confirm the release in **Tools → Deploys** where available. Review [environment variables](/app-hosting/variables), [scheduled jobs](/app-hosting/cron) and [private access](/app-hosting/security/access). Keep the old and new sites from processing the same real job twice.
+4. **Save a recovery point.** Back up the old site. Pause edits and new transactions on the source for the final transfer. Check a recently changed record on the new site, then [back up production](/app-hosting/backups).
+
+## Switch traffic
+
+Choose one DNS change. If you're keeping the provider, apply all the address records shown under **Domains**. If you're moving the whole zone, [copy mail and verification records](/app-hosting/dns-mail) and review [DNSSEC](/app-hosting/dns#set-up-dnssec) before changing nameservers.
+
+Click **Verify** for each hostname. Check [HTTPS certificates](/app-hosting/security/certificates) and the [primary domain](/app-hosting/primary-domain). Open both the root and `www` addresses if you connected both.
+
+## Check a real visit
+
+Open a signed-out browser window. Repeat the bookmarked page, sign-in and form checks. Confirm a test submission reaches the correct destination. If an embedded page or sign-in pop-up fails, review [security headers](/app-hosting/security/headers). Check [traffic and errors](/app-hosting/analytics/traffic) during the switch.
+
+Resume writes on the new site once you've confirmed it can receive them. Some visitors may still reach the old host while DNS answers are cached. Keep the old copy from accepting changes that would be lost.
+
+<Warning>
+  Switching DNS back doesn't move new orders or uploads back to the old site. Before reverting, pause writes and account for anything received since the switch.
+</Warning>
+
+Keep the old copy and backups through the transition. Before you [remove an environment](/app-hosting/settings), check that it no longer receives traffic or runs a job you need.

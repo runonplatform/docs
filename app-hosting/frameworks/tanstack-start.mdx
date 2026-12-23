@@ -1,0 +1,39 @@
+---
+title: "Deploy TanStack Start"
+sidebarTitle: "TanStack Start"
+description: "Use a Vite and Nitro build to serve a TanStack Start app and check a full page load after deployment."
+---
+
+Choose **TanStack Start** under **Sites → Add site**. You can run the [starter](/app-hosting/frameworks#create-the-site) without connecting a repository. For an existing app, check what your production build creates.
+
+## Build a Node.js server
+
+Platform's suggested command, `node .output/server/index.mjs`, matches a [TanStack Start build using Vite and Nitro](https://tanstack.com/start/latest/docs/framework/react/guide/hosting). If you already have this file after a build, skip the plugin change.
+
+For a Vite project, install `nitro` and add its plugin alongside your existing Start and React plugins. For example, the relevant part of `vite.config.ts` can look like this.
+
+```ts
+import { defineConfig } from 'vite'
+import { tanstackStart } from '@tanstack/react-start/plugin/vite'
+import react from '@vitejs/plugin-react'
+import { nitro } from 'nitro/vite'
+
+export default defineConfig({
+  plugins: [tanstackStart(), nitro(), react()]
+})
+```
+
+Check that the `build` script calls `vite build`. Run these commands in your project directory.
+
+```bash
+npm run build
+HOST=127.0.0.1 PORT=3000 node .output/server/index.mjs
+```
+
+Visit a route that loads data, reload it and navigate to another page. Stop the server with Ctrl+C and commit the project changes.
+
+## Choose the commands
+
+[Connect the repository](/app-hosting/github) and select the folder where you built the project. With an npm lockfile, keep `npm ci`, `npm run build` and `node .output/server/index.mjs`. [Create the site](/app-hosting/create) and check **Tools → Deploys**.
+
+If your build tool produces a different server, use the command you tested locally under [Tools → Application](/app-hosting/node/runtime). A server bundle that only exports a `fetch` handler needs an HTTP server to call it and serve the client assets. Verify both by reloading a nested page on the live domain.

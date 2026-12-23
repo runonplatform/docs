@@ -1,0 +1,35 @@
+---
+title: "Change the Node.js version or start command"
+sidebarTitle: "Node.js runtime"
+description: "Choose a Node.js version, restart your app and find its output when startup fails."
+---
+
+Use **Tools → Application** on a Node.js app, framework site or EmDash installation. **Tools → Deploys** controls how Platform builds code. **Application** controls how it runs.
+
+## Change the command
+
+1. Select the environment. Open **Runtime → Edit runtime settings**.
+2. Check **Node version** and **Start command**. Choose a program and its arguments, such as `node server.mjs` or `npm start`. For [frameworks](/app-hosting/frameworks), match the path to the build output.
+3. Click **Save and restart** when a brief interruption is acceptable. A Node.js version change triggers a safety backup.
+
+The program starts in `/data/site/app`. Put pipes, environment expansion or multiple commands in a script in your repository. The start command field doesn't interpret shell syntax. Make sure the server listens on `HOST` and `PORT`.
+
+## Check a restart
+
+For an app process change, click **Restart the app**. **Restart the site** restarts the whole machine. Both keep your files. After changing Node versions, rebuild native dependencies if needed.
+
+Connect over [SSH](/app-hosting/ssh) and inspect the last few lines of the log.
+
+```bash
+tail -n 50 /data/site/logs/app.log
+```
+
+Look for a missing entry file, a package built for a different Node version or an immediate process exit. Avoid sharing raw logs that contain credentials.
+
+## Keep uploads across releases
+
+<Warning>
+  A deployment replaces the app directory. Only **EmDash** carries the `uploads` directory into the next release. For a framework or custom Node.js app, move user uploads to durable storage such as an object storage bucket before deploying again.
+</Warning>
+
+Platform carries the site's `.env` and, if you selected SQLite, its `data.db` into the new release. Commit code changes to your repository. [Check what survives a deploy](/app-hosting/releases) before switching a site to GitHub.

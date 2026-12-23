@@ -1,0 +1,42 @@
+---
+title: "Deploy SvelteKit"
+sidebarTitle: "SvelteKit"
+description: "Build a SvelteKit Node server, test it locally and check form submissions on your domain."
+---
+
+The [SvelteKit starter](/app-hosting/frameworks#create-the-site) uses `node build`. For your own repository, use the [SvelteKit Node adapter](https://svelte.dev/docs/kit/adapter-node) to produce a server that this command can start.
+
+## Set up the adapter
+
+1. In the project directory, install the adapter if you don't already use it.
+
+   ```bash
+   npm install -D @sveltejs/adapter-node
+   ```
+
+2. Import `adapter` from `@sveltejs/adapter-node` in your SvelteKit configuration. Set the adapter to `adapter()`. For a project configured through Vite, the plugin call looks like this.
+
+   ```js
+   import { sveltekit } from '@sveltejs/kit/vite'
+   import adapter from '@sveltejs/adapter-node'
+
+   export default {
+     plugins: [sveltekit({ adapter: adapter() })]
+   }
+   ```
+
+   If your project uses `kit.adapter` in `svelte.config.js`, change that setting in place. Keep the rest of your configuration.
+3. Build the project and start the result locally.
+
+   ```bash
+   npm run build
+   HOST=127.0.0.1 PORT=3000 node build
+   ```
+
+Open `http://127.0.0.1:3000` and check a page that loads data from the server. Stop the server with Ctrl+C and commit your configuration and lockfile.
+
+## Publish and test a form
+
+[Create a site](/app-hosting/create) with **SvelteKit** and [connect the repository](/app-hosting/github). For an npm project with a lockfile, use `npm ci` and `npm run build`. If you changed the adapter's output directory, change **Start command** to match.
+
+Once your domain is connected, try a form submission. If SvelteKit rejects a same-site form as cross-origin, check the URL it expects. For a site with one canonical address, set the [runtime variable](/app-hosting/variables) `ORIGIN` to the full origin, such as `https://example.com`. Give staging its own origin and repeat the test there.

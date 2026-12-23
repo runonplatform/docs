@@ -53,3 +53,17 @@ Install our GitHub app from your [dashboard](https://dashboard.mintlify.com/sett
 
 ### Resources
 - [Mintlify documentation](https://mintlify.com/docs)
+
+## Refresh the Platform API reference
+
+The [API reference](https://runonplatform.com/docs/api-reference/overview) uses the Mintlify site’s `/docs` base path. Keep page paths relative to the site root in `docs.json`.
+
+Mintlify generates endpoint pages from `api-reference/openapi.json`. After an API change, run these commands from this repository with the updated dashboard running locally.
+
+```sh
+node scripts/sync-openapi.mjs http://localhost:5173
+mint validate
+mint broken-links
+```
+
+To work offline, replace the URL with the path to a local OpenAPI JSON export. The script builds the API reference groups in `docs.json` from each operation’s `x-navigation` labels and preserves the authored guides. Omit the URL to fetch the deployed schema from `https://app.runonplatform.com`. The script uses the public schema and keeps the production API address in examples. Review the generated diff and include it in the docs release. Edit the route definitions in the dashboard to change endpoint content.

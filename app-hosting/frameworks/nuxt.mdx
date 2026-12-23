@@ -1,0 +1,34 @@
+---
+title: "Deploy Nuxt"
+sidebarTitle: "Nuxt"
+description: "Publish a Nuxt server build and diagnose a missing .output directory or an incorrect port."
+---
+
+Choose **Nuxt** under **Sites → Add site**. Use the [starter](/app-hosting/frameworks#create-the-site) to try a sample site, or follow this guide for an existing Nuxt repository.
+
+## Build for Node.js
+
+Check that `npm run build` runs `nuxt build`. The [Nuxt Node.js server preset](https://nuxt.com/docs/4.x/getting-started/deployment) produces a server entry and public assets under `.output`. A project set up to run only `nuxt generate` needs a server build to use the Platform default.
+
+From a clean checkout with an npm lockfile, run these commands in your app folder.
+
+```bash
+npm ci
+npm run build
+ls .output/server/index.mjs
+HOST=127.0.0.1 PORT=3000 node .output/server/index.mjs
+```
+
+Open `http://127.0.0.1:3000`. Load a page directly and test a server route if the project has one. Stop the process with Ctrl+C.
+
+## Publish the project
+
+1. Choose the Node.js version you used locally and [connect the repository](/app-hosting/github). Set **Folder** to the directory where you ran the build.
+2. Keep `npm ci` for installation, `npm run build` for the build and `node .output/server/index.mjs` for startup. Enter the start command without the local host and port.
+3. [Complete setup](/app-hosting/create) and open **Tools → Deploys**. Check the commit and build log, then open **Visit site** and repeat your route test.
+
+## If the server starts but requests fail
+
+Check the [app log](/app-hosting/node/runtime#check-a-restart) for the listening address. Platform sets `HOST` and `PORT` for you. If you carried over `NITRO_HOST` or `NITRO_PORT` from another deployment, check for an override.
+
+If the server file is missing altogether, check the build log for a preset aimed at another provider. Rebuild for Node.js and verify the path locally before redeploying.

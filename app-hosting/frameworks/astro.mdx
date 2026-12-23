@@ -1,0 +1,46 @@
+---
+title: "Deploy Astro"
+sidebarTitle: "Astro"
+description: "Build an Astro site with a standalone Node.js server and verify that both routes and static assets load."
+---
+
+Platform starts Astro with `node ./dist/server/entry.mjs`. If you choose the [Astro starter](/app-hosting/frameworks#create-the-site), you can keep the suggested commands. For an existing site, first check whether your build produces that file.
+
+## Configure the Node adapter
+
+In your project directory, install the [Astro Node adapter](https://docs.astro.build/en/guides/integrations-guide/node/) if it's missing.
+
+```bash
+npm install @astrojs/node
+```
+
+For a server-rendered site, merge these settings into `astro.config.mjs`. Keep any integrations you already use.
+
+```js
+import { defineConfig } from 'astro/config'
+import node from '@astrojs/node'
+
+export default defineConfig({
+  output: 'server',
+  adapter: node({ mode: 'standalone' })
+})
+```
+
+The standalone server handles both page requests and built assets. Middleware mode needs a separate server to accept connections.
+
+## Test and deploy
+
+1. Run the production build locally. The last command should keep running.
+
+   ```bash
+   npm run build
+   HOST=127.0.0.1 PORT=4321 node ./dist/server/entry.mjs
+   ```
+
+2. Open `http://127.0.0.1:4321`. Check a server-rendered page and an image or stylesheet. Stop the server with Ctrl+C.
+3. Commit the configuration, `package.json` and lockfile. In **Sites → Add site → Astro**, select your [GitHub repository](/app-hosting/github). For an npm project with a lockfile, use `npm ci` and `npm run build`.
+4. Leave **Start command** as `node ./dist/server/entry.mjs`. [Create the site](/app-hosting/create) and check **Tools → Deploys**.
+
+## If there is no server entry
+
+A directory of HTML files alone can't run this command. Check that the adapter loads in the project you selected under **Folder**. If you intentionally changed the output path, update the [start command](/app-hosting/node/runtime) to match the file you tested.

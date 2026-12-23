@@ -1,0 +1,34 @@
+---
+title: "Schedule a command with cron"
+sidebarTitle: "Cron jobs"
+description: "Run a shell command on a UTC schedule and check the exit status in the site's log."
+---
+
+Each environment has its own jobs. Copying production to staging leaves its schedule unchanged. If a job sends email or processes payments, check which services the environment connects to before enabling it.
+
+## Add a job
+
+1. Select your environment and open **Tools → Cron jobs → Add cron job**.
+2. Give it a name. Enter five fields for minute, hour, day of month, month and day of week. Times are in **UTC**.
+3. Enter a single shell command. Test it over [SSH](/app-hosting/ssh) first using the working directory shown under **Command**.
+4. Click **Add cron job** and check **Next run**. Adding or editing a job takes effect without restarting the site.
+
+![A WordPress cron job named Daily health check that runs wp core verify-checksums at 03:00 UTC](/images/dashboard/cron-job.png)
+
+| Schedule | When it runs |
+| --- | --- |
+| `0 3 * * *` | Daily at 03:00 UTC. |
+| `*/15 * * * *` | Every 15 minutes. |
+| `* * * * *` | Every minute, for example for `php artisan schedule:run` on Laravel. |
+
+## Check whether a job ran
+
+In the site's shell, run the following command.
+
+```bash
+tail -n 50 /data/site/logs/cron.log
+```
+
+Each run records the exit status and command output. Avoid printing secrets. If the previous run is still active when the next one is due, Platform skips the overlapping run. A run stops after an hour. Jobs pause while staging sleeps.
+
+On WordPress, keep a scheduled task runner enabled. If the dashboard says that nothing is running scheduled tasks, use **Add the WordPress scheduled tasks job**. Moodle includes its own [scheduled task](/app-hosting/moodle/quickstart#check-scheduled-tasks).

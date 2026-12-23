@@ -1,0 +1,40 @@
+---
+title: "Update EmDash and check published pages"
+sidebarTitle: "Updates and caching"
+description: "Rebuild an EmDash installation, verify the running version and check what visitors see after an edit."
+---
+
+First check **Tools → Deploys**. If the site uses GitHub, update the repository that supplies the next release. For an installation you edit on the site, use the site's shell.
+
+## Test the update
+
+[Back up the environment](/app-hosting/backups) and try the change on [staging](/app-hosting/staging) first. Check that you can view a post, load a media file and open `/_emdash/admin` before the change.
+
+<Tabs>
+  <Tab title="Installed by Platform">
+    Connect over [SSH](/app-hosting/ssh) and run the commands one at a time. Stop if any step fails.
+
+    ```bash
+    cd /data/site/app
+    npm ls emdash
+    npm update emdash
+    npm run build
+    npm ls emdash
+    ```
+
+    Compare the two versions. The update respects the version range in `package.json`. After a successful build, open **Tools → Application** and click **Restart the app**.
+  </Tab>
+  <Tab title="Deployed from GitHub">
+    Run `npm update emdash` and `npm run build` in your local project. Review the package and lockfile changes, commit them and [deploy the branch](/app-hosting/github#deploy-to-an-existing-site).
+
+    Check **Tools → Deploys → Log** for the commit and build result. The deployment starts the new release for you.
+  </Tab>
+</Tabs>
+
+Reopen the same post and media file and check the admin area. If the app won't start, check [the app log](/app-hosting/node/runtime#check-a-restart) before retrying.
+
+## Compare the editor and visitor views
+
+On a Platform installation with Valkey, EmDash can cache public pages. Signed-in editors see updates immediately. The default page lifetime is 60 seconds. Open a private window and revisit the page after that interval.
+
+To adjust the lifetime, set the [environment variable](/app-hosting/variables) `PLATFORM_PAGE_CACHE_SECONDS` to a number of seconds between `1` and `3600`. If a page still looks old, check the separate [edge cache](/app-hosting/edge-cache).

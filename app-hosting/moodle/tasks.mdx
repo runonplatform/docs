@@ -1,0 +1,31 @@
+---
+title: "Troubleshoot Moodle scheduled tasks"
+sidebarTitle: "Scheduled tasks"
+description: "Find out whether a delayed course task is waiting for Platform cron or for Moodle's own schedule."
+---
+
+Two schedules control when work happens. Platform starts Moodle's task runner every minute. Moodle decides which individual tasks are due. Check both before adding another job.
+
+## Check the task runner
+
+1. Open the Moodle site and select the affected environment. If you're testing on staging, [keep it awake](/app-hosting/staging#keep-staging-awake-during-a-test) while you investigate.
+2. Open **Tools → Cron jobs**. Find **Moodle scheduled tasks**. Check the switch is on and **Next run** shows a time.
+3. Compare the schedule with `* * * * *` and the command with `php admin/cli/cron.php`. If the original job is paused, enable it. If it was removed, [add it back once](/app-hosting/cron).
+4. After the next run, [connect over SSH](/app-hosting/ssh) and inspect the latest entries.
+
+```bash
+tail -n 50 /data/site/logs/cron.log
+tail -n 30 /data/site/logs/php-error.log
+```
+
+Match the time of the run to the first relevant error. A long-running invocation can cause the next one to be skipped. Check for a still-running task before trying anything manually.
+
+## Check the task inside Moodle
+
+Sign in to Moodle as an administrator. Open [Site administration → Server → Tasks → Scheduled tasks](https://docs.moodle.org/en/Scheduled_tasks). Find the affected task. Check that it's enabled, when it last ran and when it's due again.
+
+If only one task is late, investigate its schedule and plugin before changing the site's cron job. If all tasks stopped after a PHP change, compare the [PHP version and settings](/app-hosting/php/versions) with the working environment.
+
+## Verify the fix
+
+Wait until the individual task is due. Check that its last run advances and that the expected result appears in Moodle. For a task that sends notifications, use a test course and recipient. Avoid starting a second copy to force delivery.

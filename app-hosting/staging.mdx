@@ -1,0 +1,33 @@
+---
+title: "Test changes in a staging environment"
+sidebarTitle: "Staging and copies"
+description: "Use a second environment for tests, choose what to copy and keep live data safe."
+---
+
+Production serves your visitors. Staging has its own address, files, database and access list. For plugin and theme tests, see [WordPress staging](/app-hosting/wordpress/staging).
+
+## Set up staging
+
+From **Sites**, open the site and click **Add staging** beside **Production**. Confirm with **Add staging environment**. If staging already exists, select **Staging** in the environment switcher.
+
+Open **Visit site** when it's ready. For a private environment, use the email address that created it. Add other testers in [Security → Access](/app-hosting/security/access).
+
+## Decide what to copy
+
+A fresh environment is enough for testing an installation. To reproduce a problem with existing content, open the site's **Staging** tab. Look at the source and destination in the copy heading.
+
+<Warning>
+  A copy replaces the destination's files and database and signs users out. Copying staging to production can discard live orders, sign-ups or edits. For a code-only change, deploy the tested commit instead.
+</Warning>
+
+1. Make sure the source is running. Under **Copy production to staging**, type `staging` and click **Copy production to staging**.
+2. Wait for **Last copy** to finish. The destination goes offline briefly. Platform saves its previous state in [Backups](/app-hosting/backups).
+3. Check the staging URL. Review environment-specific [variables](/app-hosting/variables) and [cron jobs](/app-hosting/cron) separately. These stay with each environment.
+
+When staging follows a Git branch, it redeploys its own code after the copy. If production follows a repository, release changes through its [production branch](/app-hosting/github#deploy-to-an-existing-site). Copying staging over that deployment is unavailable.
+
+## Keep staging awake during a test
+
+Open **Staging → Automatic sleep**. Set **Sleep after** and click **Save**. A visit wakes a sleeping site. You can also click **Wake now**. For a long test or a scheduled job, click **Keep awake for 4 hours**. Jobs pause while staging sleeps.
+
+Where **Reset staging** is available, it reinstalls the application and erases staging's files and database. Back up anything you need first. Production stays unchanged.

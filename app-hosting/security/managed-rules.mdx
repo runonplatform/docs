@@ -1,0 +1,31 @@
+---
+title: "Tune managed rules and attack protection"
+sidebarTitle: "Managed rules and attacks"
+description: "Investigate a false positive, change one managed rule or respond to a surge of requests."
+---
+
+## Find the rule that matched
+
+Open **Analytics → Security** and choose the period when the problem happened. Check the path, action and rule. A 403 from your application may have no matching firewall event.
+
+Open **Security → Managed rules**. Use **Matched** to narrow the list to recent activity, **Changed** to review overrides or search by rule name.
+
+![Managed rules list with the WordPress group expanded, match counts and actions for each rule](/images/dashboard/waf.webp)
+
+## Change one action
+
+Expand the group. Select **Log** to record a match while you investigate a legitimate request. **Challenge** checks the browser, **Puzzle** asks the visitor to solve a challenge and **Block** refuses the request. **Off** disables that rule.
+
+Wait for **Saved** or click **Save** if shown. Repeat the request and inspect the event. Choose **Default** to return the rule to Platform's managed action. Check for an earlier [firewall exception](/app-hosting/security/firewall) if no event appears.
+
+## Respond to a traffic surge
+
+Open **Security → Attack protection**. Compare the last 24 hours with [traffic and server errors](/app-hosting/analytics/traffic).
+
+![Attack protection with Automatic selected and Always on and Off available](/images/dashboard/attack.webp)
+
+- **Automatic** responds when a flood overwhelms your site. It can limit specific sources or check browsers more broadly.
+- **Always on** checks browsers even when traffic is normal. Test integrations that call the site without a browser.
+- **Off** stops this flood response. Your firewall and rate limits still apply.
+
+Choose a mode and click **Save**. Requests answered from the edge cache don't need this check. During overload, a visitor who passed the check may still receive a 429 response. Set up [email alerts](/app-hosting/analytics/alerts) to hear when automatic protection steps in.

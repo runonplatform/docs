@@ -1,0 +1,38 @@
+---
+title: "Run Laravel migrations and scheduled tasks"
+sidebarTitle: "Migrations and scheduling"
+description: "Check pending migrations, apply a reviewed schema change and confirm that Laravel's scheduler is running."
+---
+
+Platform runs the initial migrations when it [installs Laravel](/app-hosting/laravel/quickstart). For later changes, run Artisan in the environment that has the new code and the database you intend to change.
+
+## Review and apply migrations
+
+1. Start in [staging](/app-hosting/staging). Open **Tools → SSH**, [connect to the site](/app-hosting/ssh) and inspect the migration list.
+
+   ```bash
+   cd /data/site/app
+   php artisan migrate:status
+   ```
+
+2. Review the pending [Laravel migrations](https://laravel.com/docs/12.x/migrations). Check changes that remove columns or rewrite existing rows. Confirm that the current and previous application versions can work with the resulting schema.
+3. [Take a backup](/app-hosting/backups) and wait for it to finish. In the same environment, run the migration and check the result.
+
+   ```bash
+   php artisan migrate
+   php artisan migrate:status
+   ```
+
+4. Check that the intended migrations ran. Exercise a page that reads and writes the affected data. Repeat the review and backup in production before applying the tested change there. Verify the destination before accepting any Artisan prompt.
+
+<Warning>
+  Replacing the application code leaves the database schema in place. Restoring a backup can overwrite newer records. Decide how you'll recover both code and data before applying a destructive migration.
+</Warning>
+
+## Set up the scheduler
+
+Run `php artisan schedule:list` from the project directory. Check the [tasks Laravel expects to run](https://laravel.com/docs/12.x/scheduling).
+
+Open **Tools → Cron jobs**. If no existing job runs the scheduler, [add one](/app-hosting/cron) with schedule `* * * * *` and command `php artisan schedule:run`. Laravel decides which tasks are due each minute.
+
+Confirm the **Next run** time, then check `/data/site/logs/cron.log` and the result of a scheduled task. On staging, [keep the site awake](/app-hosting/staging#keep-staging-awake-during-a-test) for the test. Use test recipients and services for tasks that contact customers.

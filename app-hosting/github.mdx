@@ -1,0 +1,35 @@
+---
+title: "Deploy from GitHub"
+description: "Connect a repository to an app, deploy a branch and check the build log."
+---
+
+GitHub deployments are available for [web frameworks](/app-hosting/frameworks), [Node.js apps](/app-hosting/node/quickstart), [PHP apps](/app-hosting/php/quickstart) and [EmDash](/app-hosting/emdash/quickstart).
+
+## Give Platform access
+
+You can deploy a public repository manually without connecting an account. For private repositories or automatic deployments on push, open **Settings → GitHub** in the [dashboard](https://app.runonplatform.com). Click **Connect GitHub** and choose the repositories your organization can use.
+
+## Choose the project
+
+For a new site, open **Sites → Add site**, choose your app and fill in **Code source**. Select **Deploy from a GitHub repository** if you see a choice. A custom Node.js app always requires a repository.
+
+| Field | What to enter |
+| --- | --- |
+| **GitHub repository** | The owner and repository name, such as `acme/store`, or the GitHub URL. |
+| **Branch** | The branch to deploy, such as `main`. |
+| **Folder** | The project folder, such as `apps/store`. Leave this blank for the repository root. |
+
+![Next.js code source using the main branch and apps/store folder of acme/store, with install, build and start commands](/images/dashboard/github-source.png)
+
+If several apps share a lockfile, [choose the workspace folder](/app-hosting/monorepos) before you set the commands. Check the install and build commands before creating the site. Platform runs each program with its arguments. For multiple steps, put them in a script in your repository and call that script.
+
+## Deploy to an existing site
+
+1. Open the site and select **Production** or **Staging**. Each environment has its own deployment settings.
+2. Go to **Tools → Deploys**. Expand **Connect a repository** or **Repository settings** and enter the project details.
+3. To deploy on push, select **Deploy every time this branch is pushed to**. Click **Save repository settings**.
+4. To publish the current commit, click **Deploy main now**. The button shows your selected branch. Saving settings alone leaves the current release in place.
+
+## Check the release
+
+Click the deployment time in **Tools → Deploys** to open the **Build log**. Check that the commit matches the one you intended to publish. When the status shows **Deployed**, open the site to check your change. A failed build leaves the previous version running. Before your first release, [check which files the deployment replaces](/app-hosting/releases).

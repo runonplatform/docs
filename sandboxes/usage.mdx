@@ -1,0 +1,31 @@
+---
+title: "Monitor sandbox usage and spending"
+sidebarTitle: "Usage and spend caps"
+description: "Read resource graphs, check running charges and set a monthly cap for the organization."
+---
+
+## Check a machine
+
+Open **Analytics** in a sandbox. Choose the last hour, six hours or day. Samples arrive about every 30 seconds, so a new machine can show **Nothing measured yet**.
+
+- Compare **Processor** with the load graph. Sustained load above the vCPU count means programs are waiting for CPU time.
+- Check **Memory** and **Disk** separately. Deleting files frees disk space. If memory is tight, stop a process or [start a larger sandbox from a snapshot](/sandboxes/snapshots).
+- Compare sent and received traffic with recent package installations, file transfers or tests.
+
+## Understand the charges
+
+Running time is billed by the second, with a 60-second minimum each time a sandbox starts. Two separate 20-second runs count as 120 billable seconds. Check the amount shown on the sandbox overview if you have billing access.
+
+Stopping ends the current run. Saved snapshots continue to incur storage charges until you delete them. Invoices group running time by machine size and list snapshot storage separately. Resource graphs show how busy the machine was. Running time determines the compute charge even when CPU usage is low.
+
+## Set a monthly cap
+
+1. Open **Billing → Spend cap** for the organization.
+2. Enter the monthly amount in the billing currency and click **Save cap**. It applies to sandbox running time across the organization for a UTC calendar month. Site plans and snapshot storage are outside the cap.
+3. Watch for emails at 80% and when the cap is reached. Check which sandboxes are still running.
+
+<Note>
+  Usage collection and stopping take time. The final charge can exceed the cap by a few minutes of running time. Leave room for this when choosing a limit.
+</Note>
+
+At the cap, running sandboxes stop and new starts are blocked. Files stay on disk until deletion or expiry. When the next month starts or a billing manager increases the cap, [resume the machines](/sandboxes/lifecycle) you need. They stay stopped until you do.

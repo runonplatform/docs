@@ -1,0 +1,36 @@
+---
+title: "Investigate traffic and request errors"
+sidebarTitle: "Traffic and requests"
+description: "Trace a failing URL, see which security rule matched and check whether a domain receives DNS queries."
+---
+
+Select the affected environment under **Sites**. Open **Analytics → Traffic** and choose a time range covering the issue. Keep that range as you switch views.
+
+![Traffic analytics with request and visitor totals, cache hits, server errors and response times](/images/dashboard/traffic.webp)
+
+**Requests** includes individual files and pages. **Visitors** counts distinct addresses, so several people on one connection may count as one visitor. Compare typical response times with the slowest requests to see whether the delay is widespread.
+
+## Find requests that failed
+
+1. Click **Server errors** or open **Requests** and select **Server (5xx)** under **Any status**. On a small screen, open **Filter requests** first.
+2. Enter part of the path, such as `/checkout`. Narrow the method, visitor or cache result if needed. Click **Apply**.
+3. Open a matching entry and record the time, path and status. Compare them with the [last deploy](/app-hosting/deployments) and [resource usage](/app-hosting/analytics/resources).
+4. Use **Clear all** before comparing with normal traffic.
+
+Request history covers 90 days. Paths omit the query string. Treat request details as private and redact personal information before sharing a screenshot.
+
+## Investigate a blocked request
+
+For a 403, 429 or unexpected challenge, open **Analytics → Security**. Select the time range and click a value or use **Add filter** to narrow by action, path or address. Events must match all active filters.
+
+![Security events grouped by blocked, challenged, logged and skipped actions](/images/dashboard/security.webp)
+
+Find the matching rule before editing [firewall rules](/app-hosting/security/firewall), [rate limits](/app-hosting/security/rate-limits) or [managed rules](/app-hosting/security/managed-rules). A request reaching the application can also produce a 403 or 429.
+
+## DNS lookups
+
+For [DNS hosted by Platform](/app-hosting/dns), open **Analytics → DNS** and choose the domain. **NXDOMAIN** shows the share of lookups for names that don't exist. Check the spelling of the queried name and click **View records** to look for a missing entry.
+
+![DNS analytics for example.com showing the lookup count, unique names and a chart of NXDOMAIN responses](/images/dashboard/dns.webp)
+
+DNS resolvers reuse answers. A quiet period here can coincide with steady web traffic.

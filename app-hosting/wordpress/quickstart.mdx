@@ -1,0 +1,48 @@
+---
+title: "Create a WordPress site"
+sidebarTitle: "Create a site"
+description: "Install WordPress, connect your domain and open WP Admin from the Platform dashboard."
+---
+
+You'll need a domain you control and a [verified Platform account](/account/sign-in). In the [dashboard](https://app.runonplatform.com), select your organization and check **Billing** for up-to-date billing details and a valid card.
+
+## Set up WordPress
+
+<Steps>
+  <Step title="Choose WordPress">
+    Open **Sites**, click **Add site** and choose **WordPress**.
+  </Step>
+  <Step title="Name the site">
+    Enter a **Site label** such as `Field Notes`. Platform suggests a **Short name** like `field-notes` for staging and SSH. You can change it before creating the site.
+
+    In **Domain**, enter your root domain, such as `example.com`. Leave off `https://`, `www` and any path.
+
+    ![Site details showing the label Field Notes, the suggested short name field-notes and the root domain example.com](/images/dashboard/site-details.png)
+  </Step>
+  <Step title="Set up your administrator">
+    Check **Site name**, the title visitors see in WordPress. Choose a **WordPress admin username** and leave **WordPress admin password** blank to generate a password.
+
+    For a first site, you can keep the recommended PHP version and the included daily backups.
+
+    ![WordPress application settings with the admin password field left blank for Platform to generate it](/images/dashboard/wordpress-setup.png)
+  </Step>
+  <Step title="Review the first invoice">
+    Click **Continue to billing**. Review the plan, billing period and amount due before you click **Create site**.
+
+    Platform shows the generated password once. Save it in your password manager before you click **Continue to the site**.
+  </Step>
+</Steps>
+
+Platform charges your saved card for any amount due on the first invoice. Setup starts when payment clears. If the site shows **Awaiting payment**, click **Review payment** to check whether your bank needs approval.
+
+## Connect your domain
+
+Wait for **Running**, then [connect your domain](/app-hosting/domains). You can keep your current DNS provider or use the nameservers shown in **Overview**. If you're moving an existing WordPress site, [transfer your content](/app-hosting/wordpress/import) before changing DNS.
+
+## Check the live site
+
+Once **Domains** shows **Verified**, click **Visit site**. Check that your domain opens over HTTPS and displays your WordPress site. Click **WP Admin** in the dashboard to start editing.
+
+<Card title="Test changes in staging" icon="clone" href="/app-hosting/wordpress/staging" horizontal>
+  Try a plugin or theme on a private copy of your site.
+</Card>

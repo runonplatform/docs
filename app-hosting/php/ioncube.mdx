@@ -1,0 +1,23 @@
+---
+title: "Why ionCube Loader isn't supported"
+sidebarTitle: "ionCube compatibility"
+description: "Check whether a PHP app, WordPress plugin or theme requires ionCube Loader and what to do if it does."
+---
+
+**Platform doesn't support ionCube Loader.** WordPress, Laravel, Moodle and custom PHP sites run on Platform's managed FrankenPHP runtime. This applies to both production and staging.
+
+## Why changing PHP versions won't help
+
+PHP files encoded with ionCube need the [ionCube Loader extension](https://www.ioncube.com/loaders.php) to run. Platform manages the extensions installed with [FrankenPHP](https://frankenphp.dev/docs/compile/) and doesn't provide a compatible Loader. Changing the [PHP version](/app-hosting/php/versions) or uploading a Loader file to your site won't enable it.
+
+## Before you move a site
+
+Check the requirements for the exact version of your app, plugins and theme. Look for `ionCube Loader` or `ionCube PHP Loader`. If a vendor lists ionCube as a requirement, ask whether they offer a version that runs without it.
+
+Test that version in [staging](/app-hosting/staging). Try the feature that depends on it, such as checkout or generating an invoice, before [switching your domain](/app-hosting/launch). If the vendor only offers an encoded version, you'll need to replace that component or host it somewhere that supports the required Loader.
+
+## If you see a Loader error
+
+1. Check the error message for a file path. For example, a path under `wp-content/plugins/` can identify the WordPress plugin that requires ionCube. If the page only shows a server error, check `/data/site/logs/php-error.log` over [SSH](/app-hosting/ssh).
+2. If the error started after a plugin or theme update, return to the last working version. For an app deployed from GitHub, [redeploy a compatible commit](/app-hosting/deployments#redeploy-a-known-commit).
+3. Repeat the action that failed and check the log for new ionCube errors. Test a replacement in staging before installing it on the live site.

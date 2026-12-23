@@ -1,0 +1,37 @@
+---
+title: "Control WordPress page and object caching"
+sidebarTitle: "Caching"
+description: "Keep personalized pages out of the page cache and use Valkey to reduce repeated database work."
+---
+
+Open your WordPress environment and select **Performance → Caching**. Page caching reuses a complete response. Object caching lets WordPress reuse data while it builds a fresh response.
+
+## Exclude a page from the cache
+
+On production, check **Serve visitors from the page cache**. Staging always has page caching off so you can see each change immediately.
+
+If a page shows a cart, a member's details or other personal content, add its path to **Never cache these paths**. Enter one per line. A path matches exactly unless you end it with `*`.
+
+```text
+/cart
+/cart/*
+/checkout
+/checkout/*
+/my-account/*
+```
+
+For example, `/cart/*` covers `/cart/summary`. Add `/cart` as well if the site serves the address without a trailing slash. Use the paths from your own site.
+
+![Cache exclusions for cart, checkout and account pages with Valkey object caching enabled](/images/dashboard/wp-caching.webp)
+
+Choose **Keep a cached page for at most** to limit how long a page can remain stale after an external change. Click **Save caching settings**.
+
+## Enable object caching
+
+Select **Valkey object cache** when available and save. Valkey uses memory and turning it on or off restarts the site. Check [resource usage](/app-hosting/analytics/resources) after the change.
+
+## Check the result
+
+Test with two separate browser sessions. Confirm that the cart or account page shows only the current visitor's information.
+
+If a public page stays stale, use **Clear page cache**, **Clear object cache** or **Clear all caches**, depending on what's enabled. Check the separate [edge cache](/app-hosting/edge-cache) and any overlapping rules if you still see the old version.

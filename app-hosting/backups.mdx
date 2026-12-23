@@ -1,0 +1,47 @@
+---
+title: "Back up a site and download a copy"
+sidebarTitle: "Backups and schedules"
+description: "Create a named restore point, choose how much history to keep and download your files and database."
+---
+
+Open **Sites**, choose your site and select **Production** or **Staging**. Each environment has its own **Backups** page. A production backup won't appear in the staging list.
+
+## Take a backup before a change
+
+1. Open **Backups**. Enter a note you'll recognize later, such as `Before the new checkout`.
+2. Click **Back up now**. The site stays online.
+3. Wait for that backup to finish before you update the site. Use the time and note to find it again.
+
+![Backups showing the latest backup, daily schedule and a note before the new checkout](/images/dashboard/wp-backups.webp)
+
+You can keep up to ten manual backups per site across production and staging. If you reach the limit, check both environments and [download a copy](#keep-a-copy-outside-platform) before removing a restore point you might need.
+
+## Find a restore point
+
+Use **Type** to choose **Manual** for a backup your team requested, **Scheduled** for an automatic backup or **Safety** for one taken before a change. Set **From** and **To**, then click **Search**. Check the time zone shown beside **Taken** when comparing the result with an incident.
+
+If a backup is missing, click **Clear** and check the selected environment. The summary count and latest completed backup cover the full history, even when you filter the list.
+
+## Choose a schedule
+
+Under **Automatic backups**, click **Change**. Check the price and retention shown for your environment, then click **Save schedule**. Scheduled backups start when the site is running.
+
+| Schedule | Automatic restore points |
+| --- | --- |
+| Daily | The latest 14 completed daily backups. |
+| Every 6 hours | Every 6 hours for 7 days, then 30 daily and 4 weekly points. |
+| Hourly | Hourly for 72 hours, then 30 daily, 8 weekly and 3 monthly points. |
+
+<Warning>
+  A shorter retention period can permanently remove older automatic backups. Download any copy you need to keep before you change the schedule.
+</Warning>
+
+## Keep a copy outside Platform
+
+Check the storage notice under the backup history. A copy held only on the same server can help undo a bad update, but would be lost with that server.
+
+1. Find a completed backup by date or note and click **Download**. Platform prepares the archives in the background.
+2. Open the download menu when it's ready. Save **Files** (`.tar.gz`) and **Database** (`.sql.gz`) if offered. Keep matching archives together.
+3. Check the downloads before the prepared links expire. They're available for a day. Store them somewhere private because they can contain site content and credentials.
+
+Environment variables managed in **Tools** are excluded. Keep the original values in your own secret manager. To use an existing restore point, follow [Restore a backup](/app-hosting/restore).

@@ -1,0 +1,94 @@
+---
+title: "Platform API"
+sidebarTitle: "Overview"
+description: "Create a token, make your first request and check access before changing a resource."
+---
+
+Use the REST API from a script or deployment pipeline, or [use the CLI](/api-reference/cli). To connect an AI assistant, follow the [MCP setup guide](/api-reference/mcp).
+
+## Try the API
+
+Open **Organization → Token** in the sidebar. Use `GET /token` to check your permissions. Click **Try it**, enter your bearer token and select **Send**.
+
+<Note>
+  The explorer sends requests to the live API through Mintlify’s proxy. Use a limited token. Requests that change resources take effect immediately.
+</Note>
+
+## Make your first request
+
+1. Open the [dashboard](https://app.runonplatform.com), select your organization and go to **Settings → API**.
+2. Click **Create token**, choose a lifetime and select the apps and permissions your integration needs. To list apps, give the token **Read** access to **Apps and environments**.
+3. Copy the token before leaving the page. Store it in a secret manager and load it into the `TOKEN` environment variable.
+4. List the apps your token can access.
+
+```bash
+curl https://app.runonplatform.com/api/v1/apps \
+  -H "Authorization: Bearer $TOKEN"
+```
+
+Use `https://app.runonplatform.com/api/v1` as the base URL. Send the bearer token with each request and set `Content-Type: application/json` when sending a JSON body.
+
+See [API tokens and logs](/account/tokens) to restrict a token, identify a failed request or revoke access.
+
+## Choose an app and environment
+
+`GET /apps` returns `data.apps`. Each app has a stable `id`, a `slug` and an `environments` array. Use the ID or slug for `{appId}`. Prefer the ID in scripts because a deleted app's slug can be reused.
+
+To list production backups for an app with the slug `shop`, run this command.
+
+```bash
+curl https://app.runonplatform.com/api/v1/apps/shop/environments/production/backups \
+  -H "Authorization: Bearer $TOKEN"
+```
+
+| Task | Request |
+| --- | --- |
+| Inspect the app | `GET /apps/shop` |
+| List domains and their web addresses | `GET /apps/shop/domains` |
+| Check HTTPS status | `GET /apps/shop/certificates` |
+| Create staging or return the existing environment | `PUT /apps/shop/environments/staging` |
+| Check the staging sleep timer | `GET /apps/shop/environments/staging/sleep` |
+| List staging deployments | `GET /apps/shop/environments/staging/deployments` |
+| Get the production backup schedule | `GET /apps/shop/environments/production/backups/schedule` |
+
+For a domain managed by an external DNS provider, use all the addresses in `data.edgeAddresses`. The singular `edgeAddress` contains only the first one. See [Connect a domain](/app-hosting/domains).
+
+Creating staging gives you a fresh install. To copy content, use `POST /apps/shop/copies` with both `source` and `destination`. A copy overwrites files and the database at the destination. This example previews the request without copying anything.
+
+```bash
+curl -X POST https://app.runonplatform.com/api/v1/dry-run/apps/shop/copies \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"source":"production","destination":"staging"}'
+```
+
+<Warning>
+  `DELETE /apps/shop` deletes the app and all its environments. To remove staging alone, use `DELETE /apps/shop/environments/staging`. Removing the last environment also removes the app.
+</Warning>
+
+Each endpoint lists its required permission. Your token can only use permissions you still hold. It stops working if you leave the organization. To revoke a token, expand its row under **API** and click **Revoke token**.
+
+## Check a request before sending it
+
+Insert `/dry-run` after `/api/v1` and keep the method, headers and body unchanged. For example, use `POST /api/v1/dry-run/apps` to check an app creation request.
+
+Look for the `x-dry-run: true` response header. A successful check returns `dryRun: true` and a `wouldRun` object with the method, path and permission. The API checks access and validates the body without running the operation. Conflicts such as a name already in use can still occur when you submit the real request.
+
+## Handle responses
+
+JSON responses put the result in `data`. A `202 Accepted` response means work is still in progress. When the response includes `data.statusUrl`, send a GET request to that path on the same dashboard host to check progress. See [Create a backup and wait for completion](/api-reference/backups).
+
+App, backup and deployment lists start at `page=1`. Use `data.pages`, `data.pageSize` and `data.total` to [read further pages](/api-reference/pagination).
+
+Errors include an `error` object with `code`, `message` and `requestId`. Validation errors can include `fields` with a message for each invalid field.
+
+| Status | What to check |
+| --- | --- |
+| 401 | Check that the token is valid and the authorization header is present. |
+| 403 | Check the token's permissions and IP restrictions. |
+| 404 | Check the identifier and app access. Resources outside your scope also return 404. |
+| 429 | Each token allows 300 requests per minute. Wait for the interval in `Retry-After` before retrying. |
+
+To diagnose a failed call, [trace the request and check when to retry](/api-reference/errors).
+
+Browse **Apps** in the sidebar for individual requests or [download the OpenAPI document](https://app.runonplatform.com/api/v1/openapi.json).

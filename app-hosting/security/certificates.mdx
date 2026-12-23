@@ -1,0 +1,32 @@
+---
+title: "Check a site's HTTPS certificate"
+sidebarTitle: "Certificates"
+description: "Check certificate issuance and renewal for each hostname and investigate an HTTPS warning."
+---
+
+Platform sets up HTTPS automatically when you [connect a domain](/app-hosting/domains). Check every address visitors use, including a name that redirects to your primary domain.
+
+## Check a hostname
+
+1. Open **Sites**, choose the production site and select **Security → Certificates**.
+2. Find the exact hostname. If the page asks you to finish verification, click **Manage domains** and complete the steps in **Domains** first.
+3. Check **Issuer**, **Expires** and **Edge coverage**. Coverage shows how many edge servers have installed the certificate. The page refreshes while work is in progress.
+4. Expand **Certificate details** to see issuance, renewal and last attempt dates. If an attempt failed, read the error and **Next retry**.
+
+## Decide what to do next
+
+| Status or message | Next step |
+| --- | --- |
+| **Pending**, **Validating** or **Issuing** | Leave the DNS records in place and allow the check to finish. |
+| **Deploying** or **Renewing** | Watch the coverage count and expiry date as the certificate rolls out. |
+| **Active** | Visit the exact HTTPS address and check the certificate your browser received. |
+| Failed or expired | Check the last error, DNS and any proxy in front of the site. Re-check after fixing the cause. |
+| The edge handles HTTPS for this name | Central renewal details are unavailable. Check the live address in your browser. |
+
+## Re-check after a DNS change
+
+Click **Re-check** beside the affected name. You need permission to manage domains. This checks whether the hostname reaches Platform and refreshes its status. A successful reachability check can still leave a certificate in progress.
+
+If the check fails, compare the hostname's A, AAAA and CNAME records with **Domains**. Check whether a proxy sends requests elsewhere. If the browser still warns after the status reaches **Active**, compare the issuer and expiry with the certificate in the browser. A test certificate is untrusted.
+
+[Contact support](/account/support) with the hostname, time, status, coverage and error if the warning persists. Leave private keys and account credentials out of the ticket.

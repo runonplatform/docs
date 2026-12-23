@@ -1,0 +1,32 @@
+---
+title: "Deploy React Router"
+sidebarTitle: "React Router"
+description: "Serve a React Router framework project with npm start and check that direct links work after a deploy."
+---
+
+This guide assumes your project builds a server module. For a working sample, choose **Sites → Add site → React Router** and [start from the sample project](/app-hosting/frameworks#create-the-site).
+
+## Point the start script at the server
+
+Run `npm run build` locally and find the server file in the output. Your project needs a program that listens for requests and loads that file. If you already use a custom server, keep it and check that it listens on `HOST` and `PORT`.
+
+For a project that uses [React Router App Server](https://reactrouter.com/api/other-api/serve), include `@react-router/serve` in the project dependencies. For example, if the build produces `build/server/index.js`, merge these scripts into `package.json`.
+
+```json
+{
+  "scripts": {
+    "build": "react-router build",
+    "start": "react-router-serve ./build/server/index.js"
+  }
+}
+```
+
+Run `npm start`. Open a nested route directly in a fresh tab, then reload it. This checks that your server can handle a request that didn't start on the home page.
+
+## Deploy the app
+
+1. In **Sites → Add site → React Router**, choose **Deploy from a GitHub repository** and [enter the branch and folder](/app-hosting/github#choose-the-project).
+2. With a committed npm lockfile, use `npm ci` and `npm run build`. Leave **Start command** as `npm start`.
+3. [Create the site](/app-hosting/create). Check the commit in **Tools → Deploys** and try the same nested route on your domain.
+
+If the deployment reports a missing module, compare the server path in `start` with the actual output. If the process exits immediately, check that your script starts an HTTP listener. A module that only exports a request handler needs a server to call it.

@@ -1,0 +1,36 @@
+---
+title: "Connect a domain"
+description: "Point your production domain at a Platform site and check that visitors can reach it over HTTPS."
+---
+
+In the [dashboard](https://app.runonplatform.com), open **Sites**, select your site and switch to **Production**. Wait for **Running**, then open **Domains**. Staging has its own address and doesn't need a DNS change.
+
+<Warning>
+  If the domain already serves a site, switching DNS sends visitors to the new installation. Use the [launch checklist](/app-hosting/launch) to move content and verify the new site before switching.
+</Warning>
+
+## Choose where to manage DNS
+
+<Tabs>
+  <Tab title="Keep your DNS provider">
+    1. In **Domains**, find the records listed for the hostname you want to connect.
+    2. At your DNS provider, add each listed address. Use an **A** record for every IPv4 address and an **AAAA** record for every IPv6 address. Replace old web addresses for that hostname once you're ready to switch traffic. Keep your existing nameservers.
+    3. If Platform asks for a **TXT** record, copy the exact name and value to your DNS provider to confirm ownership.
+    4. Return to **Domains** and click **Verify**.
+  </Tab>
+  <Tab title="Use Platform DNS">
+    Use this option if **Overview** lists two nameservers for the domain.
+
+    1. Open **DNS → Records** and [copy your mail and verification records](/app-hosting/dns-mail). Include any subdomains you want to keep working. Review [DNSSEC](/app-hosting/dns#move-an-existing-zone) before switching.
+    2. At your registrar, replace the current nameservers with both nameservers from **Overview**.
+    3. Return to **Domains**. Platform checks for the change automatically. Follow any extra ownership checks shown for your domain.
+  </Tab>
+</Tabs>
+
+## Verify the site
+
+Once **Domains** shows **Verified**, click **Visit site**. Check that your address opens over HTTPS and shows the expected content. For a warning, [check the certificate](/app-hosting/security/certificates) for that hostname. To redirect other names to this one, [choose a primary domain](/app-hosting/primary-domain).
+
+If you still see **Waiting for DNS**, check the record or nameserver values at the provider where you made the change. Allow time for the update to reach public DNS, then check again.
+
+If **Domains** reports that Platform already hosts the DNS zone and the name points elsewhere, open **DNS** on the site that hosts the zone. Check the A, AAAA and CNAME records for that exact name. Once you're ready to switch traffic, remove the conflicting records and click **Verify** in **Domains**.

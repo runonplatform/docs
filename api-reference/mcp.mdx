@@ -1,0 +1,64 @@
+---
+title: "Connect an AI assistant"
+sidebarTitle: "Connect an assistant"
+description: "Give an assistant access to selected apps through the Model Context Protocol."
+---
+
+Follow the [setup instructions for your client](/api-reference/mcp-clients) or add a remote server using Streamable HTTP.
+
+```text
+https://app.runonplatform.com/api/v1/mcp
+```
+
+## Sign in through your browser
+
+If your client supports OAuth, enter the server URL and follow the sign-in prompt. Choose your organization, apps and permissions. Give the assistant read-only access if it only needs to inspect resources.
+
+Under **Which apps**, select **Only the apps chosen here** to restrict the connection. Expand **Choose part by part** to review read and edit access. Check the client and return address before you click **Allow**. Cancel a request you didn't start.
+
+## Use an API token
+
+If your client requires a bearer token, [create a dedicated token](/api-reference/overview) and load it into the `TOKEN` environment variable. For Claude Code, run the following command.
+
+```bash
+claude mcp add --transport http platform https://app.runonplatform.com/api/v1/mcp \
+  --header "Authorization: Bearer $TOKEN"
+```
+
+For clients that use a JSON configuration file, replace `YOUR_TOKEN` with your token. Keep the file private and out of version control.
+
+```json
+{
+  "mcpServers": {
+    "platform": {
+      "type": "http",
+      "url": "https://app.runonplatform.com/api/v1/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_TOKEN"
+      }
+    }
+  }
+}
+```
+
+## Control what the assistant can do
+
+The assistant can discover endpoints with `list_operations` and `describe_operation`. It uses `read` to fetch data and `change` to make changes. If your client supports tool approvals, require confirmation for `change`.
+
+Both sign-in methods use the token's permissions and record actions in your organization's audit log. To disconnect an assistant, open [Settings → API](/account/tokens#replace-or-revoke-access), expand its row and click **Revoke token**.
+
+## Read an app's backups
+
+Use `list_operations` with `{"group":"Apps / Backups"}`. Call `read` with `{"operation":"GET /apps"}` to find the app ID or slug. Then pass the following arguments to `read`.
+
+```json
+{
+  "operation": "GET /apps/{appId}/environments/{environment}/backups",
+  "path": { "appId": "shop", "environment": "staging" },
+  "query": { "page": 1 }
+}
+```
+
+Keep the placeholders in the operation name. Supply their values in `path`. Use `describe_operation` to check the fields and permissions before calling `change`. A copy requires both `source` and `destination` and overwrites the destination.
+
+Next, [inspect a staging deployment](/api-reference/mcp-workflows) or [troubleshoot a connection](/api-reference/mcp-troubleshooting).

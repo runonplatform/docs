@@ -1,0 +1,29 @@
+---
+title: "Choose or create a role"
+sidebarTitle: "Roles and permissions"
+description: "Compare built-in roles and give a teammate only the permissions their work needs."
+---
+
+Open the organization menu and select **Members → Roles**. Review the built-in roles before making a custom one.
+
+| Role | Typical use |
+| --- | --- |
+| Owner | Full control, including ownership transfer and organization deletion. |
+| Administrator | Manage apps, sandboxes and members. View invoices. Billing changes require separate billing access. |
+| Developer | Deploy code, manage domains and backups, run sandboxes and contact support. Can't restore backups, delete apps or manage members. |
+| Read only | Inspect apps, settings and sandboxes without making changes. |
+| Billing | Manage payment details and invoices and contact support about the account. Doesn't provide access to apps. |
+
+These capabilities depend on [where you assign the role](/account/members#choose-the-scope). For example, a Developer on one site can work on that site but can't run the organization's sandboxes.
+
+## Create a backup role
+
+1. Under **Make a role**, give the role a name such as `Backup operator`. Describe the work it allows.
+2. Select the permissions needed to view, take and download backups. Leave restore, deletion and unrelated areas off. Review any read access selected with them.
+3. Click **Make role**. Return to **Members** and assign it to a person on the intended sites.
+
+A person with the ability to download backups can read site content. Grant that permission only when they need the files.
+
+## Change a role safely
+
+Check **Held by** before clicking **Change**. Saving changes affects everyone with the role. Deleting a role removes it from current members and pending invitations. Members who held no other roles stay in the organization without permissions.

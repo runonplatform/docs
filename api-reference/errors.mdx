@@ -1,0 +1,38 @@
+---
+title: "Trace a failed API request"
+sidebarTitle: "Errors and retries"
+description: "Find a request by ID, distinguish access errors from invalid input and decide when to retry."
+---
+
+Use the same organization and token that made the failing request. Save the HTTP status, the request time and `error.requestId` from the JSON response. Keep tokens and customer data out of copied logs.
+
+## Check the caller
+
+In a local shell with `TOKEN` set, run this read-only check. A valid token needs `organization.read` to read its own details through this endpoint.
+
+```bash
+curl -sS https://app.runonplatform.com/api/v1/token \
+  -H "Authorization: Bearer $TOKEN" |
+  jq 'if .error then .error else .data | {organization, allApps, appIds, address} end'
+```
+
+On success, check the organization, app scope and source address. In a pipeline, the address may differ from your laptop's. Compare it with the token's [allowed IP addresses](/account/tokens#limit-access).
+
+## Find the request
+
+Open **Settings → API logs**. Select the UTC period and filter by the request ID. If you lost the response, narrow the list by endpoint, method, status and source. Open the entry to confirm which token made the call.
+
+| Response | What to do |
+| --- | --- |
+| Validation error | Check `error.fields`, the JSON types and the required path and query values. Correct the request before retrying. |
+| `401` | Check the bearer header and token expiry. Replace a revoked or expired token at its source. |
+| `403` | Compare the required permission, member role and IP restrictions. A new token cannot grant more than its owner has. |
+| `404` | Check the app ID, environment and token scope. An inaccessible resource can look like a missing one. |
+| `409` with `app_moving` | Wait for the move to finish. Reads and support remain available. |
+| `429` | Wait for the interval in `Retry-After`, then reduce concurrency or polling frequency. |
+
+## When a response never arrived
+
+For reads, retry after a short delay. For a change, first check whether the resource was created or the operation started. If you have a [status URL](/api-reference/backups#check-the-same-backup), check that URL. Repeating a create request can create a second resource and incur charges.
+
+If you need [support](/account/support), include the request ID, method, endpoint, UTC time and a redacted error message. Keep authorization headers and raw payloads private.

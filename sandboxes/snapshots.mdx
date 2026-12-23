@@ -1,0 +1,48 @@
+---
+title: "Save and reuse a sandbox snapshot"
+sidebarTitle: "Snapshots"
+description: "Save a sandbox disk, start a second machine from it or restore the original after a change."
+---
+
+A snapshot saves the files and software on your sandbox's disk. You can install dependencies once and reuse the same setup for several tests. When you start from a snapshot, you'll need to restart any programs you were running.
+
+Your organization pays separately for snapshot storage until you delete the snapshot, even if the sandbox expires.
+
+## Take a snapshot
+
+1. Open a running sandbox under **Sandboxes** in the [dashboard](https://app.runonplatform.com). If you need a machine, [create a sandbox](/sandboxes/quickstart).
+2. Save your work to disk. Remove any credentials or private files you don't want included in future copies.
+3. Open **Snapshots**, enter a name such as `Before upgrade` and click **Take snapshot**.
+
+The sandbox keeps running. You can use the snapshot while it shows **Storing**. Wait for **Stored** to confirm the upload has finished.
+
+## Use a snapshot
+
+<Tabs>
+  <Tab title="Start a new sandbox">
+    Choose this option to try a change while keeping the original machine intact.
+
+    1. Open **Sandboxes → Snapshots** to see all snapshots in your organization, including those from deleted sandboxes.
+    2. Click **New sandbox** beside the snapshot and check the **Source snapshot** name.
+    3. Choose a name, size and lifetime. Review the running rate and click **Create sandbox**.
+
+    The new sandbox has its own disk and SSH identity. If you followed the quickstart, open **Files** and look for `answer.txt` in the new sandbox.
+  </Tab>
+  <Tab title="Restore this sandbox">
+    <Warning>
+      Restoring stops running processes and replaces the entire disk. Take another snapshot first if you need any changes made since the original snapshot.
+    </Warning>
+
+    In the running sandbox, open **Snapshots** and click **Restore** beside the version you want. Check the sandbox and snapshot names. Select **Replace what this sandbox holds now**, then click **Restore** again.
+
+    When the sandbox restarts, it keeps its identifier, size and original deletion deadline. Open **Files** to check the restored version.
+  </Tab>
+</Tabs>
+
+## Schedule snapshots
+
+Under **Settings → Automatic snapshots**, choose **Every 6 hours** or **Every 24 hours** and click **Save schedule**. Scheduled copies run while the sandbox is running. At your organization's snapshot limit, new copies stop until you free up space.
+
+## Remove a snapshot
+
+Open **Sandboxes → Snapshots** and click **Delete** beside a snapshot you no longer need. This permanently removes the saved copy. Sandboxes you already created from it keep their own disks.

@@ -1,0 +1,38 @@
+---
+title: "Create your first site"
+sidebarTitle: "Create a site"
+description: "Choose an application, configure its production environment and bring your domain online."
+---
+
+A **site** is the app you manage in Platform. Its **production** environment serves your visitors. You can add a separate [staging environment](/app-hosting/staging) to test changes later.
+
+## Before you start
+
+[Verify your email](/account/sign-in#verify-or-change-your-address) and have your root domain ready. Choose the organization that should own the site and check its [billing details and payment method](/account/billing). If you can't add a site, ask an owner to check your [role](/account/members).
+
+## Pick an application
+
+Open **Sites → Add site** in the [dashboard](https://app.runonplatform.com). Type a name in **Filter applications** or browse the three groups.
+
+![Add site showing the four installed applications, six web frameworks and two options for your own code](/images/dashboard/choose-app.png)
+
+- For a new blog with an admin area, [install WordPress](/app-hosting/wordpress/quickstart).
+- To try a starter without a repository, [choose a framework](/app-hosting/frameworks).
+- For an existing project, check the [application list](/app-hosting/overview) before choosing a custom Node.js or PHP app. Your framework may already have defaults.
+
+## Configure production
+
+1. Enter a **Site label** you can recognize in the dashboard. Check the suggested **Short name** before you continue. Platform uses it for SSH and staging.
+2. Enter just the root domain, such as `example.com`. Your existing site continues to receive traffic while its DNS records point there.
+3. Follow the settings for your application. Check the runtime version, database and code source where offered. If you need a [separate database or cache machine](/app-hosting/clustering), open **Backups and services** and expand **Advanced: Clustering** at creation.
+4. Choose a [backup schedule](/app-hosting/backups) and click **Continue to billing**. Check the plan, billing period and amount due. Click **Create site** when you're ready to pay.
+
+## Check setup
+
+Save any one-time password before leaving the page. If you see **Awaiting payment**, click **Review payment** and complete any bank approval. Check **Overview** for the machine status. For an app deployed from code, check **Tools → Deploys** for a successful first release as well.
+
+<Frame caption="A running WordPress site with Production selected. The site menu shows the tools available for your app.">
+  ![Field Notes site overview with the site menu on the left, an environment switcher, traffic and resource usage](/images/dashboard/site-overview.webp)
+</Frame>
+
+For a new site, [connect your domain](/app-hosting/domains) and click **Visit site**. Check the address and a page you recognize. If you're replacing a live site, follow the [launch checklist](/app-hosting/launch) before you switch DNS.

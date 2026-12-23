@@ -1,0 +1,29 @@
+---
+title: "Connect to a sandbox over SSH"
+sidebarTitle: "SSH keys and connections"
+description: "Authorize a key, connect through the sandbox SSH gateway and copy a file from your computer."
+---
+
+Use SSH for interactive programs, an editor or a long-running terminal session. Sandbox keys are separate from [application hosting keys](/app-hosting/ssh).
+
+## Add a key
+
+1. Select the running sandbox and open **SSH → SSH keys**.
+2. Give the key a name, such as `Work laptop`. Paste the contents of a public key file such as `~/.ssh/id_ed25519.pub` into **Public key**. Click **Add key**.
+3. In **Connect**, copy the complete command to a terminal on your computer. Keep the port and username from the dashboard. The gateway uses the sandbox identifier as the SSH username to reach the right machine.
+
+Verify the gateway host key on first use. Run `whoami` and `pwd` when connected. You should be signed in as `user`, with a home directory of `/home/user`.
+
+## Copy a file
+
+Run the **SFTP** command from **SSH → Connect** on your computer. At the `sftp>` prompt, run `put report.csv` to upload a local file, `ls` to check it arrived and `get result.csv` to download a result. Use `bye` to disconnect. Open [Files](/sandboxes/files) to verify the upload.
+
+For an editor that reads OpenSSH configuration, [save a host entry](/sandboxes/development#connect-an-editor). To open a web service privately, [forward its port](/sandboxes/previews).
+
+## Share or remove access
+
+Open **Sandboxes → SSH keys** for the organization's shared keys. A shared key also grants access to future sandboxes. Prefer a key on just one sandbox when that is all someone needs.
+
+<Warning>
+  An SSH user can run `sudo` and read the sandbox's files. Never paste a private key into the dashboard. When removing access, check both the individual and shared key lists. Removing a key doesn't close existing sessions. [Stop the sandbox](/sandboxes/lifecycle) if you also need to disconnect everyone.
+</Warning>

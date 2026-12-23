@@ -1,0 +1,34 @@
+---
+title: "Control the edge cache"
+sidebarTitle: "Edge cache"
+description: "Check whether a response came from the edge, exclude a path or clear a stale copy."
+---
+
+Open **Performance → Edge cache**. The edge can serve public static files without asking your app for each request. WordPress also has a separate [page and object cache](/app-hosting/wordpress/caching).
+
+## Check a response
+
+Open your browser's network tools. Reload the page, select a public image or stylesheet and look for the `X-Edge-Cache` response header. Or run this command twice with a real URL from your site.
+
+```bash
+curl -sS -D - -o /dev/null https://example.com/assets/site.css
+```
+
+A `HIT` means the edge served a stored response. A `MISS` or `EXPIRED` means it needed a fresh response. `BYPASS` or `DYNAMIC` can be expected for private or changing content.
+
+The edge uses the lifetime supplied by the site for static files, with a two-hour fallback and a one-month maximum. Responses that set cookies or specify `private` or `no-store` are excluded. If the site is unavailable, the edge can serve a previous copy for up to a day.
+
+## Exclude a path
+
+1. Under **Cache rules**, click **Create rule**.
+2. Match **URI path** against a path your app serves, for example `/account`. Include subpaths in the match if they need the same treatment.
+3. Choose **Never keep** and click **Deploy**.
+4. Check the rule order. Every matching rule applies, so the last one decides. Put a specific exception after a broader **Keep at the edge** rule.
+
+Only use **Keep at the edge** for responses that are the same for every visitor. Choose **Keep it for** based on how often the content changes.
+
+## Refresh a changed file
+
+Click **Empty cache** to discard the environment's stored edge copies. The next requests fetch content again. Removing a rule by itself can leave earlier copies until they expire. Your browser may still have its own copy.
+
+**Image optimisation** lets the edge serve JPEG and PNG files as WebP to compatible browsers. It leaves your source files in place.

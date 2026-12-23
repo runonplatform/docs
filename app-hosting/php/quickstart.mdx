@@ -1,0 +1,40 @@
+---
+title: "Host a PHP app"
+sidebarTitle: "PHP app"
+description: "Deploy a PHP project from GitHub or start with a sample page and upload your files later."
+---
+
+In the [dashboard](https://app.runonplatform.com), open **Sites → Add site** and choose **PHP app**. Enter the site label and root domain, choose your PHP version and select **SQLite**, **MariaDB** or **PostgreSQL**.
+
+Before deploying an existing project, check its PHP extension requirements. Platform's managed FrankenPHP runtime [doesn't support ionCube Loader](/app-hosting/php/ioncube).
+
+## Choose a code source
+
+<Tabs>
+  <Tab title="GitHub">
+    Select **Deploy from a GitHub repository**. Enter the [repository and branch](/app-hosting/github). For a project in a subdirectory, set **Folder** to the project directory that contains your code.
+
+    Platform skips the default Composer install if the folder has no `composer.json`. Leave **Build command** as `true` if you have no build step.
+  </Tab>
+  <Tab title="SSH or SFTP">
+    Select **Start with a starter page**. You'll upload your project once the site is running.
+  </Tab>
+</Tabs>
+
+Click **Continue to billing**, review the charge and click **Create site**.
+
+## Upload files over SSH or SFTP
+
+If you chose the starter page, wait for **Running**. Open **Tools → SSH**, add your public key and allow your IP address. Use the connection details there to upload your project to `/data/site/app`. This is the PHP project directory even if **Site files** shows `/data/site/html`.
+
+## Check the web root
+
+Platform serves the project's `public` directory when it exists. Otherwise, it serves the top of the project. For a repository with `public/index.php`, point **Folder** at the project containing `public` so Composer can also see `composer.json`.
+
+Once your code is in place, [connect your domain](/app-hosting/domains) and click **Visit site**. If the starter page still appears, check that you uploaded the entry file to the served directory or that the latest build in **Tools → Deploys** succeeded.
+
+## Keep files across deployments
+
+Keep uploads and other files your app writes in `storage` at the project root. A GitHub deployment preserves this folder, `.env` and the Platform SQLite database if you use one. It replaces the rest of the project. Commit any source edits you make over SSH before the next deploy.
+
+Find [database connection settings](/app-hosting/databases) under **Tools → Application**. Use [Tools → PHP](/app-hosting/php/versions) for the PHP version and upload limits.

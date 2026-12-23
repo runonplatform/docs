@@ -1,0 +1,65 @@
+---
+title: "Create a backup and wait for completion"
+sidebarTitle: "Asynchronous backups"
+description: "Preview a backup request, save its status URL and verify the restore point before continuing a release."
+---
+
+Use a running staging environment, Bash, `curl` and `jq`. Set `TOKEN` to a dedicated [API token](/account/tokens) with `backup.create` and `backup.read` for the target app. Set `APP_ID` to its ID from [the apps list](/api-reference/pagination). Keep the same shell for all steps.
+
+## Check the request
+
+```bash
+HOST_URL=https://app.runonplatform.com
+PATH_TO_BACKUPS="/apps/$APP_ID/environments/staging/backups"
+BODY='{"note":"Before staging release"}'
+curl -fsS "$HOST_URL/api/v1/dry-run$PATH_TO_BACKUPS" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d "$BODY" |
+  jq -e 'select(.dryRun == true) | .wouldRun'
+```
+
+Check for `POST` and the `backup.create` permission. Confirm the app ID and staging target in your shell. A dry run checks access and request fields. The real request can still fail, for example when the site is at its manual backup limit.
+
+## Request one backup
+
+<Note>
+  This step creates a real restore point. Manual backups share a limit of ten across the site's production and staging environments.
+</Note>
+
+```bash
+result=$(curl -fsS "$HOST_URL/api/v1$PATH_TO_BACKUPS" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d "$BODY")
+status_path=$(jq -er '.data.statusUrl' <<< "$result")
+printf '%s\n' "$status_path"
+```
+
+Look for a path starting with `/api/v1/apps/` and ending in a backup ID. A `202` response means Platform accepted the request. If your connection failed before you got the path, check **Staging → Backups** for your note before sending another request.
+
+## Check the same backup
+
+Run this block in the same shell. It checks for up to 12 responses, five seconds apart. The API already included `/api/v1` in the returned path.
+
+```bash
+wait_for_backup() {
+  [[ "$status_path" == /api/v1/apps/*/environments/staging/backups/* ]] || return 1
+  for attempt in {1..12}; do
+    state=$(curl -fsS "$HOST_URL$status_path" \
+      -H "Authorization: Bearer $TOKEN") || return 1
+    status=$(jq -er '.data.status' <<< "$state") || return 1
+    printf '%s\n' "$status"
+    case "$status" in
+      completed) return 0 ;;
+      queued) sleep 5 ;;
+      *) return 1 ;;
+    esac
+  done
+  echo 'Still waiting. Check the same backup again later.' >&2
+  return 1
+}
+wait_for_backup
+```
+
+Continue the release only after `completed`. If it's still queued, run `wait_for_backup` again later. A local timeout leaves the backup running. If the request fails, [check the API log](/api-reference/errors) before retrying. You can also confirm the note and time on the [Backups page](/app-hosting/backups).

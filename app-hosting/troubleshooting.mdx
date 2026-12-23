@@ -1,0 +1,37 @@
+---
+title: "Find out why a site is unavailable"
+sidebarTitle: "Troubleshoot a site"
+description: "Trace a failing page from the domain to the app, match an error to a recent change and verify recovery."
+---
+
+Record the address, time and symptom before restarting anything. Select the affected site and environment in **Sites**. Check **Overview** for a pending setup or restart. A sleeping [staging environment](/app-hosting/staging) can take a little longer on its first request.
+
+## Narrow down the failure
+
+| Symptom | First check |
+| --- | --- |
+| The hostname doesn't resolve or opens another site | Compare the exact hostname with [Domains](/app-hosting/domains). Check the root and `www` separately. |
+| A certificate warning appears | Check the hostname, expiry and [edge coverage](/app-hosting/security/certificates). |
+| An error says ionCube Loader is required | [Identify the PHP file or plugin that needs ionCube](/app-hosting/php/ioncube#if-you-see-a-loader-error) and switch to a compatible version. |
+| The browser keeps redirecting | Compare the [primary domain](/app-hosting/primary-domain), [redirect rules](/app-hosting/redirects) and any redirects in your app. |
+| A visitor sees a sign-in prompt, challenge, 403 or 429 | Check [private access](/app-hosting/security/access) and the matching [security event](/app-hosting/analytics/traffic#investigate-a-blocked-request). |
+| The page shows an old release | Verify the commit in **Tools → Deploys**, then check the [edge cache](/app-hosting/edge-cache). |
+
+## Trace a server error
+
+1. Open **Analytics → Traffic** and [filter requests](/app-hosting/analytics/traffic#find-requests-that-failed) by path and time. Check whether the error affects one action or most pages.
+2. Compare the first failure with a deploy, plugin update or settings change. Check [resource usage](/app-hosting/analytics/resources) for a full disk or memory pressure.
+3. In the affected environment's [SSH shell](/app-hosting/ssh), check the relevant log. Match the timestamp to a fresh request.
+
+| Site | Where to look |
+| --- | --- |
+| Node.js, frameworks or EmDash | `/data/site/logs/app.log` |
+| WordPress, Laravel, Moodle or PHP | `/data/site/logs/php-error.log` |
+| Laravel application errors | `/data/site/app/storage/logs` |
+| A scheduled command | `/data/site/logs/cron.log` |
+
+## Recover and verify
+
+If a release caused the problem, check database compatibility before [redeploying a known commit](/app-hosting/deployments). For a settings change, [restore the previous variable](/app-hosting/variables#rotate-or-recover-a-value). A [backup restore](/app-hosting/restore) can replace new content, so check what it will overwrite first.
+
+Repeat the original request from a signed-out browser. Confirm the expected response and check that new errors have stopped. If the issue persists, [open a ticket](/account/support) with the environment, time, path, status and a short redacted log excerpt.

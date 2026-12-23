@@ -1,0 +1,37 @@
+---
+title: "Keep data across deployments"
+sidebarTitle: "Files and build settings"
+description: "Find out which files survive a GitHub deploy and when your app can use site credentials."
+---
+
+A [GitHub deployment](/app-hosting/github) builds a fresh copy of the selected commit. Platform then switches the site to the built directory. If you edited a template over SFTP or saved a file inside the previous release, check where it lives before the next deploy.
+
+## What the next release keeps
+
+| App | Files carried into the new release |
+| --- | --- |
+| Framework or custom Node.js app | The site's `.env` and the Platform SQLite database if selected. |
+| EmDash | `.env`, `uploads` and the local database files. |
+| PHP app | `.env`, `storage` and the Platform SQLite database if selected. |
+
+These paths are relative to `/data/site/app`. Platform's SQLite file is `data.db`. A MariaDB or PostgreSQL database lives outside the release. A deployment leaves its contents in place, including schema changes your code has already made.
+
+<Warning>
+  For a custom Node.js app or framework, an `uploads` directory inside the release can disappear on deploy. Move user files to persistent storage and verify you can read them before replacing the release.
+</Warning>
+
+Commit code and public assets to Git. Keep site credentials out of Git. The build excludes the project's root `.env` and `data.db` from the archive, but anything you embed in generated code can still ship with the app.
+
+## Build and runtime settings
+
+The build machine can fetch packages. It has no access to your site's database or [runtime secrets](/app-hosting/variables). Run compilation and asset generation during the build. Run database changes from the appropriate site environment, after reviewing them in staging.
+
+If `npm run build` works locally and fails on Platform, retry it in a clean checkout without the local `.env` file. Look for a build step that connects to a database or requests private data.
+
+## Rehearse the next deploy
+
+1. In [staging](/app-hosting/staging), create a sample record and upload a small file through the app. Save their URLs.
+2. Deploy a commit that changes a visible line of text. Verify the commit under **Tools → Deploys**.
+3. Check the new text, then open the record and download the file. If either is missing, fix its storage location before deploying to production.
+
+If the new server fails to start, check the [deployment log](/app-hosting/deployments). Redeploying an earlier commit rebuilds its code. For lost content, use a [backup](/app-hosting/restore).

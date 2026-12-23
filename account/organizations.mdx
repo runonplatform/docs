@@ -1,0 +1,26 @@
+---
+title: "Work in an organization"
+sidebarTitle: "Organizations"
+description: "Choose which team owns a site or sandbox, switch organizations and manage shared access."
+---
+
+Your account is how you sign in. An organization owns the sites, sandboxes, snapshots, billing details and API access you manage with other members.
+
+## Choose where to work
+
+In the [dashboard](https://app.runonplatform.com), open the organization menu beside the Platform logo. Select the organization you want before creating a resource or issuing a token. Changing organizations also changes the resources and permissions available to you.
+
+If an expected site is missing, check the organization name and [your invitations](/account/invitations). Your access may also be limited to specific sites. Ask an owner to check your [membership](/account/members).
+
+## Create a separate organization
+
+Choose **New organization**, enter the **Organization name** and click **Create organization**. Set up its [billing details](/account/billing) and invite the people who need access. A new organization starts separately. Existing resources stay with the organization that owns them.
+
+## Review shared connections
+
+- **Settings → GitHub** controls repository access for [deployments](/app-hosting/github).
+- **Settings → SSH access** contains keys and IP rules for every current and future hosted app, including staging. Disable an entry to pause it or remove it permanently. Individual app settings still apply.
+- **Sandboxes → SSH keys** manages [shared sandbox keys](/sandboxes/ssh#share-or-remove-access). These are separate from application SSH access.
+- **Settings → API** lists [tokens and connected apps](/account/tokens).
+
+When someone leaves, [review shared keys and their membership](/account/handover). Removing a member doesn't remove shared SSH entries.

@@ -1,0 +1,29 @@
+---
+title: "Change a hosting plan or disk size"
+sidebarTitle: "Plans and disk space"
+description: "Review a production site's new resources, renewal date and amount due before confirming a change."
+---
+
+Open **Sites**, select **Production** and click **Billing** on the site. **Current charges** shows the resources and services for this site. Changing them requires billing management access.
+
+## Compare plans and billing periods
+
+1. Under **Plan and billing cycle**, select the hosting plan and choose **Monthly** or **Yearly**.
+2. Click **Review price**. Check the CPU, memory, disk, recurring cost and renewal date. Compare the amount due now with the amount at renewal.
+3. Check any promo discount, unused prepaid time and account credit. **Edit selection** takes you back without confirming a change.
+
+Monthly charges cover the remaining days of the month. Yearly billing charges ten months for twelve months of eligible plans and backup schedules. Extra disk is billed for all twelve months. Each site can have its own cycle.
+
+## Change just the disk
+
+Open **Application disk**. Enter the **new total** in GiB, including the disk already in your plan. For example, to grow from 20 GiB to 30 GiB, enter `30`. Click **Review disk price**. This keeps the plan and billing cycle.
+
+If you're reducing disk space, check [disk usage](/app-hosting/analytics/resources) first. Leave at least 20% free after the change. The form shows the minimum size included in your plan.
+
+## Confirm and check the result
+
+<Warning>
+  A resize takes a safety backup and restarts the site. Choose a time when a brief interruption is acceptable. Staging may restart separately.
+</Warning>
+
+Click **Confirm change** or **Confirm and pay** after reviewing the total. Complete any required [payment approval](/account/invoices). Return to the site's **Billing** page to check the new allocation. If the resize fails, the previous resources stay in place. Check the account credit and the status message before requesting another change.

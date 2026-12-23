@@ -1,0 +1,31 @@
+---
+title: "Keep email working when moving DNS"
+sidebarTitle: "Email and verification records"
+description: "Copy mail and verification records, check the names that will answer and test delivery after changing nameservers."
+---
+
+If you're only [pointing a website at Platform](/app-hosting/domains), you can leave the nameservers and mail records with your current DNS provider. Use this checklist when you're moving the whole zone to Platform.
+
+## Make an inventory
+
+Export the current zone or save the record list. Compare it with the setup instructions from your mail and domain verification services. Record each name, type, value, priority and TTL. Include every MX record and any subdomains used for sending mail.
+
+| Purpose | What to look for |
+| --- | --- |
+| Incoming mail | MX records with the priority and destination for each server. |
+| Sender policy | An SPF TXT record, often at `@`. Keep the complete policy together. |
+| Signed mail | DKIM TXT or CNAME records at the selectors your provider supplies. |
+| Reporting policy | A TXT record at `_dmarc`. |
+| Domain ownership | TXT or CNAME records created by services you still use. |
+
+## Copy the records before switching
+
+Open **DNS → Records**, select the zone and click **Add record**. For a name such as `mail._domainkey.example.com` in the `example.com` zone, enter `mail._domainkey`. Check **Answers for** to catch a doubled domain suffix.
+
+Copy targets and values exactly. Keep the provider's MX priorities. Use **Download zone file** to compare your work with the original list, then [switch the nameservers](/app-hosting/dns#move-an-existing-zone). Check DNSSEC before changing delegation.
+
+## Check delivery
+
+Once **DNS → Settings** shows **Pointing here**, send a message from an outside mailbox and reply from the domain. Check the receiving mailbox and your mail provider's domain verification screen.
+
+If incoming mail fails, compare the MX records first. If messages arrive but the sender check fails, compare the SPF and DKIM names and values. Keep the old zone available while cached answers expire.

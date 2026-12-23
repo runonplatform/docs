@@ -1,0 +1,35 @@
+---
+title: "Troubleshoot a sandbox"
+sidebarTitle: "Troubleshooting"
+description: "Check a missing machine, a stopped command, a failed SSH connection or a service that won't open."
+---
+
+Start with the organization menu and **Sandboxes**. Check the machine name, state and lifetime before trying a replacement. A second machine has a separate disk and its own running charges.
+
+## The sandbox is missing or stopped
+
+- **Missing from the list.** Confirm you're in the organization that created it. A role limited to hosted sites doesn't grant sandbox access. Check whether the [deletion deadline](/sandboxes/lifecycle#change-the-deadline) passed. If it did, look under **Sandboxes → Snapshots** for a saved copy.
+- **Stopped.** Check **Settings → Power**. Resume the sandbox if available. A [spend cap](/sandboxes/usage#set-a-monthly-cap) can prevent a start. If the dashboard shows a staff restriction, [contact support](/account/support).
+- **Running again, but a server is missing.** A restart keeps the disk and ends processes. Start your server again from its project directory.
+
+## A command or download fails
+
+Try these checks in **Console**. They show the current user, directory, free disk space and installed programs.
+
+```bash
+whoami
+pwd
+df -h /home/user
+command -v python3
+command -v node
+```
+
+Use absolute paths if a command works in one session and fails in another. For an interactive prompt, [use SSH](/sandboxes/ssh). Check **Analytics** for memory pressure or a full disk. For a package download, check **Settings → Internet** and the [network limits](/sandboxes/networking).
+
+## SSH or a preview won't connect
+
+1. If the console works, open **SSH → Connect** and try the current command. Compare the key and username with your local SSH settings. A new sandbox created from a snapshot has a new identifier.
+2. For a web service, run `curl -i http://127.0.0.1:3000` inside the sandbox, substituting its actual port. If that fails, check the server log before changing the tunnel.
+3. If the local request works, reopen the [private tunnel](/sandboxes/previews). For a public preview, check whether its 15 minutes or transfer allowance ran out.
+
+For support, include the identifier from **Settings → Machine**, the time of the failure, the action and a redacted error. Keep private keys, tokens, project files and active preview links out of the ticket.

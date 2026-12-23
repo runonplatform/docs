@@ -1,0 +1,24 @@
+---
+title: "Manage WordPress access and maintenance"
+sidebarTitle: "Site utilities"
+description: "Open WP Admin, reset the administrator password or restart the site during maintenance."
+---
+
+## Open the admin area
+
+Choose the environment and click **WP Admin** to open WordPress. Check the domain before editing if you have both production and staging.
+
+If you need a reusable WordPress password, open **Tools → Utilities → Reset WordPress admin password**. Check the account named there. If it no longer exists, resetting the password recreates that administrator.
+
+![Reset WordPress admin password panel with the optional New password field](/images/dashboard/wp-utilities.webp)
+
+Enter a new password or leave the field empty to generate one. Click **Reset password** and save a generated password immediately. It's shown once. The site restarts to apply the change.
+
+## Schedule maintenance
+
+1. [Back up the environment](/app-hosting/backups). Let other editors know when you're working.
+2. Under **Tools → Utilities**, turn on **Maintenance mode**. Visitors see a temporary page while administrators can still sign in. Check the public page in a separate browser session.
+3. Make the change. If you need a fresh start for the services, **Restart site → Restart** restarts PHP, the database and any separate cache machine. Expect a brief interruption. Files and data stay in place.
+4. Switch maintenance mode off. Check a public page and sign in to WP Admin again.
+
+If WP Admin won't load, [check the installation with WP-CLI](/app-hosting/wordpress/wp-cli). For a recurring slowdown, [record the slow task](/app-hosting/wordpress/profiler) before restarting so you can see where the time went.

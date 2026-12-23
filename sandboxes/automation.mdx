@@ -1,0 +1,58 @@
+---
+title: "Run a short job through the API"
+sidebarTitle: "Automate a job"
+description: "Create a time-limited sandbox, run Python, download the result and delete the machine from a shell."
+---
+
+Use a local shell with `curl` and `jq`. Set `TOKEN` to a dedicated [API token](/api-reference/overview) with `sandbox.read`, `sandbox.manage`, `sandbox.exec` and `sandbox_file.read`. Keep it on your computer. The sandbox doesn't need the token.
+
+## Create the sandbox
+
+This example incurs [running charges](/sandboxes/usage) and sets a 15-minute deletion deadline in case your script exits early.
+
+```bash
+BASE=https://app.runonplatform.com/api/v1
+curl -fsS "$BASE/sandboxes/options" -H "Authorization: Bearer $TOKEN" | jq '.data.sizes'
+```
+
+Check the rate for `nano`, then create one machine. The request waits for startup.
+
+```bash
+SANDBOX_ID=$(curl -fsS "$BASE/sandboxes" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"report-demo","size":"nano","profile":"minimal","timeoutSeconds":900,"internet":false}' \
+  | jq -er '.data.id')
+printf '%s\n' "$SANDBOX_ID"
+```
+
+Check that the command printed an identifier before continuing. If the connection dropped during creation, check the dashboard for `report-demo` before retrying to avoid starting a second machine.
+
+## Run and verify the job
+
+```bash
+curl -fsS "$BASE/sandboxes/$SANDBOX_ID/exec" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"command":"python3 -c \"print(sum(range(1, 11)))\" > total.txt","cwd":"/home/user","timeoutSeconds":30}' \
+  | jq -e '.data | select(.exitCode == 0 and .timedOut == false)'
+```
+
+A successful HTTP request can still contain a failed program. Check `exitCode`, `stderr` and `timedOut`. For progress before a command finishes, [stream its output](/sandboxes/streaming). Command timeouts apply to one execution. The sandbox has a separate lifetime. If `truncated` is true, redirect large output to a file and download it.
+
+## Fetch the file and clean up
+
+```bash
+curl -fsS -G "$BASE/sandboxes/$SANDBOX_ID/files" \
+  -H "Authorization: Bearer $TOKEN" \
+  --data-urlencode "path=/home/user/total.txt" \
+  -o report-total.txt
+cat report-total.txt
+```
+
+The response contains the raw file. Check that the local copy contains `55`. To end charges before the deadline, delete only the sandbox you just created. This permanently removes its disk.
+
+```bash
+curl -fsS -X DELETE "$BASE/sandboxes/$SANDBOX_ID" \
+  -H "Authorization: Bearer $TOKEN"
+```

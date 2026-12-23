@@ -1,0 +1,21 @@
+---
+title: "Control outbound internet access"
+sidebarTitle: "Internet access"
+description: "Work offline, reconnect to public package registries and understand which destinations a sandbox can reach."
+---
+
+**Internet access** controls connections the sandbox starts. For a script that uses only local files, leave it off when you [create the sandbox](/sandboxes/quickstart). For package installs or tests against a public website, turn it on.
+
+## Change a running sandbox
+
+1. Open the sandbox and select **Settings → Internet**.
+2. Select or clear **Allow this sandbox to reach the internet** and click **Save**.
+3. Check the **Internet** value under **Machine**. Retry any downloads you interrupted.
+
+Turning access off disconnects existing outbound sessions immediately. The machine keeps running. You can still use **Console**, **Files** and [SSH](/sandboxes/ssh). This setting is separate from [preview links](/sandboxes/previews). Revoke an active link if you want to stop sharing it.
+
+## Diagnose a connection problem
+
+- If a local server isn't responding, try its address inside the sandbox first, such as `http://localhost:3000`. Check the port and make sure the process is still running.
+- If a package install fails, confirm that the registry is on the public internet. Enabling access doesn't connect a sandbox to other sandboxes, application machines, the host or private and metadata addresses. Outbound SMTP is blocked.
+- If the dashboard says staff disabled internet access, [contact support](/account/support) with the sandbox identifier from **Settings → Machine**. Changing your own preference won't remove that restriction.

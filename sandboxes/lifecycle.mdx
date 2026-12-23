@@ -1,0 +1,29 @@
+---
+title: "Stop, resume or delete a sandbox"
+sidebarTitle: "Power and lifetime"
+description: "Pause running charges without losing files, change the deletion deadline or remove a sandbox for good."
+---
+
+A sandbox keeps running when you close the dashboard or disconnect SSH. Check **Overview → Lifetime** before you leave.
+
+## Pause and resume
+
+Open **Settings → Power → Stop sandbox**. This ends running programs and SSH sessions. The disk and capacity reservation stay in place.
+
+When you're ready, choose **Resume sandbox**, wait for **Running** and reconnect. Files and installed packages remain. Start any servers or workers again. Each start has a [minimum charge](/sandboxes/usage). If the machine starts but you can't connect, [check the console and SSH gateway](/sandboxes/troubleshooting).
+
+If the organization's [spend cap](/sandboxes/usage#set-a-monthly-cap) stopped the sandbox, resume it after the organization is under the cap. If staff stopped it and **Resume sandbox** is unavailable, [contact support](/account/support).
+
+## Change the deadline
+
+Under **Settings → How long it runs**, select a new period and click **Save**. The period starts now and replaces the time remaining. Choose **Until I delete it** to remove the deadline.
+
+<Warning>
+  Stopping a sandbox doesn't pause the deadline. When the lifetime ends, Platform deletes the disk even if the machine is stopped. Save a [snapshot](/sandboxes/snapshots) or download your work first.
+</Warning>
+
+## Delete the machine
+
+Check that you have the files you need and that any snapshot you want to keep shows **Stored**. Open **Settings → Delete sandbox**, type the sandbox's name and click **Delete sandbox**. This permanently removes its disk and stops any processes.
+
+Snapshots are independent. Review **Sandboxes → Snapshots** and separately delete copies you no longer need to stop storage charges.

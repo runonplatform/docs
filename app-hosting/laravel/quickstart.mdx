@@ -1,0 +1,32 @@
+---
+title: "Start a Laravel project"
+sidebarTitle: "Start a project"
+description: "Install Laravel with a database and check the project with Artisan."
+---
+
+Choose **Laravel** for a fresh installation. If you want Platform to deploy an existing Laravel repository on every push, choose a [PHP app](/app-hosting/php/quickstart) instead.
+
+## Create the site
+
+1. Open **Sites → Add site** in the [dashboard](https://app.runonplatform.com) and select **Laravel**.
+2. Enter your site label and root domain. Choose a PHP version and either **MariaDB** or **PostgreSQL**.
+3. If you enable **Add a Valkey cache**, Laravel uses Valkey for sessions, cached values and queues.
+4. Click **Continue to billing**, review the plan and click **Create site**. Once the site shows **Running**, [connect your domain](/app-hosting/domains).
+
+## Check the installation
+
+Platform installs the project in `/data/site/app` and serves its `public` directory. Open **Tools → SSH**, add your public key and allow your IP address. Connect with the SSH command shown there and run the following in the site's shell.
+
+```bash
+cd /data/site/app
+php artisan --version
+php artisan migrate:status
+```
+
+Check the Laravel version and the status of the initial migrations. Platform runs those migrations during installation. When you add migrations to your project, [review and apply them with Artisan](/app-hosting/laravel/artisan) as part of your release.
+
+## Configure the project
+
+Platform supplies `APP_URL` and the database's `DB_*` settings. Laravel uses these ahead of values in `.env`. Keep the existing `APP_KEY` with the project. To set a third-party credential for only this environment, [add a secret](/app-hosting/variables).
+
+For Laravel's scheduler, add a [cron job](/app-hosting/cron) that runs `php artisan schedule:run` every minute. Check Laravel's logs in `/data/site/app/storage/logs` and PHP errors in `/data/site/logs/php-error.log`.

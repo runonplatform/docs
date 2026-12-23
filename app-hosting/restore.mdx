@@ -1,0 +1,28 @@
+---
+title: "Restore a site from a backup"
+sidebarTitle: "Restore a backup"
+description: "Replace one environment's files and database with a completed backup and check the result."
+---
+
+If a code release caused the problem and you want to keep newer orders or posts, first check whether you can [redeploy an earlier commit](/app-hosting/deployments). A restore also rolls back content.
+
+<Warning>
+  Restoring temporarily takes the destination offline. Changes after the backup, including orders, uploads and registrations, disappear from the restored site. Pause incoming changes and preserve any recent data you need first.
+</Warning>
+
+## Choose the restore point
+
+1. Open **Sites**, choose the affected environment and open **Backups**.
+2. Find the last completed backup from before the problem. Check the date, time and note. Click **Restore…**.
+3. Compare **Backup** with **Replaces**. Verify the site, domain and environment. If they don't match what you intended, click **Cancel**.
+4. Type `production` or `staging` exactly as shown and click **Restore this backup**.
+
+Platform takes a **Safety** backup of the current state before it replaces the files and database. The site restarts from the selected backup.
+
+## Verify or undo the restore
+
+Wait for the environment to return to **Running**. Open **Visit site** and check the page or operation that was failing. For a store, compare the latest order with your records before reopening checkout.
+
+If you picked the wrong point, return to **Backups**. Find the **Safety** backup taken immediately before the restore and follow the same steps. Check the timestamp carefully if you restored more than once.
+
+A restore doesn't roll back [environment variables](/app-hosting/variables). Check their version history separately if the application still fails.

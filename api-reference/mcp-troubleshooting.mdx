@@ -1,0 +1,32 @@
+---
+title: "Troubleshoot an MCP connection"
+sidebarTitle: "Connection problems"
+description: "Diagnose a missing tool, incorrect app scope, malformed operation or unsupported file transfer."
+---
+
+## The client can't find the server
+
+Check the [client configuration](/api-reference/mcp-clients). The URL must end in `/api/v1/mcp` and use Streamable HTTP. Complete any browser sign-in prompt, then refresh the tool list or start a new session.
+
+Look for four tools named `list_operations`, `describe_operation`, `read` and `change`. An individual endpoint such as `GET /apps` is an operation you pass to a tool.
+
+## The connection works but an app is missing
+
+Ask the assistant to run `read` with `{"operation":"GET /token"}`. Check the organization and app scope. Then ask for `GET /apps`. For a large organization, check [later pages](/api-reference/pagination).
+
+If a new app is missing from a connection limited to selected apps, review the grant under **Settings → API**. Reconnect with the correct selection if needed. For a token restricted by IP, verify the source address the client uses. Check the [API log](/account/tokens#find-a-failed-request) for denied requests.
+
+## An operation fails
+
+| Error | What to change |
+| --- | --- |
+| `unknown_operation` | Copy the method and path from `list_operations`. Leave the placeholders in braces. |
+| `missing_path` | Supply each placeholder by name in `path`. Keep query parameters in `query`. |
+| `wrong_tool` | Use `read` for GET. Review any proposed write before allowing `change`. |
+| Access denied | Check the user's role, the token scope and the permission shown by `describe_operation`. |
+
+## A file or stream won't open
+
+MCP can read and write sandbox text files up to 512 KiB. For a text upload, put the content in the `text` argument and the remote filename in `query.path`. For binary files or larger transfers, use the [sandbox file API](/sandboxes/file-api).
+
+Use the dashboard to download [invoice PDFs](/account/invoices) or [backup archives](/app-hosting/backups). For live command output, use the [streaming API](/sandboxes/streaming). The MCP command operation returns the result after the command finishes.

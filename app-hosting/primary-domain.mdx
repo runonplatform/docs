@@ -1,0 +1,28 @@
+---
+title: "Change the primary domain"
+sidebarTitle: "Primary domain and aliases"
+description: "Choose between the root domain and www, keep old links working and check where each address sends visitors."
+---
+
+Each site has one primary address. Other connected addresses redirect to it. For example, if you want visitors to end up at `https://www.example.com`, connect both `example.com` and `www.example.com` and make the latter primary.
+
+## Connect the new name
+
+1. Select **Production → Domains**. Note which row has the **primary** badge. If the new name already says **Verified**, skip to the next section.
+2. Under **Add a domain**, enter the hostname alone, such as `www.example.com`, and click **Add domain**.
+3. Follow the [DNS instructions](/app-hosting/domains) on that row. Check the exact name you're adding. A record for the root domain alone doesn't cover `www`.
+4. Click **Verify**. Check [Security → Certificates](/app-hosting/security/certificates) for the new hostname before switching.
+
+## Make the switch
+
+Changing the primary address restarts the site. Choose a time when a brief interruption is acceptable. Check any sign-in callback URLs, payment notifications and integrations that depend on the old address.
+
+In **Domains**, click **Make primary** beside the new hostname. After the restart, confirm the **primary** badge moved. In a private browser window, open a bookmarked page using each address. Check the final address, path and page content.
+
+For WordPress, check images and links inside posts. [Preview a URL replacement](/app-hosting/wordpress/database#replace-an-old-site-address) if content still refers to the old domain.
+
+## Keep or remove the old address
+
+Leave the old hostname connected with working DNS and HTTPS while people still use its links. To switch back, choose **Make primary** on the previous address. If the site has a temporary address, you can select that row too.
+
+Once you no longer want the redirect, remove the old hostname with **Remove**. Check its DNS separately at the provider that manages it. To change only one path, use a [redirect rule](/app-hosting/redirects).

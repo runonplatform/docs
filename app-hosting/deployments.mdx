@@ -1,0 +1,34 @@
+---
+title: "Check a deployment or roll back code"
+sidebarTitle: "Deployments and rollbacks"
+description: "Read the build log, fix a failed deploy or rebuild an earlier commit without restoring site content."
+---
+
+Open **Sites**, choose the environment and select **Tools → Deploys**. Check which branch this environment follows before you make a change. For the first connection, see [Deploy from GitHub](/app-hosting/github).
+
+## Find the failed step
+
+Click **Log** beside a deployment. Check the repository, branch and commit, then open **Build commands and timing**. Read the first error in **Build log** before the final exit status.
+
+| What you see | What to check |
+| --- | --- |
+| Platform can't fetch the project | For a private repository, check the organization's GitHub connection and repository selection. Confirm the branch still exists. |
+| A package file is missing | **Folder** should contain the project files. For a project at the root, leave it blank. |
+| `npm ci` fails | Commit the matching `package-lock.json` or use the install command for your project's package manager. |
+| The build finishes but the app won't start | Compare the generated files with the [start command](/app-hosting/frameworks#check-your-start-command). Check the app log under [Tools → Application](/app-hosting/node/runtime). |
+
+To stop an unfinished deployment, use **Stop** when available and wait for the status to change. Commit your fix and push it, or run a manual deploy if automatic deploys are off.
+
+## Redeploy a known commit
+
+1. Find the last working deployment in this environment. Open **Log** to verify its commit.
+2. Click **Redeploy** on that row. Platform builds that commit again. Watch the new entry until it shows **Deployed**.
+3. Open **Visit site** and repeat the failing action. Fix or revert the change in Git before the next push to the connected branch.
+
+<Warning>
+  A redeploy replaces code. It leaves database changes in place. Check compatibility with any migrations that have already run. If you also need to recover content, review [Restore a backup](/app-hosting/restore) first.
+</Warning>
+
+## Stop automatic deployments
+
+In **Repository settings**, turn off deployment on push and save the settings. You can still deploy manually. **Disconnect repository** removes the connection for that environment and leaves its current release running.

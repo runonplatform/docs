@@ -1,0 +1,22 @@
+---
+title: "Test browser security headers"
+sidebarTitle: "Security headers"
+description: "Set response headers at the edge and check how they affect sign-in, embeds and third-party scripts."
+---
+
+Open the environment's **Security → Security headers** page. Platform applies configured headers at the edge and replaces corresponding headers sent by the app. Review any headers your app already sends before you change them.
+
+## Test changes in staging
+
+1. Start on [staging](/app-hosting/staging). Review **Use the recommended settings** and the individual controls.
+2. Check **Framing and content** if your site runs inside another page. Under **Advanced**, review cross-window behavior if checkout or sign-in opens a pop-up.
+3. Click **Save security headers**. Open the browser's network tools, reload the page and inspect the response headers for the main document.
+4. Test sign-in, payment pop-ups, embedded pages, images and scripts. Apply the tested settings to production separately.
+
+## Try a content security policy
+
+Under **Your own content security policy**, enter the policy you want to evaluate. Turn on **Report only** before saving. Exercise the site and inspect the browser console for resources the policy would block. Revise the policy and repeat before you enforce it.
+
+## Check the scope of HTTPS settings
+
+**Insist on HTTPS** sets Strict-Transport-Security. Browsers remember this for the selected lifetime, even if you switch the setting off later. Only include subdomains when every affected hostname works over HTTPS, including names hosted elsewhere. **Allow preloading** requires a long-lived policy and subdomain coverage. Treat it as a separate decision from setting up your first certificate.

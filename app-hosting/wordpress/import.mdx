@@ -1,0 +1,28 @@
+---
+title: "Move WordPress posts and pages to Platform"
+sidebarTitle: "Import existing content"
+description: "Import content from another WordPress site, match authors and check images before switching visitors over."
+---
+
+Use the WordPress exporter when you want a fresh installation with existing posts, pages, comments and categories. It produces an XML file. A complete store, membership site or custom installation can also depend on plugin tables, settings, themes and files outside that export. Plan a full migration with [support](/account/support) if you need those too.
+
+## Prepare both sites
+
+Check whether any plugin or theme [requires ionCube Loader](/app-hosting/php/ioncube). If it does, find a compatible replacement before moving the site.
+
+1. [Create a WordPress site](/app-hosting/wordpress/quickstart). If the domain still serves the original site, keep its DNS in place. Use [staging](/app-hosting/wordpress/staging) to rehearse the import.
+2. In the original site's WP Admin, open [Tools → Export](https://wordpress.org/documentation/article/tools-export-screen/). Choose **All content** or select the content you need. Click **Download Export File**. Keep the file private.
+3. On the destination, install any plugins that define content types you want to bring across. [Take a backup](/app-hosting/backups) before importing into a site that already has content.
+
+## Import the XML file
+
+1. Check the destination address and environment. In its **WP Admin**, open **Tools → Import**.
+2. Under **WordPress**, install the [WordPress Importer](https://wordpress.org/plugins/wordpress-importer/) if needed and run it. Upload the XML file. For a large file, check the site's [PHP upload limits](/app-hosting/php/versions).
+3. Match each author to the intended account. Choose to download attachments if you want local copies of the media. Leave the original media URLs reachable until the import finishes.
+4. Review the result for failed attachments or skipped content. Check a post with images, a page, a category archive and an author byline.
+
+## Go live
+
+Repeat the tested import on production using a current export. Avoid copying staging over a site that has received new content. Check the **Media Library** and look for links that still point to the old address. If necessary, [preview a URL replacement](/app-hosting/wordpress/database#replace-an-old-site-address).
+
+[Connect your domain](/app-hosting/domains) when the content is ready. Open a few old bookmarks in a signed-out window. Keep the original site and backups available until you've checked that the new site serves the files itself.

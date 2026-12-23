@@ -1,0 +1,43 @@
+---
+title: "Deploy Next.js"
+sidebarTitle: "Next.js"
+description: "Run a production Next.js server, check the build and keep runtime settings separate from the client bundle."
+---
+
+For a sample app, choose **Next.js** and keep the [starter settings](/app-hosting/frameworks#create-the-site). For a GitHub project, the following steps use the [Next.js Node.js server](https://nextjs.org/docs/app/getting-started/deploying).
+
+## Check the production scripts
+
+In the directory that holds your Next.js app, check the `scripts` section of `package.json`. Keep your other scripts and dependencies.
+
+```json
+{
+  "scripts": {
+    "build": "next build",
+    "start": "next start"
+  }
+}
+```
+
+With a committed `package-lock.json`, try the same commands locally that Platform will run. Use a clean checkout because `npm ci` replaces installed dependencies.
+
+```bash
+npm ci
+npm run build
+PORT=3000 npm start
+```
+
+Open `http://localhost:3000` and visit a page that renders on the server. If you configured a static export, choose a server build before using `next start`. Stop the local server with Ctrl+C.
+
+## Deploy the branch
+
+1. Open **Sites → Add site → Next.js**. Enter the domain and choose the Node.js version you just tested.
+2. Select **Deploy from a GitHub repository**. Enter the [project folder](/app-hosting/monorepos) if the app is in a subdirectory.
+3. Set **Install command** to `npm ci`, **Build command** to `npm run build` and **Start command** to `npm start`. Review billing and create the site.
+4. Open **Tools → Deploys**. When the commit shows **Deployed**, [connect the domain](/app-hosting/domains) and test the same page again.
+
+## When a setting is missing
+
+Platform supplies [environment variables](/app-hosting/variables) to the running app. The build runs separately. If a page needs a private API key, read it on the server when handling a request. Keep credentials out of public variables and the browser bundle.
+
+If the build tries to contact a database while generating pages, check which code runs during `next build`. Moving that query to request time lets it use the site's database connection.

@@ -1,0 +1,23 @@
+---
+title: "Find a slow WordPress plugin or request"
+sidebarTitle: "Profiler"
+description: "Record a repeatable task and compare how long WordPress spends in plugins, database calls and external requests."
+---
+
+## Record the slow action
+
+1. Open **Performance → Profiler** in the affected WordPress environment. Choose five minutes and click **Start recording**.
+2. Repeat the same action several times, a few seconds apart. For example, open the same orders screen in WP Admin. Wait for a sample to appear.
+3. Click **Stop recording** or let the window end. Use **Recording** to return to this report later.
+
+If you see **Waiting for WordPress traffic**, try a signed-in page. A response served entirely by the page or edge cache never runs WordPress, so it produces no PHP sample.
+
+## Read a recording
+
+Start with **What to check first** and open **View request** for an example. **Time by activity** compares typical times for different tasks. **What was running** estimates how often each plugin or theme was active. A plugin may be waiting for a remote service, so check the timeline under **Developer details** before drawing a conclusion.
+
+Change one thing on [staging](/app-hosting/wordpress/staging) and repeat the same action under similar conditions. Compare more than one request.
+
+## Share a report
+
+Click **Export report (PDF)** while samples are available. Recordings expire after seven days. Review the PDF before attaching it to a [support ticket](/account/support). It can identify installed plugins, themes and external service hostnames.

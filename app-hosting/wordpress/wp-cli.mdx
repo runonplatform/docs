@@ -1,0 +1,42 @@
+---
+title: "Diagnose WordPress with WP-CLI"
+sidebarTitle: "WP-CLI"
+description: "Check the installed version, active plugins and site URLs from the WordPress shell without changing the site."
+---
+
+Use WP-CLI when you need to inspect a WordPress installation and can't open WP Admin. Platform provides the `wp` command in the site's [SSH shell](/app-hosting/ssh). The [Platform CLI](/api-reference/cli) runs on your own computer and manages hosting resources.
+
+## Identify the installation
+
+Select the environment in **Tools → SSH** and use its connection command. In the remote shell, run these read-only checks.
+
+```bash
+cd /data/site/html
+wp core version
+wp option get home
+wp option get siteurl
+```
+
+Check that the address is the one you meant to investigate. If you just changed domains, compare both values with the [primary address](/app-hosting/primary-domain). A site installed in a subdirectory can have different home and WordPress addresses.
+
+## Investigate a plugin error
+
+Save the active plugin versions and compare them with a working environment.
+
+```bash
+wp plugin list --status=active --fields=name,version,update
+wp theme list --status=active
+tail -n 30 /data/site/logs/php-error.log
+```
+
+If loading WordPress itself fails, try a single diagnostic command with plugins and themes skipped.
+
+```bash
+wp --skip-plugins --skip-themes option get home
+```
+
+Those flags apply only to this invocation. A successful result helps narrow the investigation. Use the first relevant PHP error to identify a plugin or theme to test on [staging](/app-hosting/wordpress/staging).
+
+## Check the result
+
+After a [tested update](/app-hosting/wordpress/updates), repeat the original command without the skip flags. Open the affected page and check for new log entries at that time. Redact private paths, visitor data and credentials before sharing an error.

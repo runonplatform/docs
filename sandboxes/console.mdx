@@ -1,0 +1,38 @@
+---
+title: "Run commands in the console"
+sidebarTitle: "Console and commands"
+description: "Run shell commands, stop a foreground process and keep a small service running after you leave."
+---
+
+Open a running sandbox and click **Console**. Commands run one at a time as `user` by default. The account has passwordless `sudo`. Leave **root** off for everyday work.
+
+## Work across commands
+
+Run the following lines separately.
+
+```bash
+mkdir -p /home/user/work
+cd /home/user/work
+python3 -c "print(sum(range(1, 11)))" > total.txt
+cat total.txt
+```
+
+The result is `55`. The console keeps the working directory between commands. Shell variables set in one command are gone in the next, so pass them on the same line or save a script. Your output file appears in [Files](/sandboxes/files).
+
+![Console selected in the sandbox menu, showing the prompt change to ~/work and cat total.txt printing 55](/images/dashboard/sandbox-console.webp)
+
+Use the up and down arrows to recall a command. **Clear** or Ctrl+L clears the display. **Stop** or Ctrl+C interrupts a running command.
+
+## Keep a service running
+
+A foreground command can run for up to 15 minutes and stops when you leave the console. For a short development server, serve only a dedicated folder. The following command creates a public test file and starts the server in the background.
+
+```bash
+mkdir -p /home/user/demo
+printf 'Sandbox is running\n' > /home/user/demo/index.html
+nohup python3 -m http.server 3000 --directory /home/user/demo > /home/user/demo.log 2>&1 & echo $! > /home/user/demo.pid
+```
+
+Check the result with `curl http://localhost:3000` inside the sandbox. [Forward the port over SSH](/sandboxes/previews) to open it on your computer. To end this example, check the saved process ID and run `kill "$(cat /home/user/demo.pid)"` while that server is still running.
+
+Use [SSH](/sandboxes/ssh) for programs that prompt for input or draw an interactive screen. A background process ends when you stop the sandbox. Closing the console alone leaves the machine running.

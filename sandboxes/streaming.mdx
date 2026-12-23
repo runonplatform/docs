@@ -1,0 +1,39 @@
+---
+title: "Stream output from a running command"
+sidebarTitle: "Stream command output"
+description: "Read progress as it arrives, handle the final exit status and distinguish a command timeout from sandbox expiry."
+---
+
+For a short command, [a single JSON response](/sandboxes/automation#run-and-verify-the-job) is usually enough. Set `stream` to `true` when you want progress before the command finishes.
+
+## Start a stream
+
+Use a running sandbox. In a local terminal, set `SANDBOX_ID` to its identifier and `TOKEN` to a token with `sandbox.exec`. This example works without outbound internet access in the sandbox.
+
+```bash
+BASE=https://app.runonplatform.com/api/v1
+curl -fsS -N "$BASE/sandboxes/$SANDBOX_ID/exec" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"command":"echo starting && sleep 1 && echo finished","timeoutSeconds":30,"stream":true}'
+```
+
+The `-N` option tells curl to display data as it arrives. Expect `starting` and `finished` followed by an exit event. Older machines may deliver all output at the end.
+
+## Read one JSON object per line
+
+The response uses `application/x-ndjson`. Each line is an event. A program's output can be split across several events, and one event can contain several lines of text.
+
+| Event type | What your client should do |
+| --- | --- |
+| `output` | Append `text` to the indicated `stream`, either `stdout` or `stderr`. Treat the text as untrusted output. |
+| `exit` | Check `exitCode`, `timedOut` and `truncated`. A successful command exits with code zero and no timeout. |
+| `error` | Report the message and check the sandbox state. The command may have made partial changes. |
+
+A disconnected client stops the foreground command. If the stream closes without a final event, inspect the result before repeating work that writes data.
+
+## Choose the timeout
+
+A command defaults to 60 seconds and can run for up to 900 seconds. To test your timeout handling, change the sleep to `sleep 5` and the timeout to `1`. Look for `timedOut: true` in the exit event.
+
+The [sandbox lifetime](/sandboxes/lifecycle#change-the-deadline) is independent of this timeout. Finishing a command leaves the machine running. Download any files and stop or delete a test machine when you're done.

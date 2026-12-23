@@ -1,0 +1,25 @@
+---
+title: "Rename a site or remove an environment"
+sidebarTitle: "Names and deletion"
+description: "Change a display name, check which environment you're managing and save a copy before deletion."
+---
+
+## Rename the site
+
+Open **Settings → General → App name**. Enter a recognizable label under **Display name for all environments** and click **Save app name**. Both production and staging show the new name. The short name stays the same. To change the public address, manage [Domains](/app-hosting/domains).
+
+## Before removing an environment
+
+- Confirm the site, environment badge and domain. To start over on staging, check whether [Reset staging](/app-hosting/staging) meets your needs.
+- [Download a backup](/app-hosting/backups#keep-a-copy-outside-platform) and verify it locally. Keep any credentials you need separately.
+- If moving a live site, switch traffic and check the replacement first. If the site manages a [DNS zone](/app-hosting/dns), plan where its web and mail records will be hosted. An active zone can prevent deleting the last environment.
+
+<Warning>
+  Deletion permanently removes the selected machine, files, database and all its backups. It also detaches the environment's domains. A backup left in the dashboard cannot be used to undo this.
+</Warning>
+
+## Delete the selected environment
+
+Open **Settings → General → Delete environment**. Read the confirmation, check the environment again and type the name requested, such as `staging`. Click **Delete machine, data and backups** only when the selected environment is the one you intend to remove.
+
+Deleting the last environment also removes the site. If you removed only staging, check that you can still reach production from **Sites**.

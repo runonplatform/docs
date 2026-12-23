@@ -1,0 +1,34 @@
+---
+title: "Set up EmDash"
+sidebarTitle: "Set up EmDash"
+description: "Install EmDash and register the first administrator on your site's permanent domain."
+---
+
+## Install EmDash
+
+1. Open **Sites → Add site** in the [dashboard](https://app.runonplatform.com) and choose **EmDash**.
+2. Enter your site label and root domain. Choose **SQLite** for a database file on the site's disk or **PostgreSQL** for a database server.
+3. Under **Code source**, keep **Install EmDash** for a fresh site. If you've already built an EmDash project, you can [deploy it from GitHub](/app-hosting/github) instead.
+4. Click **Continue to billing**, review the first invoice and click **Create site**. Save the setup username and password before you leave the page. Platform shows the password once.
+
+## Create the first administrator
+
+[Connect your domain](/app-hosting/domains) before registering your passkey. EmDash ties the passkey to the address where you register it.
+
+1. Open **Tools → Application** and find **Administration lock**.
+2. Follow the link to `/_emdash/admin`. Sign in with the username `setup` and the setup password.
+3. Complete the EmDash setup and sign in with your administrator account.
+
+<Warning>
+  Keep the lock in place until you've created your administrator. The first person to complete setup controls the site.
+</Warning>
+
+Return to **Administration lock** and use the button to remove the lock. The site restarts briefly. The next time you open the admin area, use your EmDash account.
+
+## Publish code changes
+
+For a dashboard installation, [connect over SSH](/app-hosting/ssh), change to `/data/site/app` and run `npm run build` after editing the theme or content model. Open **Tools → Application** and click **Restart the app**. Check the affected page and `/data/site/logs/app.log` if startup fails.
+
+If you connected a repository, commit the change and [deploy the branch](/app-hosting/github#deploy-to-an-existing-site) instead. Keep uploads in `/data/site/app/uploads`. They're included in [backups](/app-hosting/backups).
+
+For a package upgrade, [update EmDash and check the visitor view](/app-hosting/emdash/updates).

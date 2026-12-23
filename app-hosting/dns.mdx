@@ -1,0 +1,44 @@
+---
+title: "Manage DNS records and nameservers"
+sidebarTitle: "DNS records"
+description: "Move a zone to Platform, add a record and check which nameservers are answering."
+---
+
+**Domains** connects a hostname to an application. **DNS** manages records for a domain, including web, mail and verification records. If you use an external DNS provider, [connect your domain](/app-hosting/domains) there and leave your nameservers in place.
+
+## Move an existing zone
+
+1. Open the production site and select **DNS → Records**. Choose the domain or click **Add domain**. If another site in your organization already hosts the zone, follow the link to manage the records there.
+2. Copy existing records from the current provider. Use the [email and verification checklist](/app-hosting/dns-mail) to check the names and priorities. Check subdomains, mail routing, SPF, DKIM, DMARC and any third-party verification records. If prompted for ownership, publish the requested TXT at your current provider.
+3. Open **DNS → Settings**. If your registrar already has a DNSSEC delegation, follow the DNSSEC instructions there before switching nameservers.
+4. Replace the registrar's existing nameservers with the two shown in Platform. Click **Check now** and look for **Pointing here**. Keep the previous zone available while the change spreads.
+5. Test your website and mail delivery. If you use DNSSEC, enable it for the new zone as described below.
+
+## Add or update a record
+
+Open **DNS → Records → Add record**. Enter `@` for the root domain or a name like `shop` for a subdomain. Check **Answers for** before saving.
+
+| Type | What to enter |
+| --- | --- |
+| A or AAAA | The destination IPv4 or IPv6 address. |
+| CNAME | The target hostname, without a protocol or path. |
+| MX | The mail server hostname and the priority your mail provider gives you. |
+| TXT | The exact text supplied by the service asking you to verify a name. |
+
+Choose the TTL and click **Add record**. To update a value, find the record, click **Edit** and then **Save**. Resolvers can keep an older answer for its previous TTL. Use **Download zone file** to keep a copy before a larger change.
+
+## Point a name at a hosted site
+
+To connect a name inside an active Platform zone, click **Add record**. If **Site** is available under **Type**, select it and enter the name. For example, use `shop` for `shop.example.com`. Check **Answers for**, select the destination site and click **Point at site**.
+
+Platform supplies the web addresses and manages HTTPS for that name. You don't need to duplicate them as individual A or AAAA records. Check the destination's **Domains** page and [certificate status](/app-hosting/security/certificates).
+
+## Set up DNSSEC
+
+After delegation is active, open **DNS → Settings → Turn on DNSSEC**. Wait for Platform to display the DS record. Copy its key tag, algorithm, digest type and digest to the registrar. Check that the values match.
+
+<Warning>
+  A stale DS record can prevent visitors from resolving the domain. To switch signing off, remove the DS record at the registrar first and wait a day before clicking **Turn off DNSSEC** in Platform.
+</Warning>
+
+To investigate missing names, open [DNS analytics](/app-hosting/analytics/traffic#dns-lookups).

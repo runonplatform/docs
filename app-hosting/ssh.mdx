@@ -1,0 +1,28 @@
+---
+title: "Connect to a site over SSH or SFTP"
+sidebarTitle: "SSH and SFTP"
+description: "Authorize a public key and an IP address, then use the connection details for one environment."
+---
+
+For an application site, Platform checks both your SSH key and the address you're connecting from. A [sandbox SSH key](/sandboxes/ssh) is separate.
+
+## Add your key and address
+
+1. Open **Sites**, select **Production** or **Staging** and open **Tools → SSH**.
+2. Click **Add key**. Enter a name such as `Work laptop` and paste your **public** key. On macOS or Linux, `cat ~/.ssh/id_ed25519.pub` prints an existing Ed25519 public key. Keep the private file on your computer.
+3. Click **Add key**. In the IP section, allow your public IP address and give it a label. Click **Allow IP**. Use a single address if only one computer needs access.
+4. Copy the full **SSH command** under **SSH connection**. Run it in your local terminal. Keep the supplied username, port and hostname together.
+
+The shell has access to this environment's files, application credentials and database. Remove keys and IP rules you no longer need. An **Organization-wide** entry is managed in organization settings and can apply to multiple apps.
+
+## Check the connection
+
+Run `pwd` and `ls -la` to check where you are. WordPress lives in `/data/site/html`. Laravel, Moodle, custom PHP and Node.js applications live in `/data/site/app`. Logs are under `/data/site/logs`.
+
+For SFTP, select the **SFTP** protocol in your client. Copy **Host**, **Username** and **Port** from the same environment and select the matching private key on your computer.
+
+## If the connection fails
+
+- **Key and IP required** means at least one requirement is missing. If you changed networks or started a VPN, check the current IP again.
+- If authentication fails, check which key the client offered and whether the matching public key belongs to this environment.
+- If connection details are unavailable, check the environment status. Wake a [sleeping staging site](/app-hosting/staging#keep-staging-awake-during-a-test) and try again.

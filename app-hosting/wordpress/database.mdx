@@ -1,0 +1,29 @@
+---
+title: "Inspect the WordPress database"
+sidebarTitle: "Database tools"
+description: "Check table sizes, preview a URL replacement and manage the database password."
+---
+
+Open **Tools → Database** on a running WordPress environment. Check the overview and table sizes before making changes. For query and connection trends, see [Database analytics](/app-hosting/analytics/resources#database-activity).
+
+## Replace an old site address
+
+A domain change can leave absolute links to the previous address in posts or settings. Rehearse the replacement in staging and [take a backup](/app-hosting/backups) before you apply it.
+
+1. Expand **Search and replace**. Enter the full old address, such as `https://old.example.com`, and the new address, such as `https://shop.example.com`.
+2. Click **Preview**. This counts matching fields across tables with the site's prefix. Matching is exact and case-sensitive.
+3. Review the count. If it's unexpected, check the protocol, capitalization and trailing slash. Narrow the search and preview again.
+
+![Search and replace preview showing 126 matching fields and confirming that nothing changed](/images/dashboard/wp-database.webp)
+
+<Warning>
+  Applying a replacement changes the database. Undoing it requires a restore. Verify the backup and both addresses before selecting the confirmation box and clicking **Replace in database**.
+</Warning>
+
+Open a post and check a link and an image after the change. You still need to [point the domain at the site](/app-hosting/domains).
+
+## Connect from the site
+
+**Connection details** shows the host, port, database and user for this environment. From the [SSH shell](/app-hosting/ssh), run `wp db cli` to open the database client using WordPress's own connection settings.
+
+When **Change database password** is available, confirm the change and click **Change password**. Platform generates a password and updates `wp-config.php`. Update any separate tools that relied on the previous password.

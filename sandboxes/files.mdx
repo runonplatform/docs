@@ -1,0 +1,27 @@
+---
+title: "Move files into and out of a sandbox"
+sidebarTitle: "Files and downloads"
+description: "Upload a project file, edit text and download results before the disk expires."
+---
+
+Open a running sandbox and click **Files**. Start in `/home/user`. Open a directory to move into it, click `..` to go up one level or choose **Back to the home directory**.
+
+## Upload and edit
+
+1. Open the destination directory. Check for an existing file with the same name. An upload replaces that file.
+2. Choose a local file and click **Upload here**.
+3. Click a text file to inspect its contents. Edit it and click **Save**. If the file is too large to display or contains binary data, use **Download** instead.
+
+To check an upload, open **Console** and run `ls -lh /home/user`. Use the actual destination path if you uploaded into a subdirectory.
+
+## Download a result
+
+After the [first command](/sandboxes/quickstart), find `answer.txt` and click **Download** on its row. Open the saved file on your computer and confirm that it contains `42`.
+
+| Method | Best for |
+| --- | --- |
+| Dashboard | Individual files. Uploads are limited to 16 MB. |
+| [REST API](/sandboxes/file-api) | Automated reads and writes up to 64 MB each. The file endpoint transfers bytes directly. |
+| [SCP or SFTP](/sandboxes/ssh#copy-a-file) | Larger transfers and folders. |
+
+A stopped sandbox keeps its files until deletion or expiry. Resume it before downloading. If you need the installed software and the entire workspace together, [save a snapshot](/sandboxes/snapshots).

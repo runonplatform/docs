@@ -1,0 +1,49 @@
+---
+title: "Deploy a Node.js app"
+sidebarTitle: "Node.js app"
+description: "Run your own Node.js server from a GitHub repository."
+---
+
+Choose **Node.js app** when you have your own server and a GitHub repository. To try a sample without a repository, choose a [web framework](/app-hosting/frameworks).
+
+## Prepare the repository
+
+Keep `package.json` in the folder you deploy. Your server needs to listen on the host and port Platform supplies.
+
+To try a minimal example, create a repository with these two files. The server uses Node's built-in HTTP module and needs no dependencies.
+
+```json package.json
+{
+  "private": true
+}
+```
+
+```js server.mjs
+import { createServer } from "node:http";
+
+const server = createServer((request, response) => {
+  response.end("Hello from Platform");
+});
+
+server.listen(Number(process.env.PORT), process.env.HOST);
+```
+
+## Configure the app
+
+1. Open **Sites → Add site** in the [dashboard](https://app.runonplatform.com) and choose **Node.js app** under **Your own app**.
+2. Enter your site label and root domain. Select the Node.js version and database your code needs. For this example, choose **None** for the database.
+3. Enter your [GitHub repository, branch and folder](/app-hosting/github). For the two files above, use these commands.
+
+| Field | Command |
+| --- | --- |
+| **Install command** | `true` |
+| **Build command** | `true` |
+| **Start command** | `node server.mjs` |
+
+The command `true` skips a step you don't need. For an existing npm project with a committed `package-lock.json` and scripts named `build` and `start`, use `npm ci`, `npm run build` and `npm start`.
+
+Click **Continue to billing**, review your first invoice and click **Create site**.
+
+## Check the result
+
+Open **Tools → Deploys**. Once the latest deploy shows **Deployed**, [connect your domain](/app-hosting/domains) and click **Visit site**. The example server returns `Hello from Platform`.

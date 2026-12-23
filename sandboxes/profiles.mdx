@@ -1,0 +1,41 @@
+---
+title: "Choose a sandbox image and size"
+sidebarTitle: "Software profiles and sizes"
+description: "Pick the tools, memory and lifetime for a new Linux sandbox."
+---
+
+In the [dashboard](https://app.runonplatform.com), open **Sandboxes → Add sandbox**. A sandbox belongs to your organization. It has its own disk and runs the commands you choose. For a public site with a production domain, see [App hosting](/app-hosting/overview).
+
+## Choose the tools
+
+New dashboard sandboxes use Ubuntu 24.04 LTS with a 20 GB disk. Every profile includes Node.js 24, Python 3, Git, build tools and `sudo`.
+
+<Frame caption="Example setup with Minimal selected. Expand Customize tools to see individual components.">
+  ![Software profile choices including Everything, Web app, Browser, Python, Coding agent, Minimal and Custom](/images/dashboard/sandbox-profiles.png)
+</Frame>
+
+| Profile | When to use it |
+| --- | --- |
+| Minimal | Run a script with the included tools or install your own dependencies. |
+| Web app | Use JavaScript tools, Docker, the GitHub CLI and database clients. |
+| Browser | [Run Playwright or open a private desktop](/sandboxes/browser) with Chromium. |
+| Python | Add uv, Docker, the GitHub CLI and database clients. |
+| Coding agent | Work with the installed coding assistants and JavaScript and Python tools. |
+| Everything | Start with every optional component. |
+
+Select **Custom** to adjust the current selection. For example, start with **Minimal** and choose only Docker and Compose. Starting from a [snapshot](/sandboxes/snapshots) uses the software already on that disk.
+
+## Choose the machine
+
+| Size | CPU and memory |
+| --- | --- |
+| Nano | 2 vCPUs, 4 GB |
+| Standard | 4 vCPUs, 8 GB |
+| Performance | 8 vCPUs, 16 GB |
+| Max | 16 vCPUs, 32 GB |
+
+Check the running rate beside **Machine size**. For a short experiment, set an explicit **Lifetime**. The default **Until I delete it** has no expiry. Choose whether the sandbox needs [internet access](/sandboxes/networking).
+
+Size and region are fixed at creation. To try a larger size with your files, take a snapshot and create another sandbox from it. Check the replacement before deleting the original. Both incur charges while running.
+
+For automation, `GET /sandboxes/options` lists available templates, profiles, components, sizes and rates. The API also offers Debian 12 templates. Browser tools require Ubuntu.

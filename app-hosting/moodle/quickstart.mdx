@@ -1,0 +1,28 @@
+---
+title: "Set up Moodle"
+sidebarTitle: "Set up Moodle"
+description: "Create a learning site, sign in as the administrator and check the scheduled tasks."
+---
+
+## Install Moodle
+
+1. In the [dashboard](https://app.runonplatform.com), open **Sites → Add site** and select **Moodle**.
+2. Enter your site label and root domain. Choose one of the PHP versions shown for Moodle and select **MariaDB** or **PostgreSQL**.
+3. Click **Continue to billing**, review the plan and click **Create site**.
+4. Save the generated administrator password before clicking **Continue to the site**. Platform shows this password once.
+
+Installation can take a few minutes. Follow progress on **Overview**. Once the site shows **Running**, [connect your domain](/app-hosting/domains), click **Visit site** and sign in as `admin` with the password you saved.
+
+## Check scheduled tasks
+
+Open **Tools → Cron jobs**. Look for **Moodle scheduled tasks**, which runs `php admin/cli/cron.php` every minute. Leave this job in place so Moodle can process background work. If a task runs late, [check both schedules](/app-hosting/moodle/tasks).
+
+## Find course files
+
+Moodle keeps uploads and course files in `/data/site/moodledata`, outside the public directory. Site backups include this directory. The Moodle code is in `/data/site/app`. Its `config.php` reads the domain and database connection from the environment.
+
+## Maintain the installation
+
+Check `/data/site/logs/first-run.log` for installation errors and `/data/site/logs/php-error.log` for later PHP errors. To reset a Moodle password, [connect over SSH](/app-hosting/ssh), change to `/data/site/app` and run `php admin/cli/reset_password.php`.
+
+You manage Moodle upgrades. Test the release on [staging](/app-hosting/staging), check plugin and [PHP compatibility](/app-hosting/php/versions) and [back up production](/app-hosting/backups) before replacing any code.

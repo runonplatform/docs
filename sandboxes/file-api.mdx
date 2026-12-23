@@ -1,0 +1,50 @@
+---
+title: "Transfer a file with the sandbox API"
+sidebarTitle: "Upload and download by API"
+description: "Send a file as bytes, check the remote directory and compare the downloaded copy with the original."
+---
+
+Use a running [sandbox](/sandboxes/quickstart) and a local terminal with `curl` and `jq`. Set `TOKEN` to an [API token](/account/tokens) with `sandbox_file.write` and `sandbox_file.read`. Set `SANDBOX_ID` to the **Identifier** under **Settings → Machine**. No command execution permission is needed.
+
+## Upload the bytes
+
+Start in a new local directory. Check that `transfer-demo/sample.txt` doesn't already exist in the sandbox. Writing the same path again replaces the file.
+
+```bash
+BASE=https://app.runonplatform.com/api/v1
+FILES="$BASE/sandboxes/$SANDBOX_ID/files"
+printf 'first line\nsecond line\n' > sample.txt
+curl -fsS -X PUT "$FILES?path=transfer-demo/sample.txt" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/octet-stream" \
+  --data-binary @sample.txt | jq '.data'
+```
+
+Check the returned `path` and `size`. This file is 23 bytes. Relative paths start at `/home/user`. The upload creates missing parent directories. For other filenames, URL-encode the path in the query string.
+
+## Check the directory
+
+```bash
+curl -fsS -G "$FILES/list" \
+  -H "Authorization: Bearer $TOKEN" \
+  --data-urlencode "path=transfer-demo" |
+  jq -e '.data.entries[] | select(.name == "sample.txt" and .kind == "file")'
+```
+
+The matching entry should show the same size. You can also open **Files → transfer-demo** in the dashboard.
+
+## Download and compare
+
+The file response contains the original bytes. Write them directly to a new file.
+
+```bash
+curl -fsS -G "$FILES" \
+  -H "Authorization: Bearer $TOKEN" \
+  --data-urlencode "path=transfer-demo/sample.txt" \
+  -o downloaded.txt &&
+  cmp sample.txt downloaded.txt && echo 'Files match'
+```
+
+Look for `Files match`. This works for binary files too. For a file larger than 64 MiB, use [SCP or SFTP](/sandboxes/ssh#copy-a-file).
+
+This procedure leaves the sandbox running. [Stop it or delete it](/sandboxes/lifecycle) if you created it just for this test.

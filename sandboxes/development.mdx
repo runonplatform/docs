@@ -1,0 +1,48 @@
+---
+title: "Set up a development workspace"
+sidebarTitle: "Development workspace"
+description: "Work on a project over SSH, reconnect from an editor and save a clean copy of your tools for another task."
+---
+
+Choose the [software profile](/sandboxes/profiles) that matches the project. **Minimal** includes Git, Python and Node.js. **Coding agent** also includes Claude Code, Codex, OpenCode, Gemini CLI and the GitHub CLI. Each tool uses its own authentication.
+
+## Connect an editor
+
+1. [Add an SSH key](/sandboxes/ssh) to the sandbox and test the exact connection command from **SSH → Connect** in your terminal.
+2. If your editor reads OpenSSH settings, add a host entry to `~/.ssh/config` on your computer. Replace the host, username and port with the three values from **Connect**. Change the identity file if your private key has a different name.
+
+   ```text
+   Host project-sandbox
+       HostName gateway.example.com
+       User sandbox-identifier
+       Port 2222
+       IdentityFile ~/.ssh/id_ed25519
+       IdentitiesOnly yes
+   ```
+
+3. Run `ssh project-sandbox` locally. Check `whoami` in the remote shell. The gateway accepts the sandbox identifier and opens a shell as `user`.
+4. Choose `project-sandbox` in your editor's SSH connection picker and open `/home/user`.
+
+## Prepare a project
+
+[Upload your files](/sandboxes/files) or clone your repository with [internet access](/sandboxes/networking) enabled. Use a project directory inside `/home/user`. Run the project's install and test commands there, as `user`.
+
+For a first Python project, try this in the sandbox shell.
+
+```bash
+mkdir -p /home/user/hello
+cd /home/user/hello
+python3 -m venv .venv
+printf 'print("Workspace ready")\n' > check.py
+.venv/bin/python check.py
+```
+
+Reopen the directory from your editor. The last command should still print `Workspace ready` after you reconnect.
+
+## Reuse the setup
+
+Save a [snapshot](/sandboxes/snapshots) before signing in to any tools or adding private project files. Start future sandboxes from that clean copy and use each new machine's connection details.
+
+For interactive tools, use the SSH terminal. Review the files a coding assistant changes before pushing them. Anyone with shell access to that sandbox can read credentials stored on its disk. Sign out and revoke temporary credentials when you're done.
+
+Closing the editor leaves the sandbox running. [Stop or delete it](/sandboxes/lifecycle) to end running charges.

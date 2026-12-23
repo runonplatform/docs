@@ -1,0 +1,28 @@
+---
+title: "Change PHP versions and limits"
+sidebarTitle: "PHP versions and limits"
+description: "Test a PHP upgrade or adjust memory and upload limits for a single environment."
+---
+
+Open **Tools → PHP** on a WordPress, Laravel, Moodle or custom PHP site. The dashboard shows the running version and the versions available for this application.
+
+<Note>
+  [ionCube Loader](/app-hosting/php/ioncube) is unsupported on every PHP version available on Platform.
+</Note>
+
+## Test a version change
+
+1. Select **Staging** and check **Running PHP**. Record the current version.
+2. Select the version you want to try. Platform makes a safety backup before switching versions.
+3. Click **Save and restart**. Wait for the site to come back online and confirm the running version.
+4. Check a public page and a signed-in action, such as uploading a file. If both work, schedule the change for production.
+
+![PHP version cards showing the running version and the recommended choice for new sites](/images/dashboard/wp-php.webp)
+
+If a page fails, check `/data/site/logs/php-error.log` over [SSH](/app-hosting/ssh). Switch back to the previous supported version while you resolve compatibility problems.
+
+## Troubleshoot a limit
+
+Under **php.ini settings**, change only the setting relevant to the problem. For a large upload, check the file size limit. For a long import, check the execution time and memory limit. Raising a PHP limit doesn't add memory to the machine.
+
+Click **Save and restart** and try the same operation again. **Reset settings to defaults** restores the PHP configuration defaults. Record any other custom settings before you use it.

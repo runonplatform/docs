@@ -1,0 +1,28 @@
+---
+title: "Manage API tokens and connected apps"
+sidebarTitle: "API tokens and logs"
+description: "Limit an integration's access, trace requests and rotate a token without interrupting a service."
+---
+
+Use a separate token for each script or integration. A token acts within your own permissions in one organization. It stops working if you leave that organization.
+
+## Limit access
+
+1. Open **Settings → API → Create token**. Give the token a recognizable name and select a **Lifetime**.
+2. Under **App access**, choose only the apps the integration needs. The option for every app also covers future apps.
+3. If the caller has a predictable outbound address, add it under **Allowed IP addresses**. Use one IPv4 or IPv6 address or range per line. A blank list permits any source address. You can't edit this list after creation.
+4. Review **Permissions**. Grant read access where possible. Click **Create token**, copy it once and store it in a secret manager.
+
+[Make a first request](/quickstart) to check the token. For an assistant with browser sign-in, see [Connect an MCP client](/api-reference/mcp).
+
+## Find a failed request
+
+In **Settings → API logs**, select a period and filter by endpoint, method, status, source or request ID. Times use UTC. Open an entry to see the request ID, token ID, duration and response status. **Filter by this token** narrows the list to one integration.
+
+The log covers 30 days. Payload details require additional access. Use the request ID when you [ask for help](/account/support). Avoid sending bearer tokens or full request bodies.
+
+## Replace or revoke access
+
+Create a replacement token, update the integration and confirm its requests succeed in the logs. Return to **Settings → API**, locate the old entry and select **Revoke token**. Revocation takes effect immediately and can't be undone.
+
+For an unexpected connection or exposed token, revoke it immediately. Check the logs for unexpected calls before reconnecting the client.

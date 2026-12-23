@@ -1,0 +1,27 @@
+---
+title: "Hand over an organization or remove access"
+sidebarTitle: "Ownership and offboarding"
+description: "Transfer ownership, replace personal credentials used by integrations and review shell access before someone leaves."
+---
+
+Use **Members** in the organization you're handing over. Transferring ownership affects the entire organization, including its sites, sandboxes and billing. For access to just one site, [change the member's site role](/account/members#choose-the-scope).
+
+## Prepare the handover
+
+- [Invite the new owner](/account/members) and wait until they're listed as a member. Confirm the email address with them.
+- Find automations that use the departing member's [API tokens](/account/tokens). Have the replacement operator create scoped tokens, update the integrations and test a read request. The old member's tokens lose access when they leave.
+- Review [billing contacts](/account/billing), [alert recipients](/app-hosting/analytics/alerts) and [GitHub access](/app-hosting/github). Check the new team can deploy and receive operational messages.
+
+## Transfer ownership
+
+As an owner, select **Members → Transfer ownership**. Choose the **New owner**, confirm their email address, then type the organization slug shown in the form and click **Transfer ownership**.
+
+The selected member becomes an owner and you become an administrator. If you need to stay an owner too, use **Change access** to grant the other member the Owner role instead. Check both roles on **Members** before continuing.
+
+## Remove the remaining access
+
+1. To remove a teammate, click **Remove** beside their name, check the organization and select **Remove member**. To leave yourself, choose **Leave organization** and confirm the slug after another owner has taken over.
+2. Review organization-wide entries under **Settings → SSH access** and environment-specific entries under [Tools → SSH](/app-hosting/ssh). Remove the departing person's keys. Check IP rules for other users before changing them.
+3. Review [shared and individual sandbox keys](/sandboxes/ssh#share-or-remove-access) separately. Revoke temporary credentials and rotate any shared secrets the person knew.
+
+Membership removal leaves the organization's resources in place. Check that the remaining team can open the expected sites, run the intended integrations and access billing.

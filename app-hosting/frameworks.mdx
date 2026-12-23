@@ -1,0 +1,47 @@
+---
+title: "Deploy a web framework"
+sidebarTitle: "Deploy a framework"
+description: "Launch a sample site or run your own framework project on Node.js."
+---
+
+## Create the site
+
+1. In the [dashboard](https://app.runonplatform.com), open **Sites → Add site** and pick your framework under **Web frameworks**.
+2. Enter your site label and root domain. Choose the Node.js version you use locally. Platform uses it to build and run the project.
+3. Choose **None** if your app doesn't need a database. You can also select SQLite, PostgreSQL or MariaDB.
+4. Under **Code source**, choose a starter or a [GitHub repository](/app-hosting/github). For a starter, keep the suggested commands. For your own project, check the start command below.
+5. Click **Continue to billing**, review the charge and click **Create site**. Open **Tools → Deploys** and wait for **Deployed**. Then [connect your domain](/app-hosting/domains) and click **Visit site**.
+
+## Check your start command
+
+Platform expects a running web server that listens on `HOST` and `PORT`. When you bring a repository, check that the output of your build matches the command Platform suggests.
+
+### Astro
+
+[Deploy Astro](/app-hosting/frameworks/astro). Platform runs `node ./dist/server/entry.mjs`. Choose a server build that produces this entry file. A directory of static HTML alone won't start with this command.
+
+### Next.js
+
+[Deploy Next.js](/app-hosting/frameworks/nextjs). Platform runs `npm start`. Check that the `start` script in `package.json` serves the production build. For a standard Next.js project, the script runs `next start`.
+
+### Nuxt
+
+[Deploy Nuxt](/app-hosting/frameworks/nuxt). Platform runs `node .output/server/index.mjs`. Check that your build produces the server entry point under `.output/server`.
+
+### React Router
+
+[Deploy React Router](/app-hosting/frameworks/react-router). Platform runs `npm start`. Your `start` script should launch the server for the built app. If your project has a custom server, point the script at that server.
+
+### SvelteKit
+
+[Deploy SvelteKit](/app-hosting/frameworks/sveltekit). Platform runs `node build`. Configure the project to produce a Node.js server in `build`, or change the start command to match your output directory.
+
+### TanStack Start
+
+[Deploy TanStack Start](/app-hosting/frameworks/tanstack-start). Platform runs `node .output/server/index.mjs`. If your build writes the server elsewhere, set **Start command** to run that file.
+
+## Change a running site
+
+Select the environment and open **Tools → Application → Edit runtime settings**. Review the **Start command** and choose **Save and restart**. The site briefly goes offline during the restart.
+
+If you started with a sample, you can [switch to your own repository](/app-hosting/github#deploy-to-an-existing-site) on the same site. If the build completes but the site won't start, [check the app log](/app-hosting/node/runtime#check-a-restart).

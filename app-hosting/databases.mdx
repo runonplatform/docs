@@ -1,0 +1,34 @@
+---
+title: "Connect your app to its database"
+sidebarTitle: "Database connections"
+description: "Find the connection settings for your application and open a database shell without exposing credentials."
+---
+
+Open **Tools → Application** for the connection information supplied to your app. For WordPress, use [Tools → Database](/app-hosting/wordpress/database). The production and staging databases are separate.
+
+## Use the settings in your code
+
+<Tabs>
+  <Tab title="Node.js">
+    For MariaDB or PostgreSQL, read `process.env.DATABASE_URL`. A PostgreSQL client can also use `PGHOST`, `PGUSER` and the other `PG*` variables. MariaDB exposes `MYSQL_*` settings.
+
+    For SQLite, use `DATABASE_PATH` for the file path or `DATABASE_URL` for a file URL. The file is `/data/site/app/data.db`. If you selected **None**, Platform doesn't create a database.
+  </Tab>
+  <Tab title="PHP">
+    For a custom PHP app, read `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` and `DB_PASSWORD` for MariaDB or PostgreSQL. For SQLite, `DB_DATABASE` and `DATABASE_PATH` point to `/data/site/app/data.db`.
+
+    Laravel reads the environment's `DB_*` settings ahead of its `.env` file. Moodle's `config.php` reads the environment settings for you.
+  </Tab>
+</Tabs>
+
+A connection URL can include a password. Keep it out of client-side bundles, logs and support messages. Use the host supplied for the environment. A database on a separate machine is reached over the site's private network.
+
+## Check the connection
+
+Connect over [SSH](/app-hosting/ssh). On Node.js with PostgreSQL, run `psql`. For MariaDB use `mysql`. On a custom PHP app or Moodle, use `db`. For Laravel, run `php artisan db`. In the database shell, run a read-only check.
+
+```sql
+SELECT 1;
+```
+
+If it returns `1`, the connection works. If your app still reports missing tables, check that its migrations have run against the correct environment. [Back up the site](/app-hosting/backups) before changing the schema.

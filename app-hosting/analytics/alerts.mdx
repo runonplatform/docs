@@ -1,0 +1,24 @@
+---
+title: "Get email alerts for a site"
+sidebarTitle: "Email alerts"
+description: "Notify verified organization owners about resource pressure and automatic attack protection."
+---
+
+Open **Settings → Alerts** for the production or staging environment you want to monitor. The recipients are verified owners of the organization. Set up each environment separately.
+
+## Set a disk warning
+
+1. Under **Disk usage**, click **Use disk preset**. Review the free space shown beside each level, where available.
+2. The preset warns once at 80%, every six hours at 90% and hourly at 95%. Adjust any interval for your site.
+3. Choose the levels and intervals you want under **CPU usage** and **RAM usage** as well.
+4. Click **Save alerts** and check the confirmation for the environment.
+
+![Disk preset with alerts off at 70 percent, once at 80 percent, every six hours at 90 percent and hourly at 95 percent](/images/dashboard/alert-preset.png)
+
+The first email goes out after five minutes at or above a threshold. Only the highest sustained level sends reminders. **Once** sends one email until usage falls below that level. Choose **Off** to disable an individual threshold.
+
+## Hear when protection activates
+
+Turn **Attack protection** on in the alerts form and save. This sends an email when automatic protection steps in. Change the protection mode itself under [Security → Attack protection](/app-hosting/security/managed-rules#respond-to-a-traffic-surge).
+
+When an alert arrives, check the environment named in the email and open [Analytics → Resources](/app-hosting/analytics/resources) for the same time range.

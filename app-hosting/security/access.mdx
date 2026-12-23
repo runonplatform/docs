@@ -1,0 +1,28 @@
+---
+title: "Make a site private"
+sidebarTitle: "Private access"
+description: "Limit production or staging to named visitors and let them sign in with an email code."
+---
+
+Use private access for a client review or an internal site. A reviewer can view the site without a Platform account. To grant dashboard access instead, [invite a member](/account/members).
+
+## Set the guest list
+
+1. Select the environment and open **Security → Access**.
+2. Under **Allowed addresses and domains**, add your own email address first. Enter a full address such as `sam@example.com` and click **Add**.
+3. Add each reviewer. To admit everyone at a domain, enter `@example.com`. Add subdomains separately.
+4. Choose **Ask for a new code after** and switch **Access** on. Test the address in a private browser window.
+
+![Allowed addresses and domains with a single reviewer address ready to add](/images/dashboard/private-access.png)
+
+<Warning>
+  Access covers the entire environment, including admin pages and webhook endpoints. A program can't complete the email challenge. Check integrations before making production private.
+</Warning>
+
+## Sign in as a visitor
+
+![The private site sign-in screen with an email address and Send me a code button](/images/dashboard/signin-email.webp)
+
+Enter an approved address, click **Send me a code** and enter the code in the same browser. If the message doesn't arrive, check the spelling, the allowed domain and the spam folder. The site may still ask for its own application login.
+
+Removing an entry signs everyone out. Visitors who are still on the list can sign in again. To open the environment to the public, switch **Access** off.

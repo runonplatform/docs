@@ -1,0 +1,38 @@
+---
+title: "Run Playwright and use the private desktop"
+sidebarTitle: "Browser and desktop"
+description: "Capture a page in Chromium, download the screenshot and inspect the browser interactively."
+---
+
+Create a sandbox with the **Browser** profile, or include **Chromium and Playwright** under **Customize tools**. The tools are available on Ubuntu. Turn on [internet access](/sandboxes/networking) for a public website.
+
+## Capture a screenshot
+
+Open **Console** and run the following command.
+
+```bash
+playwright screenshot --full-page https://example.org /home/user/page.png
+```
+
+Once the command finishes, open **Files** and click **Download** beside `page.png`. Check that the expected page loaded before using the screenshot in a report.
+
+For an offline test, save a page in the sandbox and capture its file URL. Run these commands in order.
+
+```bash
+printf '<h1>Local preview</h1>\n' > /home/user/example.html
+playwright screenshot file:///home/user/example.html /home/user/local.png
+```
+
+To check an interaction and save the result, [run an offline browser test](/sandboxes/browser-test).
+
+## Use the desktop
+
+1. Under **Overview → Browser**, click **Open desktop**. Choose **Start or reconnect**.
+2. Click in the desktop to interact with it. Use **Send text** for longer input.
+3. Click **Stop desktop** when finished. Closing the tab leaves the desktop running. To stop compute charges, [stop the sandbox](/sandboxes/lifecycle).
+
+<Note>
+  Other members who can run commands in this sandbox can see the same desktop. Keep personal accounts and sensitive information out of the session.
+</Note>
+
+If **Desktop** is missing, check **Installed software** and your permission to run commands. For a smoother interactive session, follow the SSH instructions under **Overview → Browser → Open a private desktop**.

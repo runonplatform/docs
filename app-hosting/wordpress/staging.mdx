@@ -1,0 +1,41 @@
+---
+title: "Test WordPress changes in staging"
+sidebarTitle: "Test changes in staging"
+description: "Create a private staging environment and copy your live WordPress site into it to test a plugin or theme."
+---
+
+Staging has its own address, files and database. It starts with a fresh WordPress installation at no extra charge. You choose when to bring over production content.
+
+## Create staging
+
+In the [dashboard](https://app.runonplatform.com), open **Sites** and select your [WordPress site](/app-hosting/wordpress/quickstart). If you already have staging, select **Staging** next to **Production**.
+
+To add staging for the first time, click **Add staging** next to **Production**, then **Add staging environment**. Save the generated administrator password and click **Continue to the site**.
+
+Wait for **Running** and click **Visit site**. Enter your approved email address and the code sent to your inbox.
+
+Initially, only the email address of the person who created staging has access. To give another tester access, open [Security → Access](/app-hosting/security/access) on staging, enter their email address and click **Add**.
+
+## Copy production to staging
+
+Skip this step if a fresh installation is enough for your test. If you need the same plugins, themes and posts as the live site, copy them over together.
+
+<Warning>
+  A copy replaces the destination's files and database. Check that the destination is **staging**. Copying in the opposite direction can erase new orders, registrations and posts on the live site.
+</Warning>
+
+1. Open the site's **Staging** tab and find **Copy production to staging**.
+2. Type `staging` to confirm, then click **Copy production to staging**.
+3. Wait for **Last copy** to show **Finished**. Staging briefly goes offline and signs everyone out during the copy.
+
+Platform saves the previous staging version under **Backups** as **Before copy**.
+
+## Check your change
+
+Confirm the badge beside the site name says **staging**. Open **WP Admin**, make your change and visit a page that uses the plugin or theme. For example, after updating a gallery plugin, open an existing gallery and check that each image loads.
+
+<Note>
+  New staging environments sleep after 30 idle minutes and wake when you visit. Scheduled tasks pause during sleep. To test one, choose **Staging → Automatic sleep → Keep awake for 4 hours**.
+</Note>
+
+For a plugin update on a busy site, [repeat the tested update in production](/app-hosting/wordpress/updates) to preserve any orders or posts that arrived during testing.

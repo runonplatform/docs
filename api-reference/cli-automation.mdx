@@ -1,0 +1,51 @@
+---
+title: "Use the CLI in a pipeline"
+sidebarTitle: "Scripts and CI"
+description: "Read staging deployment status with a scoped token, fail on an unexpected target and diagnose command failures."
+---
+
+Install the [CLI](/api-reference/cli-setup) and `jq` on the runner. Save a dedicated token as a masked CI secret named `PLATFORM_TOKEN`. Limit its app access to the intended site and grant `deploy.read`. Set `APP_ID` to the stable app identifier and `ORG_SLUG` to the expected organization slug.
+
+## Check the destination
+
+The CLI prints the contents of the API's `data` field directly. For example, use `.organization.slug` with the CLI and `.data.organization.slug` with curl.
+
+Run the following as a Bash script. It fails before listing deployments if the token belongs to a different organization. It doesn't publish a release.
+
+```bash
+set -euo pipefail
+: "${PLATFORM_TOKEN:?Set the CI secret}"
+: "${APP_ID:?Set the app ID}"
+: "${ORG_SLUG:?Set the expected organization}"
+
+platform token --json |
+  jq -e --arg org "$ORG_SLUG" '.organization.slug == $org' >/dev/null
+
+platform apps deployments list "$APP_ID" --env staging --json |
+  jq -e '.deployments[0] | select(. != null) | {id, commit, status}'
+```
+
+The last command prints the newest deployment on the first page. An empty history fails the check. To gate a release, compare the commit with the commit being released and check its status explicitly. A successful list request only confirms you could read the history.
+
+## Preview a write
+
+Use a separate credential with `backup.create` if the next job takes a backup. Test the exact target with `--dry-run` before enabling the write.
+
+```bash
+platform apps backups create "$APP_ID" --env staging \
+  --note "Before staging release" --dry-run
+```
+
+A dry run checks authorization and fields. A real backup runs asynchronously. [Wait for completion](/api-reference/backups) before moving on. Keep deletion confirmations in place for interactive use.
+
+## Diagnose an exit code
+
+| Code | Meaning and next check |
+| --- | --- |
+| `0` | The CLI completed. Check the returned resource state. |
+| `1` | The API refused the request. Check permissions and [API logs](/api-reference/errors). |
+| `2` | Check the command, arguments and required fields with `--help`. |
+| `3` | Check the sign-in or replace the CI token. |
+| `4` | Check the runner's connection with `platform doctor network`. |
+
+Use `platform doctor auth` to check the credential. If an endpoint was just added, run `platform operations --refresh`. Avoid shell tracing in jobs that handle credentials.

@@ -1,0 +1,28 @@
+---
+title: "Filter requests with firewall rules"
+sidebarTitle: "Firewall rules"
+description: "Match incoming requests by address, path or method and check the effect before blocking visitors."
+---
+
+Select the environment and open **Security → Firewall rules**. Platform checks requests at the edge before they reach your site.
+
+## Try a rule in log mode
+
+1. Click **Create rule** and give it a recognizable name.
+2. Under **When incoming requests match**, choose **IP address**, **equals** and an address you control. The example below uses `203.0.113.7` for illustration. Use your own test address.
+3. To narrow the match, click **And** and add **URI path** equals `/contact`. Use **Or** for a separate alternative. Check **Expression preview**.
+4. Choose **Log only** and click **Deploy**. Visit the matching URL and an unrelated URL. Check [Security analytics](/app-hosting/analytics/traffic#investigate-a-blocked-request) to confirm that the intended rule matched.
+
+![Firewall rule matching 203.0.113.7 on the /contact path with Log only selected](/images/dashboard/custom-firewall.png)
+
+## Choose how to respond
+
+- **Block** refuses the request with a 403 response.
+- **Challenge (automatic)** asks a browser to complete a check. **Managed challenge (puzzle)** asks the visitor to solve a puzzle. Automated clients may fail either check.
+- **Log only** records a match and continues to the next rule.
+
+Edit your test rule and click **Save** after reviewing who it affects. Remove or disable the test when you're finished.
+
+<Warning>
+  **Skip the remaining rules** also bypasses rate limiting, managed rules and attack protection for matching traffic. Scope exceptions narrowly and check the rules below them. An earlier block ends the request before a later exception can apply.
+</Warning>

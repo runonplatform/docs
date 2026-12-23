@@ -1,0 +1,28 @@
+---
+title: "Check CPU, memory and disk usage"
+sidebarTitle: "Resources and database"
+description: "Compare resource usage with slow requests and decide what to investigate next."
+---
+
+Open **Analytics → Resources** on the affected environment. Select the time when the slowdown occurred. Compare it with the same period in [Traffic](/app-hosting/analytics/traffic).
+
+![Resource graphs comparing CPU, memory, disk usage and disk activity](/images/dashboard/resources.webp)
+
+| What you see | What to check next |
+| --- | --- |
+| CPU stays high | Look for a busy path or a job that overlaps the spike. On WordPress, [profile the slow action](/app-hosting/wordpress/profiler). |
+| Memory rises after a change | Check which plugin, cache or process you enabled. Compare with the available memory. |
+| Disk usage grows | Compare uploads, database size and logs. [Take a backup](/app-hosting/backups) before removing data. |
+| Disk activity spikes | Check the timing of imports, deployments and scheduled tasks. A burst of writes can subside even when disk usage stays high. |
+
+Move your pointer across a chart or tap a point to see its time and value. With the chart focused, press the left or right arrow key to step through readings. A gap means there was no measurement for that interval.
+
+## Database activity
+
+For a database server, open **Analytics → Database**. Compare the query rate, open connections and database size. Check **Slow queries** when available. A rise in connections near the displayed limit can explain requests waiting on the database.
+
+![Database analytics with query rate, slow queries, connections and database size](/images/dashboard/database.webp)
+
+SQLite is a file the app reads directly, so there's no database server connection count. Check disk activity and application timings instead.
+
+If pressure continues under normal traffic, review the [plan and disk options](/account/plans) and set up [alerts](/app-hosting/analytics/alerts).

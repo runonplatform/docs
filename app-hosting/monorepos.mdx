@@ -1,0 +1,53 @@
+---
+title: "Deploy one app from a monorepo"
+sidebarTitle: "Monorepos"
+description: "Choose the right GitHub folder for a standalone app or a project that shares packages with other apps."
+---
+
+**Folder** sets the working directory for the install and build commands. Platform packages that directory for deployment. The running app sees its contents at `/data/site/app`.
+
+## Choose the folder
+
+Consider a repository with two projects and a shared library.
+
+```text
+package.json
+package-lock.json
+apps/
+  shop/
+    package.json
+  docs/
+    package.json
+packages/
+  prices/
+    package.json
+```
+
+<Tabs>
+  <Tab title="Self-contained app">
+    If `apps/shop` has its own lockfile and all its dependencies are available from that directory, set **Folder** to `apps/shop`. Use `npm ci`, `npm run build` and the shop's normal start command.
+
+    A file at `apps/shop/server.mjs` will be at `/data/site/app/server.mjs`. Start it with `node server.mjs`. Including `apps/shop` again will point to a missing directory.
+  </Tab>
+  <Tab title="Shared workspace">
+    If the project uses the root lockfile or imports `packages/prices`, leave **Folder** blank. This keeps the workspace packages together in the release.
+
+    For npm workspaces with a shop that has its own `build` and `start` scripts, enter these commands separately.
+
+    | Field | Command |
+    | --- | --- |
+    | **Install command** | `npm ci` |
+    | **Build command** | `npm run build --workspace=apps/shop` |
+    | **Start command** | `npm start --workspace=apps/shop` |
+
+    If the shared library needs building first, add a root script that builds the library and then the shop. Use that script as the build command.
+  </Tab>
+</Tabs>
+
+## Check the release
+
+1. Test the three commands from a clean checkout in the directory you chose. Check that the server can resolve shared imports.
+2. Enter the [repository settings](/app-hosting/github#choose-the-project). For an existing app, check the [start command](/app-hosting/node/runtime) separately.
+3. Deploy the branch. Open **Tools → Deploys → Log**, confirm the commit and load a route that uses the shared package.
+
+If the build succeeds and the server reports a missing package, look for links to files outside **Folder**. Move the build up to the workspace root or bundle the dependency into the app. Keep private files out of the repository, especially when deploying from the root.

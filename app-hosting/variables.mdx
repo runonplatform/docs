@@ -1,0 +1,34 @@
+---
+title: "Set environment variables and secrets"
+sidebarTitle: "Environment variables"
+description: "Pass a setting to one environment, mount a multiline secret as a file or restore a previous value."
+---
+
+Choose the site and environment, then open **Tools → Environment variables**. Give staging its own test credentials. A site copy or backup excludes these values. GitHub builds also run without these variables. Read secrets when the app handles a request or runs a job. See [Build and runtime settings](/app-hosting/releases#build-and-runtime-settings).
+
+## Add a variable
+
+1. Click **Add variable**. Use a name such as `PAYMENTS_KEY`. Use uppercase letters, numbers and underscores. Reusing a name creates a new version of that variable.
+2. Select the delivery method below. Keep **Secret** selected for passwords, keys and other private values.
+3. Click **Add and restart the site**. Expect a brief interruption. Check the feature that uses the setting without printing its value.
+
+<Tabs>
+  <Tab title="In its environment">
+    Enter a single line in **Value**. In Node.js, read `process.env.PAYMENTS_KEY`. In PHP, use `getenv('PAYMENTS_KEY')`.
+  </Tab>
+  <Tab title="As a file">
+    Paste the contents with line breaks intact. For `PAYMENTS_KEY`, Platform stores the file in memory at `/run/secrets/PAYMENTS_KEY` and sets `PAYMENTS_KEY_FILE` to the path.
+
+    ![Add variable form with As a file selected and Secret checked](/images/dashboard/file-secret.png)
+  </Tab>
+</Tabs>
+
+<Warning>
+  The dashboard hides secret values after saving. The app, SSH users and cron jobs can read them. Limit shell access and keep a separate copy in your secret manager.
+</Warning>
+
+## Rotate or recover a value
+
+Edit an existing variable, enter the replacement and click **Save and restart**. Test the new credential before revoking the old one at its provider.
+
+To undo a change, open **History** and choose **Put back and restart** on a previous version. Restoring a value can't reactivate a credential revoked at the provider. **Remove** deletes all versions.

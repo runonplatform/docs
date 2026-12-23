@@ -1,0 +1,41 @@
+---
+title: "Manage apps from the terminal"
+sidebarTitle: "Manage apps"
+description: "Find your app, select production or staging, and preview a change."
+---
+
+[Install the Platform CLI](/api-reference/cli-setup) for your operating system. Sign in through your browser or use `platform auth token` to save a dedicated [API token](/api-reference/overview).
+
+```bash
+platform auth login
+platform apps list
+platform apps get shop
+```
+
+Replace `shop` with your app's slug or ID. Use `--env production` or `--env staging` whenever you work on one environment.
+
+```bash
+platform apps backups list shop --env production
+platform apps deployments list shop --env staging
+platform apps backups create shop --env production --note "before release" --dry-run
+```
+
+## Set up staging
+
+Staging commands already select staging. Create a fresh installation with `platform apps staging create shop`. If staging exists, the command leaves it intact.
+
+```bash
+platform apps staging sleep get shop
+platform apps staging wake shop
+platform apps copies create shop --source production --destination staging --dry-run
+```
+
+<Warning>
+  Removing `--dry-run` from the copy command overwrites the staging files and database. Check the destination before running it.
+</Warning>
+
+## Find commands
+
+Run `platform operations` to see each command beside its API route. Use `platform apps backups --help` to explore backup commands. Add `--json` to read results in a script.
+
+Try [running a sandbox script](/api-reference/cli-sandbox) or [checking a staging deployment in CI](/api-reference/cli-automation).

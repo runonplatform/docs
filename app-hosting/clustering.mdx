@@ -1,0 +1,26 @@
+---
+title: "Run a database or cache on its own machine"
+sidebarTitle: "Clustering"
+description: "Decide where to run MariaDB, PostgreSQL or Valkey when you create a production site."
+---
+
+The default is one machine. The application, files and any included services share its resources. Choose a separate machine when a database or cache needs its own memory and disk. Each additional machine has its own charge.
+
+## Choose placement at creation
+
+1. Open **Sites → Add site** and choose the application. Select the database it supports. If you need Valkey, enable it in the application settings.
+2. Under **Backups and services**, expand **Advanced: Clustering**.
+3. For each available service, choose **With the application** or **On its own machine**. A SQLite database is a file on the application disk, so it stays with the app.
+4. Review the diagram. A Laravel app with MariaDB on its own machine and no cache uses two production machines.
+
+![Laravel placement with MariaDB on its own machine, showing the private network between the application and database](/images/dashboard/cluster.png)
+
+Click **Continue to billing**. Choose a plan for each separate machine and review the combined charges before creating the site.
+
+## Connect to a separate service
+
+Only this site's machines can reach the private service network. A dedicated database or cache machine has no internet connection. Use the [connection settings](/app-hosting/databases) supplied to the application. For shell access, connect to the application with [SSH](/app-hosting/ssh).
+
+## Plan your staging workflow
+
+Staging runs on one machine. WordPress supports copying between a clustered production site and staging when both environments are on the same host. For other clustered applications, plan to deploy code to staging separately. Check the **Staging** tab for the operations available to your site.

@@ -2,53 +2,772 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "version": 2,
-  "name": "Mintlify Starter Kit",
+  "name": "Platform",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#A83F12",
+    "light": "#FF905E",
+    "dark": "#A83F12"
   },
   "favicon": "/favicon.svg",
   "navigation": {
-    "pages": [
+    "tabs": [
       {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
+        "tab": "Overview",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "index",
+              "account/search"
+            ]
+          },
+          {
+            "group": "Your account",
+            "pages": [
+              "account/sign-in",
+              "account/email",
+              "account/invitations"
+            ]
+          },
+          {
+            "group": "Organizations and teams",
+            "pages": [
+              "account/organizations",
+              "account/members",
+              "account/roles",
+              "account/handover",
+              "account/tokens"
+            ]
+          },
+          {
+            "group": "Billing",
+            "pages": [
+              "account/billing",
+              "account/costs",
+              "account/invoices",
+              "account/plans"
+            ]
+          },
+          {
+            "group": "Support",
+            "pages": [
+              "account/support"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "App hosting",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "app-hosting/overview",
+              "app-hosting/create",
+              "app-hosting/launch"
+            ]
+          },
+          {
+            "group": "Installed applications",
+            "pages": [
+              {
+                "group": "WordPress",
+                "pages": [
+                  "app-hosting/wordpress/quickstart",
+                  "app-hosting/wordpress/import",
+                  "app-hosting/wordpress/staging",
+                  "app-hosting/wordpress/updates",
+                  "app-hosting/wordpress/caching",
+                  "app-hosting/wordpress/profiler",
+                  "app-hosting/wordpress/database",
+                  "app-hosting/wordpress/utilities",
+                  "app-hosting/wordpress/wp-cli"
+                ]
+              },
+              {
+                "group": "EmDash",
+                "pages": [
+                  "app-hosting/emdash/quickstart",
+                  "app-hosting/emdash/updates"
+                ]
+              },
+              {
+                "group": "Laravel",
+                "pages": [
+                  "app-hosting/laravel/quickstart",
+                  "app-hosting/laravel/artisan"
+                ]
+              },
+              {
+                "group": "Moodle",
+                "pages": [
+                  "app-hosting/moodle/quickstart",
+                  "app-hosting/moodle/tasks"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Web frameworks",
+            "pages": [
+              "app-hosting/frameworks",
+              "app-hosting/frameworks/astro",
+              "app-hosting/frameworks/nextjs",
+              "app-hosting/frameworks/nuxt",
+              "app-hosting/frameworks/react-router",
+              "app-hosting/frameworks/sveltekit",
+              "app-hosting/frameworks/tanstack-start"
+            ]
+          },
+          {
+            "group": "Your own app",
+            "pages": [
+              "app-hosting/node/quickstart",
+              "app-hosting/php/quickstart"
+            ]
+          },
+          {
+            "group": "Manage your site",
+            "pages": [
+              {
+                "group": "Domains and DNS",
+                "pages": [
+                  "app-hosting/domains",
+                  "app-hosting/primary-domain",
+                  "app-hosting/dns",
+                  "app-hosting/dns-mail",
+                  "app-hosting/redirects"
+                ]
+              },
+              {
+                "group": "Deploy from GitHub",
+                "pages": [
+                  "app-hosting/github",
+                  "app-hosting/monorepos",
+                  "app-hosting/releases",
+                  "app-hosting/deployments"
+                ]
+              },
+              "app-hosting/staging",
+              {
+                "group": "Backups and recovery",
+                "pages": [
+                  "app-hosting/backups",
+                  "app-hosting/restore"
+                ]
+              },
+              "app-hosting/settings",
+              "app-hosting/troubleshooting"
+            ]
+          },
+          {
+            "group": "Tools",
+            "pages": [
+              "app-hosting/ssh",
+              "app-hosting/variables",
+              "app-hosting/cron",
+              "app-hosting/databases",
+              "app-hosting/clustering",
+              "app-hosting/node/runtime",
+              "app-hosting/php/versions",
+              "app-hosting/php/ioncube"
+            ]
+          },
+          {
+            "group": "Security",
+            "pages": [
+              "app-hosting/security/certificates",
+              "app-hosting/security/access",
+              "app-hosting/security/firewall",
+              "app-hosting/security/rate-limits",
+              "app-hosting/security/managed-rules",
+              "app-hosting/security/headers"
+            ]
+          },
+          {
+            "group": "Performance and analytics",
+            "pages": [
+              "app-hosting/edge-cache",
+              "app-hosting/analytics/traffic",
+              "app-hosting/analytics/resources",
+              "app-hosting/analytics/alerts"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Sandboxes",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "sandboxes/quickstart",
+              "sandboxes/profiles"
+            ]
+          },
+          {
+            "group": "Run code",
+            "pages": [
+              "sandboxes/console",
+              "sandboxes/files",
+              "sandboxes/development",
+              "sandboxes/docker",
+              "sandboxes/browser",
+              "sandboxes/browser-test"
+            ]
+          },
+          {
+            "group": "Connect and share",
+            "pages": [
+              "sandboxes/ssh",
+              "sandboxes/networking",
+              "sandboxes/previews"
+            ]
+          },
+          {
+            "group": "Automate with the API",
+            "pages": [
+              "sandboxes/automation",
+              "sandboxes/file-api",
+              "sandboxes/streaming"
+            ]
+          },
+          {
+            "group": "Manage sandboxes",
+            "pages": [
+              "sandboxes/lifecycle",
+              "sandboxes/snapshots",
+              "sandboxes/usage",
+              "sandboxes/troubleshooting"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API reference",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "api-reference/overview",
+              "quickstart",
+              "api-reference/pagination",
+              "api-reference/backups",
+              "api-reference/errors"
+            ]
+          },
+          {
+            "group": "Apps",
+            "openapi": "api-reference/openapi.json",
+            "pages": [
+              "GET /apps",
+              "POST /apps",
+              "GET /apps/{appId}",
+              "PATCH /apps/{appId}",
+              "DELETE /apps/{appId}",
+              {
+                "group": "Environments",
+                "pages": [
+                  "GET /apps/{appId}/environments",
+                  "GET /apps/{appId}/environments/{environment}",
+                  "DELETE /apps/{appId}/environments/{environment}",
+                  "GET /apps/{appId}/environments/{environment}/overview",
+                  "POST /apps/{appId}/environments/{environment}/machine/restart",
+                  "GET /apps/{appId}/environments/{environment}/operations/{operation}"
+                ]
+              },
+              {
+                "group": "Staging",
+                "pages": [
+                  "PUT /apps/{appId}/environments/staging",
+                  "GET /apps/{appId}/environments/staging/sleep",
+                  "PUT /apps/{appId}/environments/staging/sleep",
+                  "POST /apps/{appId}/environments/staging/wake",
+                  "GET /apps/{appId}/copies",
+                  "POST /apps/{appId}/copies",
+                  "POST /apps/{appId}/environments/staging/reset"
+                ]
+              },
+              {
+                "group": "WordPress",
+                "pages": [
+                  "PATCH /apps/{appId}/environments/{environment}/wordpress/updates/settings",
+                  "PUT /apps/{appId}/environments/{environment}/wordpress/maintenance",
+                  "POST /apps/{appId}/environments/{environment}/wordpress/admin-password",
+                  "GET /apps/{appId}/environments/{environment}/wordpress/updates",
+                  "POST /apps/{appId}/environments/{environment}/wordpress/updates",
+                  "POST /apps/{appId}/environments/{environment}/wordpress/updates/check",
+                  "POST /apps/{appId}/environments/{environment}/wordpress/login-link"
+                ]
+              },
+              {
+                "group": "Runtime",
+                "pages": [
+                  {
+                    "group": "Node.js",
+                    "pages": [
+                      "GET /apps/{appId}/environments/{environment}/runtime/node",
+                      "PUT /apps/{appId}/environments/{environment}/runtime/node"
+                    ]
+                  },
+                  {
+                    "group": "Process and access",
+                    "pages": [
+                      "POST /apps/{appId}/environments/{environment}/runtime/restart",
+                      "PUT /apps/{appId}/environments/{environment}/runtime/admin-lock"
+                    ]
+                  },
+                  {
+                    "group": "PHP",
+                    "pages": [
+                      "GET /apps/{appId}/environments/{environment}/runtime/php",
+                      "PUT /apps/{appId}/environments/{environment}/runtime/php",
+                      "POST /apps/{appId}/environments/{environment}/runtime/php/reset"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "WordPress profiler",
+                "pages": [
+                  "GET /apps/{appId}/environments/{environment}/profiler",
+                  "POST /apps/{appId}/environments/{environment}/profiler",
+                  "POST /apps/{appId}/environments/{environment}/profiler/stop",
+                  "GET /apps/{appId}/environments/{environment}/profiler/pdf"
+                ]
+              },
+              {
+                "group": "Backups",
+                "pages": [
+                  "GET /apps/{appId}/environments/{environment}/backups/schedule",
+                  "PUT /apps/{appId}/environments/{environment}/backups/schedule",
+                  "GET /apps/{appId}/environments/{environment}/backups",
+                  "POST /apps/{appId}/environments/{environment}/backups",
+                  "GET /apps/{appId}/environments/{environment}/backups/{backupId}",
+                  "DELETE /apps/{appId}/environments/{environment}/backups/{backupId}",
+                  "POST /apps/{appId}/environments/{environment}/backups/{backupId}/restore",
+                  "POST /apps/{appId}/environments/{environment}/backups/{backupId}/exports",
+                  "GET /apps/{appId}/environments/{environment}/backups/exports/{exportId}/{part}"
+                ]
+              },
+              {
+                "group": "Database",
+                "pages": [
+                  "GET /apps/{appId}/environments/{environment}/database",
+                  "POST /apps/{appId}/environments/{environment}/database/refresh",
+                  "POST /apps/{appId}/environments/{environment}/database/password-rotation",
+                  "POST /apps/{appId}/environments/{environment}/database/search-replace",
+                  "POST /apps/{appId}/environments/{environment}/database/optimize"
+                ]
+              },
+              {
+                "group": "Scheduled tasks",
+                "pages": [
+                  "GET /apps/{appId}/environments/{environment}/cron-jobs",
+                  "POST /apps/{appId}/environments/{environment}/cron-jobs",
+                  "POST /apps/{appId}/environments/{environment}/cron-jobs/wordpress",
+                  "PUT /apps/{appId}/environments/{environment}/cron-jobs/{job}",
+                  "PATCH /apps/{appId}/environments/{environment}/cron-jobs/{job}",
+                  "DELETE /apps/{appId}/environments/{environment}/cron-jobs/{job}"
+                ]
+              },
+              {
+                "group": "Variables",
+                "pages": [
+                  "GET /apps/{appId}/environments/{environment}/variables",
+                  "POST /apps/{appId}/environments/{environment}/variables",
+                  "DELETE /apps/{appId}/environments/{environment}/variables/{variable}",
+                  "GET /apps/{appId}/environments/{environment}/variables/{variable}/versions",
+                  "POST /apps/{appId}/environments/{environment}/variables/{variable}/versions/{version}/restore"
+                ]
+              },
+              {
+                "group": "SSH",
+                "pages": [
+                  "GET /apps/{appId}/environments/{environment}/ssh",
+                  "POST /apps/{appId}/environments/{environment}/ssh/keys",
+                  "DELETE /apps/{appId}/environments/{environment}/ssh/keys/{key}",
+                  "POST /apps/{appId}/environments/{environment}/ssh/allowed-addresses",
+                  "DELETE /apps/{appId}/environments/{environment}/ssh/allowed-addresses/{rule}"
+                ]
+              },
+              {
+                "group": "Deployments",
+                "pages": [
+                  "GET /apps/{appId}/environments/{environment}/deployments/source",
+                  "PUT /apps/{appId}/environments/{environment}/deployments/source",
+                  "DELETE /apps/{appId}/environments/{environment}/deployments/source",
+                  "GET /apps/{appId}/environments/{environment}/deployments",
+                  "POST /apps/{appId}/environments/{environment}/deployments",
+                  "GET /apps/{appId}/environments/{environment}/deployments/{deploymentId}",
+                  "POST /apps/{appId}/environments/{environment}/deployments/{deploymentId}/redeploy",
+                  "POST /apps/{appId}/environments/{environment}/deployments/{deploymentId}/cancel"
+                ]
+              },
+              {
+                "group": "Domains",
+                "pages": [
+                  "GET /apps/{appId}/certificates",
+                  "POST /apps/{appId}/certificates/{domain}/recheck",
+                  "GET /apps/{appId}/domains",
+                  "POST /apps/{appId}/domains",
+                  "POST /apps/{appId}/domains/{domain}/verify",
+                  "PUT /apps/{appId}/domains/primary",
+                  "DELETE /apps/{appId}/domains/{domain}"
+                ]
+              },
+              {
+                "group": "DNS",
+                "pages": [
+                  {
+                    "group": "DNS zones",
+                    "pages": [
+                      "GET /apps/{appId}/dns/zones",
+                      "POST /apps/{appId}/dns/zones",
+                      "GET /apps/{appId}/dns/zones/{zone}",
+                      "DELETE /apps/{appId}/dns/zones/{zone}",
+                      "POST /apps/{appId}/dns/zones/{zone}/check",
+                      "PUT /apps/{appId}/dns/zones/{zone}/dnssec"
+                    ]
+                  },
+                  {
+                    "group": "DNS records",
+                    "pages": [
+                      "GET /apps/{appId}/dns/zones/{zone}/records",
+                      "POST /apps/{appId}/dns/zones/{zone}/records",
+                      "PUT /apps/{appId}/dns/zones/{zone}/records/{record}",
+                      "DELETE /apps/{appId}/dns/zones/{zone}/records/{record}",
+                      "POST /apps/{appId}/dns/zones/{zone}/app-names",
+                      "DELETE /apps/{appId}/dns/zones/{zone}/app-names/{domain}",
+                      "GET /apps/{appId}/dns/zones/{zone}/export"
+                    ]
+                  },
+                  {
+                    "group": "Analytics",
+                    "pages": [
+                      "GET /apps/{appId}/dns/zones/{zone}/analytics"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Analytics",
+                "pages": [
+                  "GET /apps/{appId}/environments/{environment}/analytics/traffic",
+                  "GET /apps/{appId}/environments/{environment}/analytics/requests",
+                  "GET /apps/{appId}/environments/{environment}/analytics/resources",
+                  "GET /apps/{appId}/environments/{environment}/analytics/database"
+                ]
+              },
+              {
+                "group": "Security",
+                "pages": [
+                  {
+                    "group": "Firewall",
+                    "pages": [
+                      "GET /apps/{appId}/environments/{environment}/security/firewall",
+                      "POST /apps/{appId}/environments/{environment}/security/firewall/rules",
+                      "PUT /apps/{appId}/environments/{environment}/security/firewall/rules/{rule}",
+                      "PATCH /apps/{appId}/environments/{environment}/security/firewall/rules/{rule}",
+                      "DELETE /apps/{appId}/environments/{environment}/security/firewall/rules/{rule}",
+                      "POST /apps/{appId}/environments/{environment}/security/firewall/rules/{rule}/move"
+                    ]
+                  },
+                  {
+                    "group": "Rate limits",
+                    "pages": [
+                      "POST /apps/{appId}/environments/{environment}/security/rate-limits",
+                      "PUT /apps/{appId}/environments/{environment}/security/rate-limits/{rule}",
+                      "PATCH /apps/{appId}/environments/{environment}/security/rate-limits/{rule}",
+                      "DELETE /apps/{appId}/environments/{environment}/security/rate-limits/{rule}",
+                      "POST /apps/{appId}/environments/{environment}/security/rate-limits/{rule}/move"
+                    ]
+                  },
+                  {
+                    "group": "Managed rules",
+                    "pages": [
+                      "GET /apps/{appId}/environments/{environment}/security/managed-rules",
+                      "PUT /apps/{appId}/environments/{environment}/security/managed-rules"
+                    ]
+                  },
+                  {
+                    "group": "Attack protection",
+                    "pages": [
+                      "GET /apps/{appId}/environments/{environment}/security/attack-protection",
+                      "PUT /apps/{appId}/environments/{environment}/security/attack-protection"
+                    ]
+                  },
+                  {
+                    "group": "Security headers",
+                    "pages": [
+                      "GET /apps/{appId}/environments/{environment}/security/headers",
+                      "PUT /apps/{appId}/environments/{environment}/security/headers",
+                      "POST /apps/{appId}/environments/{environment}/security/headers/recommended"
+                    ]
+                  },
+                  {
+                    "group": "Access",
+                    "pages": [
+                      "GET /apps/{appId}/environments/{environment}/security/access",
+                      "PUT /apps/{appId}/environments/{environment}/security/access",
+                      "POST /apps/{appId}/environments/{environment}/security/access/users",
+                      "DELETE /apps/{appId}/environments/{environment}/security/access/users/{user}"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Cache",
+                "pages": [
+                  {
+                    "group": "Edge cache",
+                    "pages": [
+                      "GET /apps/{appId}/environments/{environment}/cache/edge",
+                      "POST /apps/{appId}/environments/{environment}/cache/edge/purge",
+                      "PUT /apps/{appId}/environments/{environment}/cache/edge/images",
+                      "POST /apps/{appId}/environments/{environment}/cache/edge/rules",
+                      "PUT /apps/{appId}/environments/{environment}/cache/edge/rules/{rule}",
+                      "PATCH /apps/{appId}/environments/{environment}/cache/edge/rules/{rule}",
+                      "DELETE /apps/{appId}/environments/{environment}/cache/edge/rules/{rule}",
+                      "POST /apps/{appId}/environments/{environment}/cache/edge/rules/{rule}/move"
+                    ]
+                  },
+                  {
+                    "group": "Page cache",
+                    "pages": [
+                      "GET /apps/{appId}/environments/{environment}/cache/page",
+                      "PATCH /apps/{appId}/environments/{environment}/cache/page",
+                      "POST /apps/{appId}/environments/{environment}/cache/page/purge"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Alerts",
+                "pages": [
+                  "GET /apps/{appId}/environments/{environment}/alerts",
+                  "PUT /apps/{appId}/environments/{environment}/alerts"
+                ]
+              },
+              {
+                "group": "Redirects",
+                "pages": [
+                  "GET /apps/{appId}/environments/{environment}/redirects",
+                  "POST /apps/{appId}/environments/{environment}/redirects",
+                  "POST /apps/{appId}/environments/{environment}/redirects/test",
+                  "GET /apps/{appId}/environments/{environment}/redirects/{redirect}",
+                  "PUT /apps/{appId}/environments/{environment}/redirects/{redirect}",
+                  "PATCH /apps/{appId}/environments/{environment}/redirects/{redirect}",
+                  "DELETE /apps/{appId}/environments/{environment}/redirects/{redirect}",
+                  "POST /apps/{appId}/environments/{environment}/redirects/{redirect}/move"
+                ]
+              },
+              {
+                "group": "Support tickets",
+                "pages": [
+                  "GET /apps/{appId}/tickets/{ticket}/files/{message}",
+                  "GET /apps/{appId}/tickets",
+                  "POST /apps/{appId}/tickets",
+                  "GET /apps/{appId}/tickets/{ticket}",
+                  "POST /apps/{appId}/tickets/{ticket}/messages",
+                  "POST /apps/{appId}/tickets/{ticket}/close"
+                ]
+              },
+              {
+                "group": "Billing and plans",
+                "pages": [
+                  "GET /apps/{appId}/billing",
+                  "GET /apps/{appId}/billing/plan",
+                  "PUT /apps/{appId}/billing/plan",
+                  "GET /apps/{appId}/billing/disk",
+                  "PUT /apps/{appId}/billing/disk"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Sandboxes",
+            "openapi": "api-reference/openapi.json",
+            "pages": [
+              "GET /sandboxes",
+              "POST /sandboxes",
+              "GET /sandboxes/options",
+              "GET /sandboxes/snapshots",
+              "DELETE /sandboxes/snapshots/{snapshot}",
+              "POST /sandboxes/{sandbox}/snapshots",
+              "POST /sandboxes/{sandbox}/restore",
+              "GET /sandboxes/ssh-keys",
+              "POST /sandboxes/ssh-keys",
+              "DELETE /sandboxes/ssh-keys/{key}",
+              "GET /sandboxes/{sandbox}",
+              "DELETE /sandboxes/{sandbox}",
+              "GET /sandboxes/{sandbox}/charges",
+              "POST /sandboxes/{sandbox}/preview",
+              "POST /sandboxes/{sandbox}/desktop",
+              "POST /sandboxes/{sandbox}/power",
+              "POST /sandboxes/{sandbox}/schedule",
+              "POST /sandboxes/{sandbox}/internet",
+              "POST /sandboxes/{sandbox}/timeout",
+              "POST /sandboxes/{sandbox}/exec",
+              "GET /sandboxes/{sandbox}/ssh-keys",
+              "POST /sandboxes/{sandbox}/ssh-keys",
+              "DELETE /sandboxes/{sandbox}/ssh-keys/{key}",
+              "GET /sandboxes/{sandbox}/metrics",
+              "GET /sandboxes/{sandbox}/stats",
+              "GET /sandboxes/{sandbox}/files/list",
+              "GET /sandboxes/{sandbox}/files",
+              "PUT /sandboxes/{sandbox}/files"
+            ]
+          },
+          {
+            "group": "Organization",
+            "openapi": "api-reference/openapi.json",
+            "pages": [
+              {
+                "group": "Token",
+                "pages": [
+                  "GET /token"
+                ]
+              },
+              {
+                "group": "API logs",
+                "pages": [
+                  "GET /api-logs",
+                  "GET /api-logs/{requestId}",
+                  "GET /api-logs/{requestId}/payload"
+                ]
+              },
+              {
+                "group": "SSH for every app",
+                "pages": [
+                  "GET /ssh",
+                  "POST /ssh/keys",
+                  "PATCH /ssh/keys/{key}",
+                  "DELETE /ssh/keys/{key}",
+                  "POST /ssh/allowed-addresses",
+                  "PATCH /ssh/allowed-addresses/{rule}",
+                  "DELETE /ssh/allowed-addresses/{rule}"
+                ]
+              },
+              {
+                "group": "GitHub",
+                "pages": [
+                  "GET /github",
+                  "DELETE /github/{account}"
+                ]
+              },
+              {
+                "group": "Members and roles",
+                "pages": [
+                  "GET /members",
+                  "GET /invitations",
+                  "GET /permissions",
+                  "GET /roles",
+                  "POST /roles",
+                  "GET /roles/{role}",
+                  "PUT /roles/{role}",
+                  "DELETE /roles/{role}"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Billing",
+            "openapi": "api-reference/openapi.json",
+            "pages": [
+              "GET /billing",
+              "PUT /billing/details",
+              "GET /billing/charges",
+              "GET /billing/credit",
+              "GET /billing/sandbox-cap",
+              "PUT /billing/sandbox-cap",
+              "GET /billing/payment-method",
+              "POST /billing/payment-method/backups/{backup}/promote",
+              "DELETE /billing/payment-method/backups/{backup}",
+              "GET /billing/invoices",
+              "GET /billing/invoices/{invoice}",
+              "POST /billing/invoices/{invoice}/pay",
+              "GET /billing/invoices/{invoice}/pdf"
+            ]
+          },
+          {
+            "group": "Support tickets",
+            "openapi": "api-reference/openapi.json",
+            "pages": [
+              "GET /tickets/{ticket}/files/{message}",
+              "GET /tickets",
+              "POST /tickets",
+              "GET /tickets/departments",
+              "GET /tickets/{ticket}",
+              "POST /tickets/{ticket}/messages",
+              "POST /tickets/{ticket}/close"
+            ]
+          },
+          {
+            "group": "Catalogue",
+            "openapi": "api-reference/openapi.json",
+            "pages": [
+              {
+                "group": "Plans",
+                "pages": [
+                  "GET /hosting-plans",
+                  "GET /service-plans"
+                ]
+              },
+              {
+                "group": "Regions",
+                "pages": [
+                  "GET /regions"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "CLI & MCP",
+        "groups": [
+          {
+            "group": "Command line",
+            "pages": [
+              "api-reference/cli-setup",
+              "api-reference/cli",
+              "api-reference/cli-sandbox",
+              "api-reference/cli-automation"
+            ]
+          },
+          {
+            "group": "Model Context Protocol",
+            "pages": [
+              "api-reference/mcp",
+              "api-reference/mcp-clients",
+              "api-reference/mcp-workflows",
+              "api-reference/mcp-troubleshooting"
+            ]
+          }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
+    ]
   },
   "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "light": "/logo/light.png",
+    "dark": "/logo/dark.png"
   },
   "navbar": {
     "links": [
       {
-        "label": "Support",
-        "href": "mailto:support@mintlify.com"
+        "label": "Website",
+        "href": "https://runonplatform.com/"
+      },
+      {
+        "label": "Contact",
+        "href": "https://runonplatform.com/contact/"
       }
     ],
     "primary": {
       "type": "button",
       "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "href": "https://app.runonplatform.com"
     }
   },
   "contextual": {
@@ -63,11 +782,23 @@
       "vscode"
     ]
   },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+  "api": {
+    "playground": {
+      "display": "interactive"
     }
+  },
+  "appearance": {
+    "default": "dark"
+  },
+  "background": {
+    "color": {
+      "light": "#FFFFFF",
+      "dark": "#15130F"
+    }
+  },
+  "fonts": {
+    "family": "Schibsted Grotesk",
+    "source": "/fonts/schibsted-grotesk-latin-wght-normal.woff2",
+    "format": "woff2"
   }
 }

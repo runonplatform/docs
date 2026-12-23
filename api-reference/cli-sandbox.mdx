@@ -1,0 +1,54 @@
+---
+title: "Run a script in a sandbox from the CLI"
+sidebarTitle: "Sandbox commands"
+description: "Upload a Python file, stream its output and retrieve a result without opening an SSH session."
+---
+
+Use a running [sandbox](/sandboxes/quickstart) with Python. [Sign in](/api-reference/cli-setup) with `sandbox.read`, `sandbox.exec`, `sandbox_file.write` and `sandbox_file.read`. Set `SANDBOX_ID` to the identifier in **Settings → Machine**. The test works with sandbox internet access turned off.
+
+## Check the target
+
+Run these commands on your computer in a new directory.
+
+```bash
+platform sandboxes get "$SANDBOX_ID"
+platform sandboxes files list "$SANDBOX_ID" --path /home/user
+```
+
+Check the returned name, state and lifetime. Use a different directory if `cli-demo` already exists. Uploading to an existing path replaces the file there.
+
+## Send and run the script
+
+Save this as `report.py` on your computer.
+
+```python
+from pathlib import Path
+
+total = sum(range(1, 101))
+Path("result.txt").write_text(f"{total}\n")
+print("Report ready")
+```
+
+Upload it to a dedicated directory and run it there. The upload creates missing parent directories.
+
+```bash
+platform sandboxes files set "$SANDBOX_ID" \
+  --path /home/user/cli-demo/report.py --upload report.py
+
+platform sandboxes exec "$SANDBOX_ID" \
+  --cwd /home/user/cli-demo --command "python3 report.py" --stream
+```
+
+Check for `Report ready`. A command has its own working directory, so keep `--cwd` when repeating the run.
+
+## Fetch the result
+
+```bash
+platform sandboxes files get "$SANDBOX_ID" \
+  --path /home/user/cli-demo/result.txt --out report-result.txt
+cat report-result.txt
+```
+
+The result should be `5050`. If the file is missing, check the command output and list `/home/user/cli-demo`. [Stop or delete](/sandboxes/lifecycle) a test machine once you've saved your result.
+
+For an application that uses HTTP directly, see [file transfers](/sandboxes/file-api) and [streaming command output](/sandboxes/streaming).

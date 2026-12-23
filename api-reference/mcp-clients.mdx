@@ -1,0 +1,58 @@
+---
+title: "Set up an MCP client"
+sidebarTitle: "Client setup"
+description: "Connect T3 Code, ChatGPT, Codex or Claude Code to Platform and verify which organization the assistant can reach."
+---
+
+Use the remote Platform server over Streamable HTTP. Start with one organization, one app and read permissions. Pick the instructions for your client.
+
+<Tabs>
+  <Tab title="T3 Code">
+    In **Settings → Tools**, add a URL server named `platform`. Paste the following address and sign in when prompted.
+
+    ```text
+    https://app.runonplatform.com/api/v1/mcp
+    ```
+
+    Start a new agent session to pick up the tools. If you're configuring a bearer token, use the environment variable syntax in the [T3 Code tools guide](https://t3.codes/docs/tools) so the token stays out of shared configuration.
+  </Tab>
+  <Tab title="ChatGPT">
+    On the web, open **Plugins**, click **+** and choose **Add custom MCP server**. Name the server `Platform`. Under **Connection**, paste this URL and choose OAuth.
+
+    ```text
+    https://app.runonplatform.com/api/v1/mcp
+    ```
+
+    Review the tools and finish authorization. If the option is missing, check the [workspace permissions for custom MCP servers](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) with your workspace administrator.
+  </Tab>
+  <Tab title="Codex">
+    Add the URL in a local terminal.
+
+    ```bash
+    codex mcp add platform --url https://app.runonplatform.com/api/v1/mcp
+    ```
+
+    If browser sign-in doesn't start, run `codex mcp login platform`. Check `codex mcp list` for the connection before starting a session. See [Codex MCP settings](https://developers.openai.com/codex/mcp/).
+  </Tab>
+  <Tab title="Claude Code">
+    Add the server with HTTP transport.
+
+    ```bash
+    claude mcp add --transport http platform https://app.runonplatform.com/api/v1/mcp
+    ```
+
+    Open `/mcp` in Claude Code to check the server and authenticate. See [Claude Code's MCP guide](https://code.claude.com/docs/en/mcp) for connection scope.
+  </Tab>
+</Tabs>
+
+## Review the connection
+
+In the Platform sign-in window, verify the client, return address and organization. Choose **Only the apps chosen here** and select a test app. Give **Apps and environments** read access. Review the other permissions before clicking **Allow**.
+
+In a new conversation, try this request.
+
+> Use Platform to read my organization and list the apps available to this connection. Show the app names and IDs. Make no changes.
+
+Check the organization and compare the results with the apps you selected. If the client only lists its tools, ask it to call `read` with `GET /apps`. Discovering operations alone doesn't verify app access.
+
+For a client without browser sign-in, see [API token setup](/api-reference/mcp#use-an-api-token). If you connected the wrong account, [revoke the connection](/account/tokens#replace-or-revoke-access) and sign in again.

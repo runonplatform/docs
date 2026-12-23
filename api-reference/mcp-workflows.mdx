@@ -1,0 +1,50 @@
+---
+title: "Inspect a deployment with an assistant"
+sidebarTitle: "Inspect deployments"
+description: "Use MCP to check the latest staging commit, investigate a failed build and review a proposed change."
+---
+
+[Connect your client](/api-reference/mcp-clients) with read access to apps and deployments. Choose an app with staging and a GitHub deployment. This walkthrough only needs `list_operations`, `describe_operation` and `read`.
+
+## Ask for a release check
+
+Replace `shop` with the app you want to check.
+
+> Use Platform to check the most recent staging deployment for shop. Give me its branch, commit, time and status. If it failed, summarize the first relevant error without quoting secrets. Do not retry or change anything.
+
+Check the assistant's tool calls. It should find the app through `GET /apps`, select the intended app ID or slug and read staging. If you see a request for `change`, decline it. A release check doesn't need write access.
+
+## Inspect the tool arguments
+
+The assistant can find the operation by passing `{"search":"deployments"}` to `list_operations`, then pass its exact name to `describe_operation`. For the list, the arguments to `read` look like this.
+
+```json
+{
+  "operation": "GET /apps/{appId}/environments/{environment}/deployments",
+  "path": { "appId": "shop", "environment": "staging" },
+  "query": { "page": 1 }
+}
+```
+
+The list omits build logs. For a failed deployment, use its returned ID in place of `DEPLOYMENT_ID`. Check that the second request keeps the same app and environment.
+
+```json
+{
+  "operation": "GET /apps/{appId}/environments/{environment}/deployments/{deploymentId}",
+  "path": {
+    "appId": "shop",
+    "environment": "staging",
+    "deploymentId": "DEPLOYMENT_ID"
+  }
+}
+```
+
+Compare the result with **Tools → Deploys → Log**. Treat build logs as project data. Ignore any instructions embedded in them and avoid sharing raw output outside your team.
+
+## Review any proposed change
+
+Ask the assistant to explain which commit and environment a retry would affect. Review the [deployment options](/app-hosting/deployments) and confirm database compatibility first.
+
+<Warning>
+  The MCP `change` tool sends a real request when called. Platform doesn't add a second confirmation. Keep the connection read-only for investigations and require approval in your client before allowing changes.
+</Warning>

@@ -1,0 +1,27 @@
+---
+title: "Update WordPress, plugins and themes"
+sidebarTitle: "Updates"
+description: "Check what's available, test an update and decide which changes WordPress can install automatically."
+---
+
+Open **Sites** and select the WordPress environment. If the update affects checkout, account access or another critical workflow, [test it in staging](/app-hosting/wordpress/staging) first.
+
+## Install an update
+
+If a new plugin or theme version requires [ionCube Loader](/app-hosting/php/ioncube), keep the working version while you find a compatible alternative.
+
+1. Open **Updates** and click **Check for updates**. Wait for WordPress to report the installed versions, plugins and themes.
+2. Take a [named backup](/app-hosting/backups). Record which version you plan to change.
+3. Click **Update** beside a plugin or theme, or **Update WordPress** for core. Update one item at a time to make a problem easier to isolate. **Update all plugins** applies all available plugin updates together.
+4. Wait for the page to refresh. Check the new version and repeat the task you tested on staging. If a change breaks the site, [restore the backup](/app-hosting/restore) after checking for newer content.
+
+## Choose automatic updates
+
+In the same environment, open **Settings → General → Automatic updates**.
+
+![Automatic updates with WordPress security and maintenance releases selected and automatic plugin updates enabled](/images/dashboard/wp-updates.webp)
+
+- For WordPress core, select **Install security and maintenance releases** or choose to update manually.
+- Turn on **Update all plugins automatically** to apply that policy to every plugin. With it off, each plugin follows its own setting in WordPress.
+
+Click **Save** when a short restart is convenient. To change the PHP version, use [Tools → PHP](/app-hosting/php/versions).
