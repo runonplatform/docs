@@ -4,7 +4,7 @@ sidebarTitle: "Updates and caching"
 description: "Rebuild an EmDash installation, verify the running version and check what visitors see after an edit."
 ---
 
-First check **Tools → Deploys**. If the site uses GitHub, update the repository that supplies the next release. For an installation you edit on the site, use the site's shell.
+First check **Tools → Deploys**. If the site uses GitHub, update the repository that supplies the next release. For a CLI deployment, update your local copy. If you edit files on the site, use the site's shell.
 
 ## Test the update
 
@@ -23,6 +23,9 @@ First check **Tools → Deploys**. If the site uses GitHub, update the repositor
     ```
 
     Compare the two versions. The update respects the version range in `package.json`. After a successful build, open **Tools → Application** and click **Restart the app**.
+  </Tab>
+  <Tab title="Deployed with the CLI">
+    Update EmDash in your local project and check the lockfile. [Preview and deploy to staging](/app-hosting/cli-deploy) before deploying the same files to production.
   </Tab>
   <Tab title="Deployed from GitHub">
     Run `npm update emdash` and `npm run build` in your local project. Review the package and lockfile changes, commit them and [deploy the branch](/app-hosting/github#deploy-to-an-existing-site).

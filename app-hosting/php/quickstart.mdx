@@ -16,6 +16,9 @@ Before deploying an existing project, check its PHP extension requirements. Plat
 
     Platform skips the default Composer install if the folder has no `composer.json`. Leave **Build command** as `true` if you have no build step.
   </Tab>
+  <Tab title="Platform CLI">
+    Select **Start with a starter page**. Once the app is running, [deploy from your project folder](/app-hosting/cli-deploy). Platform runs Composer if the folder contains `composer.json`.
+  </Tab>
   <Tab title="SSH or SFTP">
     Select **Start with a starter page**. You'll upload your project once the site is running.
   </Tab>
@@ -25,7 +28,7 @@ Click **Continue to billing**, review the charge and click **Create site**.
 
 ## Upload files over SSH or SFTP
 
-If you chose the starter page, wait for **Running**. Open **Tools → SSH**, add your public key and allow your IP address. Use the connection details there to upload your project to `/data/site/app`. This is the PHP project directory even if **Site files** shows `/data/site/html`.
+If you’re using the [CLI](/app-hosting/cli-deploy), skip this step. For a manual transfer, wait for **Running**. Open **Tools → SSH**, add your public key and allow your IP address. Use the connection details there to upload your project to `/data/site/app`. This is the PHP project directory even if **Site files** shows `/data/site/html`.
 
 ## Check the web root
 
@@ -35,6 +38,6 @@ Once your code is in place, [connect your domain](/app-hosting/domains) and clic
 
 ## Keep files across deployments
 
-Keep uploads and other files your app writes in `storage` at the project root. A GitHub deployment preserves this folder, `.env` and the Platform SQLite database if you use one. It replaces the rest of the project. Commit any source edits you make over SSH before the next deploy.
+Keep uploads and other files your app writes in `storage` at the project root. A GitHub or CLI deployment preserves this folder, `.env` and the Platform SQLite database if you use one. It replaces the rest of the project. Commit any source edits you make over SSH before the next deploy.
 
 Find [database connection settings](/app-hosting/databases) under **Tools → Application**. Use [Tools → PHP](/app-hosting/php/versions) for the PHP version and upload limits.

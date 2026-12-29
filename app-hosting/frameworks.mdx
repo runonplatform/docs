@@ -42,6 +42,8 @@ Platform expects a running web server that listens on `HOST` and `PORT`. When yo
 
 ## Change a running site
 
+To try changes before committing them, [deploy your working directory to staging](/app-hosting/cli-deploy). Run the command from the directory containing `package.json`.
+
 Select the environment and open **Tools → Application → Edit runtime settings**. Review the **Start command** and choose **Save and restart**. The site briefly goes offline during the restart.
 
 If you started with a sample, you can [switch to your own repository](/app-hosting/github#deploy-to-an-existing-site) on the same site. If the build completes but the site won't start, [check the app log](/app-hosting/node/runtime#check-a-restart).

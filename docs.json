@@ -9,6 +9,12 @@
     "dark": "#A83F12"
   },
   "favicon": "/favicon.svg",
+  "redirects": [
+    {
+      "source": "/api-reference/apps-deployments/deploy-an-earlier-deploys-commit-again",
+      "destination": "/api-reference/apps-deployments/rebuild-an-earlier-commit-or-retained-upload"
+    }
+  ],
   "navigation": {
     "tabs": [
       {
@@ -140,9 +146,10 @@
                 ]
               },
               {
-                "group": "Deploy from GitHub",
+                "group": "Deployments",
                 "pages": [
                   "app-hosting/github",
+                  "app-hosting/cli-deploy",
                   "app-hosting/monorepos",
                   "app-hosting/releases",
                   "app-hosting/deployments"
@@ -394,6 +401,10 @@
               {
                 "group": "Deployments",
                 "pages": [
+                  "GET /apps/{appId}/environments/{environment}/deployment-uploads",
+                  "POST /apps/{appId}/environments/{environment}/deployment-uploads",
+                  "POST /apps/{appId}/environments/{environment}/deployment-uploads/{deploymentId}/signature",
+                  "POST /apps/{appId}/environments/{environment}/deployment-uploads/{deploymentId}/submit",
                   "GET /apps/{appId}/environments/{environment}/deployments/source",
                   "PUT /apps/{appId}/environments/{environment}/deployments/source",
                   "DELETE /apps/{appId}/environments/{environment}/deployments/source",

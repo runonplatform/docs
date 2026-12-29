@@ -12584,6 +12584,478 @@
         }
       }
     },
+    "/apps/{appId}/environments/{environment}/deployment-uploads": {
+      "get": {
+        "tags": [
+          "Apps / Deployments"
+        ],
+        "x-navigation": [
+          "Apps",
+          "Deployments"
+        ],
+        "x-permissions": [
+          "deploy.manage"
+        ],
+        "summary": "Get the public deployment encryption recipient",
+        "description": "Encrypt the compressed archive to this age PQ recipient before reserving an upload.\n\nRequired permissions are `deploy.manage`.",
+        "operationId": "getAppsAppIdEnvironmentsEnvironmentDeploymentUploads",
+        "parameters": [
+          {
+            "name": "appId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "App ID or slug from GET /apps."
+          },
+          {
+            "name": "environment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "production",
+                "staging"
+              ]
+            },
+            "description": "Choose production or staging explicitly."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "recipient": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "recipient"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "What went wrong.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Apps / Deployments"
+        ],
+        "x-navigation": [
+          "Apps",
+          "Deployments"
+        ],
+        "x-permissions": [
+          "deploy.manage"
+        ],
+        "summary": "Reserve a local source upload",
+        "description": "Send the byte count and lowercase SHA-256 of the age-encrypted zstd-compressed tar of regular files. Maximum 250 MiB compressed, 1 GiB unpacked and 50,000 files.\n\nRequired permissions are `deploy.manage`.",
+        "operationId": "postAppsAppIdEnvironmentsEnvironmentDeploymentUploads",
+        "parameters": [
+          {
+            "name": "appId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "App ID or slug from GET /apps."
+          },
+          {
+            "name": "environment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "production",
+                "staging"
+              ]
+            },
+            "description": "Choose production or staging explicitly."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "What went wrong.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "bytes": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 262144000
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                },
+                "required": [
+                  "bytes",
+                  "sha256"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/apps/{appId}/environments/{environment}/deployment-uploads/{deploymentId}/signature": {
+      "post": {
+        "tags": [
+          "Apps / Deployments"
+        ],
+        "x-navigation": [
+          "Apps",
+          "Deployments"
+        ],
+        "x-permissions": [
+          "deploy.manage"
+        ],
+        "summary": "Get a private upload URL",
+        "description": "Poll until putUrl is set. PUT the archive with Content-Length and If-None-Match: * within 15 minutes. Never send your API token to storage.\n\nRequired permissions are `deploy.manage`.",
+        "operationId": "postAppsAppIdEnvironmentsEnvironmentDeploymentUploadsDeploymentIdSignature",
+        "parameters": [
+          {
+            "name": "appId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "App ID or slug from GET /apps."
+          },
+          {
+            "name": "environment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "production",
+                "staging"
+              ]
+            },
+            "description": "Choose production or staging explicitly."
+          },
+          {
+            "name": "deploymentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "putUrl": {
+                          "anyOf": [
+                            {
+                              "type": "null"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "putUrl"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "What went wrong.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/apps/{appId}/environments/{environment}/deployment-uploads/{deploymentId}/submit": {
+      "post": {
+        "tags": [
+          "Apps / Deployments"
+        ],
+        "x-navigation": [
+          "Apps",
+          "Deployments"
+        ],
+        "x-permissions": [
+          "deploy.manage"
+        ],
+        "summary": "Build and release uploaded source",
+        "description": "Submit after a successful PUT. Uses the current install and build commands from the root of the archive. Repeating this request returns the same deploy.\n\nRequired permissions are `deploy.manage`.",
+        "operationId": "postAppsAppIdEnvironmentsEnvironmentDeploymentUploadsDeploymentIdSubmit",
+        "parameters": [
+          {
+            "name": "appId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "App ID or slug from GET /apps."
+          },
+          {
+            "name": "environment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "production",
+                "staging"
+              ]
+            },
+            "description": "Choose production or staging explicitly."
+          },
+          {
+            "name": "deploymentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Accepted for processing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "uploadAvailable": {
+                          "type": "boolean"
+                        },
+                        "source": {
+                          "type": "string"
+                        },
+                        "repository": {
+                          "type": "string"
+                        },
+                        "branch": {
+                          "type": "string"
+                        },
+                        "commit": {
+                          "anyOf": [
+                            {
+                              "type": "null"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "commitMessage": {
+                          "anyOf": [
+                            {
+                              "type": "null"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "rootDirectory": {
+                          "type": "string"
+                        },
+                        "installCommand": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "buildCommand": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "trigger": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "string"
+                        },
+                        "error": {
+                          "anyOf": [
+                            {
+                              "type": "null"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "cancelRequested": {
+                          "type": "boolean"
+                        },
+                        "createdAt": {
+                          "type": "string"
+                        },
+                        "startedAt": {
+                          "anyOf": [
+                            {
+                              "type": "null"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "finishedAt": {
+                          "anyOf": [
+                            {
+                              "type": "null"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "statusUrl": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "uploadAvailable",
+                        "source",
+                        "repository",
+                        "branch",
+                        "commit",
+                        "commitMessage",
+                        "rootDirectory",
+                        "installCommand",
+                        "buildCommand",
+                        "trigger",
+                        "status",
+                        "error",
+                        "cancelRequested",
+                        "createdAt",
+                        "startedAt",
+                        "finishedAt",
+                        "statusUrl"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "What went wrong.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/apps/{appId}/environments/{environment}/deployments/source": {
       "get": {
         "tags": [
@@ -13007,6 +13479,12 @@
                               "id": {
                                 "type": "string"
                               },
+                              "uploadAvailable": {
+                                "type": "boolean"
+                              },
+                              "source": {
+                                "type": "string"
+                              },
                               "repository": {
                                 "type": "string"
                               },
@@ -13093,6 +13571,8 @@
                             },
                             "required": [
                               "id",
+                              "uploadAvailable",
+                              "source",
                               "repository",
                               "branch",
                               "commit",
@@ -13203,6 +13683,12 @@
                         "id": {
                           "type": "string"
                         },
+                        "uploadAvailable": {
+                          "type": "boolean"
+                        },
+                        "source": {
+                          "type": "string"
+                        },
                         "repository": {
                           "type": "string"
                         },
@@ -13292,6 +13778,8 @@
                       },
                       "required": [
                         "id",
+                        "uploadAvailable",
+                        "source",
                         "repository",
                         "branch",
                         "commit",
@@ -13394,6 +13882,12 @@
                         "id": {
                           "type": "string"
                         },
+                        "uploadAvailable": {
+                          "type": "boolean"
+                        },
+                        "source": {
+                          "type": "string"
+                        },
                         "repository": {
                           "type": "string"
                         },
@@ -13481,6 +13975,8 @@
                       "required": [
                         "log",
                         "id",
+                        "uploadAvailable",
+                        "source",
                         "repository",
                         "branch",
                         "commit",
@@ -13530,8 +14026,8 @@
         "x-permissions": [
           "deploy.manage"
         ],
-        "summary": "Deploy an earlier deploy's commit again",
-        "description": "How an app is taken back to a version it had: that commit is built again, as it was built then, and the app is switched to it. Answers with the new deploy.\n\nRequired permissions are `deploy.manage`.",
+        "summary": "Rebuild an earlier commit or retained upload",
+        "description": "Rebuilds the original commit or retained upload with its original commands and switches the app to the new release. For uploads, check uploadAvailable first.\n\nRequired permissions are `deploy.manage`.",
         "operationId": "postAppsAppIdEnvironmentsEnvironmentDeploymentsDeploymentIdRedeploy",
         "parameters": [
           {
@@ -13577,6 +14073,12 @@
                       "type": "object",
                       "properties": {
                         "id": {
+                          "type": "string"
+                        },
+                        "uploadAvailable": {
+                          "type": "boolean"
+                        },
+                        "source": {
                           "type": "string"
                         },
                         "repository": {
@@ -13668,6 +14170,8 @@
                       },
                       "required": [
                         "id",
+                        "uploadAvailable",
+                        "source",
                         "repository",
                         "branch",
                         "commit",
@@ -13767,6 +14271,12 @@
                         "id": {
                           "type": "string"
                         },
+                        "uploadAvailable": {
+                          "type": "boolean"
+                        },
+                        "source": {
+                          "type": "string"
+                        },
                         "repository": {
                           "type": "string"
                         },
@@ -13856,6 +14366,8 @@
                       },
                       "required": [
                         "id",
+                        "uploadAvailable",
+                        "source",
                         "repository",
                         "branch",
                         "commit",

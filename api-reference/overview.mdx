@@ -68,6 +68,17 @@ curl -X POST https://app.runonplatform.com/api/v1/dry-run/apps/shop/copies \
 
 Each endpoint lists its required permission. Your token can only use permissions you still hold. It stops working if you leave the organization. To revoke a token, expand its row under **API** and click **Revoke token**.
 
+## Deploy a local directory
+
+The [CLI](/app-hosting/cli-deploy) handles packaging, encryption and upload. If you're building an API client, use the **Deployments** endpoints below the same environment path throughout. For example, use `/apps/shop/environments/staging` for the staging environment of `shop`. Grant `environment.read`, `deploy.manage` and `deploy.read`.
+
+1. Request [`GET /deployment-uploads`](/api-reference/apps-deployments/get-the-public-deployment-encryption-recipient) and read the public age PQ recipient from `data.recipient`.
+2. Create a ustar archive with only regular files and relative paths from the project root. [Check exclusions and limits](/app-hosting/cli-deploy#preview-the-files) first. Compress with zstd, then encrypt to the recipient using binary age format.
+3. Send [`POST /deployment-uploads`](/api-reference/apps-deployments/reserve-a-local-source-upload) with JSON fields `bytes` and `sha256`. Use the exact length and lowercase hexadecimal SHA-256 digest of the **encrypted** bytes. Save `data.id` as the deployment ID.
+4. Poll [`POST /deployment-uploads/{deploymentId}/signature`](/api-reference/apps-deployments/get-a-private-upload-url) until `data.putUrl` is set. Send `Content-Type: application/json` on this request and on submit, even with an empty body.
+5. Within 15 minutes, send the encrypted bytes in a single `PUT` to that HTTPS URL with `Content-Length` and `If-None-Match: *`. Keep the URL out of logs. Disable redirects and omit your Platform bearer token from this storage request.
+6. After a successful upload, send [`POST /deployment-uploads/{deploymentId}/submit`](/api-reference/apps-deployments/build-and-release-uploaded-source) to the Platform API. A retry with the same ID returns the same deployment. Check [`GET /deployments/{deploymentId}`](/api-reference/apps-deployments/get-a-deployment-and-build-log) for the build log and final status.
+
 ## Check a request before sending it
 
 Insert `/dry-run` after `/api/v1` and keep the method, headers and body unchanged. For example, use `POST /api/v1/dry-run/apps` to check an app creation request.

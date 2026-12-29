@@ -20,6 +20,17 @@ platform apps deployments list shop --env staging
 platform apps backups create shop --env production --note "before release" --dry-run
 ```
 
+## Deploy a local project
+
+With CLI 0.3.1 or later, open the project directory and preview the files before deploying to an existing staging environment.
+
+```bash
+platform apps deploy shop --env staging --dry-run
+platform apps deploy shop --env staging
+```
+
+To reuse the same target, run `platform apps link shop --env staging`. You can then run `platform apps deploy` from this directory. See [Deploy with the CLI](/app-hosting/cli-deploy) for supported apps, file exclusions and how to rebuild an upload.
+
 ## Set up staging
 
 Staging commands already select staging. Create a fresh installation with `platform apps staging create shop`. If staging exists, the command leaves it intact.

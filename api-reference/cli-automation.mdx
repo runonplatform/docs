@@ -1,14 +1,14 @@
 ---
 title: "Use the CLI in a pipeline"
 sidebarTitle: "Scripts and CI"
-description: "Read staging deployment status with a scoped token, fail on an unexpected target and diagnose command failures."
+description: "Check the target organization, deploy a checkout to staging with a scoped token and diagnose command failures."
 ---
 
 Install the [CLI](/api-reference/cli-setup) and `jq` on the runner. Save a dedicated token as a masked CI secret named `PLATFORM_TOKEN`. Limit its app access to the intended site and grant `deploy.read`. Set `APP_ID` to the stable app identifier and `ORG_SLUG` to the expected organization slug.
 
 ## Check the destination
 
-The CLI prints the contents of the API's `data` field directly. For example, use `.organization.slug` with the CLI and `.data.organization.slug` with curl.
+The `token` and `apps deployments list` commands print the contents of the API's `data` field directly. For example, use `.organization.slug` with the CLI and `.data.organization.slug` with curl.
 
 Run the following as a Bash script. It fails before listing deployments if the token belongs to a different organization. It doesn't publish a release.
 
@@ -27,6 +27,21 @@ platform apps deployments list "$APP_ID" --env staging --json |
 
 The last command prints the newest deployment on the first page. An empty history fails the check. To gate a release, compare the commit with the commit being released and check its status explicitly. A successful list request only confirms you could read the history.
 
+## Deploy a checkout to staging
+
+For this job, grant `environment.read`, `deploy.manage` and `deploy.read` on the target app. Use CLI 0.3.1 or later. Check out the revision you intend to publish and run these commands from the project root. Pass both the app and environment explicitly on the runner.
+
+```bash
+set -euo pipefail
+: "${PLATFORM_TOKEN:?Set the CI secret}"
+: "${APP_ID:?Set the app ID}"
+platform apps deploy "$APP_ID" --env staging
+```
+
+The command follows the build and exits unsuccessfully on failure or cancellation. Use `--no-wait` only if another step checks completion. With `--no-wait --json`, read the queued deployment ID from `.data.id`. A local upload has no Git commit attached. Record the ID alongside your CI revision if you need that mapping.
+
+The runner needs HTTPS access to the API and private object storage. Review [file exclusions](/app-hosting/cli-deploy#preview-the-files) before enabling the job. Generated files and untracked credentials can otherwise be included. If both CI and GitHub deploy on push, turn off one trigger to avoid publishing twice.
+
 ## Preview a write
 
 Use a separate credential with `backup.create` if the next job takes a backup. Test the exact target with `--dry-run` before enabling the write.
@@ -36,7 +51,7 @@ platform apps backups create "$APP_ID" --env staging \
   --note "Before staging release" --dry-run
 ```
 
-A dry run checks authorization and fields. A real backup runs asynchronously. [Wait for completion](/api-reference/backups) before moving on. Keep deletion confirmations in place for interactive use.
+A backup dry run checks authorization and fields. A deploy dry run only previews local files. A real backup runs asynchronously. [Wait for completion](/api-reference/backups) before moving on. Keep deletion confirmations in place for interactive use.
 
 ## Diagnose an exit code
 

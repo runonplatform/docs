@@ -29,6 +29,6 @@ Return to **Administration lock** and use the button to remove the lock. The sit
 
 For a dashboard installation, [connect over SSH](/app-hosting/ssh), change to `/data/site/app` and run `npm run build` after editing the theme or content model. Open **Tools → Application** and click **Restart the app**. Check the affected page and `/data/site/logs/app.log` if startup fails.
 
-If you connected a repository, commit the change and [deploy the branch](/app-hosting/github#deploy-to-an-existing-site) instead. Keep uploads in `/data/site/app/uploads`. They're included in [backups](/app-hosting/backups).
+If you maintain a local EmDash project, [deploy your working directory](/app-hosting/cli-deploy) or commit your changes and [deploy the branch](/app-hosting/github#deploy-to-an-existing-site). Keep uploads in `/data/site/app/uploads`. They're included in [backups](/app-hosting/backups).
 
 For a package upgrade, [update EmDash and check the visitor view](/app-hosting/emdash/updates).

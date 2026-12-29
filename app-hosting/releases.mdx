@@ -1,10 +1,10 @@
 ---
 title: "Keep data across deployments"
 sidebarTitle: "Files and build settings"
-description: "Find out which files survive a GitHub deploy and when your app can use site credentials."
+description: "Find out which files survive a GitHub or CLI deploy and when your app can use site credentials."
 ---
 
-A [GitHub deployment](/app-hosting/github) builds a fresh copy of the selected commit. Platform then switches the site to the built directory. If you edited a template over SFTP or saved a file inside the previous release, check where it lives before the next deploy.
+A [GitHub deployment](/app-hosting/github) builds a fresh copy of the selected commit. A [CLI deployment](/app-hosting/cli-deploy) builds the uploaded files from your working directory. In both cases, Platform switches the site to the built directory. If you edited a template over SFTP or saved a file inside the previous release, check where it lives before the next deploy.
 
 ## What the next release keeps
 
@@ -31,7 +31,7 @@ If `npm run build` works locally and fails on Platform, retry it in a clean chec
 ## Rehearse the next deploy
 
 1. In [staging](/app-hosting/staging), create a sample record and upload a small file through the app. Save their URLs.
-2. Deploy a commit that changes a visible line of text. Verify the commit under **Tools → Deploys**.
+2. Deploy a change to a visible line of text. Verify the commit or local upload under **Tools → Deploys**.
 3. Check the new text, then open the record and download the file. If either is missing, fix its storage location before deploying to production.
 
 If the new server fails to start, check the [deployment log](/app-hosting/deployments). Redeploying an earlier commit rebuilds its code. For lost content, use a [backup](/app-hosting/restore).

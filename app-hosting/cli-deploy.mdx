@@ -1,0 +1,104 @@
+---
+title: "Deploy from your computer"
+sidebarTitle: "Deploy with the CLI"
+description: "Preview the files in your working directory, deploy them to staging and follow the build without pushing a commit."
+---
+
+Run `platform apps deploy` from the directory you want Platform to build. The CLI can include edits you haven't committed and files you haven't added to Git. You can keep your existing GitHub connection.
+
+## Before you start
+
+- [Install the CLI](/api-reference/cli-setup) and check `platform --version`. Use **0.3.1 or later**. Run `platform update` to update a standalone installation.
+- Choose an existing **Node.js app**, **EmDash** installation or **PHP app**. The six Node.js framework starters support CLI deploys too. A custom Node.js app still needs a GitHub repository at creation.
+- Make sure the target environment is running. The examples use [staging](/app-hosting/staging). If your app has only production, create staging first.
+- Use an account with access to the app and permission to read environments, manage deployments and view deployment logs.
+
+The WordPress, Laravel and Moodle installers don't accept these uploads. If you maintain your own Laravel project, choose **PHP app** when you [create the site](/app-hosting/create).
+
+## Preview the files
+
+Sign in and find your app's slug or ID. Replace `shop` in the examples with that value.
+
+```bash
+platform auth login
+platform apps list
+platform apps environments list shop
+```
+
+Open your project directory. For example, if your Node.js app lives in `apps/shop`, run the preview from the folder containing its `package.json` and lockfile.
+
+```bash
+cd apps/shop
+platform apps deploy shop --env staging --dry-run
+```
+
+Check the file list, sizes and SHA-256 digest. This preview runs locally. It doesn't reserve storage, check permissions or run the build. The final upload includes encryption overhead and has a different digest.
+
+<Warning>
+  Check for credentials, database exports and private files before uploading. The CLI skips common secrets such as `.env`, `.env.local`, `.npmrc` and private key files ending in `.pem` or `.key`. It can't recognize every secret.
+</Warning>
+
+The CLI reads `.gitignore` and `.platformignore` using Git ignore syntax. It skips symlinks, Git metadata, `node_modules` and common build caches. Add project-specific exclusions to `.platformignore` and repeat the preview.
+
+```text .platformignore
+local-exports/
+*.sql
+config/private.json
+```
+
+## Deploy to staging
+
+```bash
+platform apps deploy shop --env staging
+```
+
+The CLI encrypts the archive on your computer and uploads it to private storage. Platform verifies the upload and builds your project on a separate machine. Follow the log in the terminal or open **Tools → Deploys** for the staging environment and look for **Local source**. A failed build leaves the current release running.
+
+Platform uses the environment's saved install and build commands. Without saved commands, Node.js uses `npm ci` and `npm run build`. PHP runs Composer if it finds `composer.json` and skips the build step by default.
+
+The upload root is always the directory where you ran the command. A GitHub **Folder** setting doesn't change it. If a [monorepo](/app-hosting/monorepos) uses shared packages, include them and make sure the commands work from the uploaded root.
+
+## Remember the destination
+
+Link this directory to staging once. The first command saves a local preference. The second deploys your current files.
+
+```bash
+platform apps link shop --env staging
+platform apps deploy
+```
+
+The link applies to this directory, CLI profile and dashboard address. It lives outside the project. Run `platform apps deploy --dry-run` to check the saved target and file list before your next deploy.
+
+## Publish to production
+
+Test the staging address and check [which files survive a release](/app-hosting/releases). To override the link for one run, specify production explicitly.
+
+```bash
+platform apps deploy shop --env production --dry-run
+platform apps deploy shop --env production
+```
+
+Each command reads your directory again. If files have changed since staging, test those changes first. Production uses its own build settings. The command leaves your staging link and GitHub settings intact. A later push to a connected branch can replace this release if automatic deployments are on.
+
+## Rebuild an earlier upload
+
+List deployments in the same environment and replace `DEPLOYMENT_ID` with the ID of a retained upload.
+
+```bash
+platform apps deployments list shop --env staging
+platform apps deployments redeploy shop DEPLOYMENT_ID --env staging
+```
+
+Platform rebuilds the saved source without reading your local files. Each environment keeps up to ten distinct successful uploads for up to 30 days from reservation. Rebuilding doesn't extend retention. If you see **Source expired**, deploy again from your own copy. Keep your code in version control.
+
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| The archive is too large | Stay within 50,000 regular files, 1 GiB of unpacked files and 250 MiB after compression and encryption. Exclude generated files and local data. |
+| A path won't fit in the archive | Shorten the file name or move the project root closer to the files. The CLI uses the ustar format. |
+| The upload fails or expires | Allow outbound HTTPS to the dashboard and storage. Start a new deploy to get a fresh upload URL. Keep signed URLs out of logs and support requests. |
+| The CLI reports a cross-site request error | Upgrade from 0.3.0 to 0.3.1 or later and retry. |
+| A dependency or build script is missing | Check the preview for the manifest, lockfile and workspace packages. Read the first error in the [deployment log](/app-hosting/deployments). |
+
+For automated deployments, see [Scripts and CI](/api-reference/cli-automation#deploy-a-checkout-to-staging).

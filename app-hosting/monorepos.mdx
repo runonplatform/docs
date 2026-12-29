@@ -4,7 +4,9 @@ sidebarTitle: "Monorepos"
 description: "Choose the right GitHub folder for a standalone app or a project that shares packages with other apps."
 ---
 
-**Folder** sets the working directory for the install and build commands. Platform packages that directory for deployment. The running app sees its contents at `/data/site/app`.
+For GitHub deployments, **Folder** sets the working directory for the install and build commands. Platform packages that directory for deployment. The running app sees its contents at `/data/site/app`.
+
+For a [CLI upload](/app-hosting/cli-deploy), the current directory takes the place of **Folder**. Run the CLI from the workspace root if the build needs sibling packages. Check that your install, build and start commands work from that root.
 
 ## Choose the folder
 

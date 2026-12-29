@@ -1,23 +1,27 @@
 ---
 title: "Check a deployment or roll back code"
 sidebarTitle: "Deployments and rollbacks"
-description: "Read the build log, fix a failed deploy or rebuild an earlier commit without restoring site content."
+description: "Read the build log, fix a failed deploy or rebuild an earlier release without restoring site content."
 ---
 
-Open **Sites**, choose the environment and select **Tools → Deploys**. Check which branch this environment follows before you make a change. For the first connection, see [Deploy from GitHub](/app-hosting/github).
+Open **Sites**, choose the environment and select **Tools → Deploys**. Look for a GitHub commit or **Local source**. You can deploy from [GitHub](/app-hosting/github) or [your computer](/app-hosting/cli-deploy) to the same environment.
 
 ## Find the failed step
 
-Click **Log** beside a deployment. Check the repository, branch and commit, then open **Build commands and timing**. Read the first error in **Build log** before the final exit status.
+Click **Log** beside a deployment. For a GitHub deploy, check the repository, branch and commit. Open **Build commands and timing**. Read the first error in **Build log** before the final exit status.
 
 | What you see | What to check |
 | --- | --- |
 | Platform can't fetch the project | For a private repository, check the organization's GitHub connection and repository selection. Confirm the branch still exists. |
-| A package file is missing | **Folder** should contain the project files. For a project at the root, leave it blank. |
-| `npm ci` fails | Commit the matching `package-lock.json` or use the install command for your project's package manager. |
+| A package file is missing | Check **Folder** for GitHub. For a CLI deploy, run `platform apps deploy --dry-run` from the project root and review the file list. |
+| `npm ci` fails | Include the matching `package-lock.json` or use the install command for your project's package manager. |
 | The build finishes but the app won't start | Compare the generated files with the [start command](/app-hosting/frameworks#check-your-start-command). Check the app log under [Tools → Application](/app-hosting/node/runtime). |
 
-To stop an unfinished deployment, use **Stop** when available and wait for the status to change. Commit your fix and push it, or run a manual deploy if automatic deploys are off.
+To stop an unfinished deployment, use **Stop** when available and wait for the status to change. After fixing the problem, upload the corrected files or deploy the updated branch.
+
+## Rebuild a local upload
+
+Find the last working **Local source** entry and click **Redeploy**. Platform rebuilds that saved upload. If you see **Source expired**, upload a fresh copy. See [retention and CLI commands](/app-hosting/cli-deploy#rebuild-an-earlier-upload).
 
 ## Redeploy a known commit
 
